@@ -92,11 +92,16 @@
         (!stream || !s || s === stream) && (!subject || j === subject);
     });
   }
-  function telegramButton() {
+  function studyLink() {
     var row = news('telegram').filter(function (u) { return safeUrl(u.link); })[0];
-    var url = safeUrl(row ? row.link : C.telegramUrl);
-    return url ? '<p>' + ext(url, t('telegram'), 'ghost') + '</p>' : '';
+    var url = safeUrl(row ? row.link : C.studyGroupUrl);
+    return url ? ext(url, t('studyGroup'), 'ghost') : '';
   }
+  function codeLink() {
+    var url = safeUrl(C.codeGroupUrl);
+    return url ? ext(url, t('codeGroup'), 'ghost') : '';
+  }
+  function groups(links) { return '<p class="groups">' + links + '</p>'; }
   function newsCard(u, label) {
     var url = safeUrl(u.link);
     var meta = [u.grade && u.grade !== 'all' ? t('grade') + ' ' + u.grade : '', u.stream, ESI.subjects[u.subject] ? sname(u.subject) : u.subject, u.date, u.time]
@@ -141,7 +146,7 @@
     return '<section class="hero"><p class="eyebrow">' + t('founded') + '</p><h1>' + t('heroTitle') + '</h1><p>' + t('heroText') + '</p>' +
       '<a class="btn sun" href="' + (mine ? '#/grade/' + mine : '#/learn') + '">' +
       (mine ? t('myGrade') + ' ' + mine : t('start')) + '</a><a class="btn outline" href="#/about">' + t('story') + '</a></section>' +
-      telegramButton() + examBanner() +
+      groups(studyLink() + codeLink()) + examBanner() +
       (notes.length ? '<h2>' + t('notices') + '</h2>' + newsList(notes, '→') : '') +
       '<h2>' + t('chooseGrade') + '</h2>' + gradeGrid() +
       '<h2>' + t('how') + '</h2><ol class="steps"><li>' + t('how1') + '</li><li>' + t('how2') + '</li><li>' +
@@ -195,7 +200,7 @@
         return '<li class="card unit"><strong>' + esc(u.title) + '</strong><span><a class="btn small ghost" href="#/unit/' +
           path + '">' + t('note') + '</a><a class="btn small" href="#/practice/' + path + '">' + t('practice') + '</a></span></li>';
       }).join('') + '</ul><p class="hint">' + t('starter') + '</p><h2>' + t('files') + '</h2>' +
-      (files.length ? '<p class="hint">' + t('members') + '</p>' + newsList(files, '↓') : '<p class="hint">' + t('noFiles') + '</p>');
+      (files.length ? '<p class="hint">' + t('members') + '</p>' + newsList(files, '↓') + groups(studyLink()) : '<p class="hint">' + t('noFiles') + '</p>');
   }
 
   function unitPage(g, id, i) {
@@ -250,7 +255,7 @@
     var g = store('grade'), links = news('exam', g, g >= 11 ? store('stream') : '');
     return head(t('exams'), t('examRules')) + examBanner() +
       (stale ? '<p class="hint">' + t('offline') + '</p>' : '') +
-      (links.length ? '<p class="hint">' + t('members') + '</p>' + newsList(links, t('openExam')) : '<p class="empty">' + t('noExam') + '</p>') + telegramButton() +
+      (links.length ? '<p class="hint">' + t('members') + '</p>' + newsList(links, t('openExam')) : '<p class="empty">' + t('noExam') + '</p>') + groups(studyLink()) +
       '<h2>' + t('dates') + '</h2><ul class="dates">' + examDates(6).map(function (x) {
         return '<li>' + fmt(x.date) + '</li>';
       }).join('') + '</ul>';
@@ -258,7 +263,7 @@
   function live() {
     var classes = news('class');
     return head(t('live'), t('liveText')) + (stale ? '<p class="hint">' + t('offline') + '</p>' : '') +
-      (classes.length ? newsList(classes, t('join')) : '<p class="empty">' + t('noLive') + '</p>') + telegramButton();
+      (classes.length ? newsList(classes, t('join')) : '<p class="empty">' + t('noLive') + '</p>') + groups(studyLink());
   }
   function postList(list, heading, button, kind) {
     return (list || []).length ? '<h2>' + heading + '</h2><ul class="stack ' + kind + '">' + list.map(function (v) {
@@ -266,7 +271,7 @@
     }).join('') + '</ul>' : '';
   }
   function codeHome() {
-    return head(t('programming'), t('codeText')) + '<p><a class="btn sun" href="#/try">' + t('tryIt') + '</a></p><div class="grid">' +
+    return head(t('programming'), t('codeText')) + '<p><a class="btn sun" href="#/try">' + t('tryIt') + '</a></p>' + groups(codeLink()) + '<div class="grid">' +
       ESI.code.map(function (l) {
         return '<a class="card subject" href="#/code/' + l.id + '">' + badge('programming') + '<span><strong>' + esc(l.title) +
           '</strong><small>' + esc(codeTeacher(l.id)) + (ESI.videos[l.id] ? ' · ' + ESI.videos[l.id].length + ' ' + t('videos') : '') +

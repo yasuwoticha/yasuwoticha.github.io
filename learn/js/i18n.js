@@ -62,5 +62,6 @@ ESI.words = {
   videos: ['Videos', 'Viidiyoo'], watch: ['Watch in Telegram', 'Telegram irratti daawwadhu'],
   members: ['These files are in our "Towards Brighter Future" Telegram group. Only members can open them.',
     'Faayiloonni kun garee Telegram keenya "Towards Brighter Future" keessa jiru. Miseensota qofatu banuu danda\'a.'],
-  telegram: ['Join our Telegram group', 'Garee Telegram keenyaatti makami']
+  studyGroup: ['Join Towards Brighter Future', 'Towards Brighter Future-tti makami'],
+  codeGroup: ['Join our programming group', 'Garee programming keenyaatti makami']
 };
