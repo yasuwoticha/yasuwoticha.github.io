@@ -1,92 +1,691 @@
 /* Starter lessons, Grade 11 and 12. Teachers should check and extend them. */
-ESI.unit(11, 'maths', 'Functions',
-`A function gives exactly one output for each input.
-- Domain: the allowed inputs. Range: the outputs.
-- Composition: (f∘g)(x) = f(g(x)).
-- Inverse: swap x and y, then solve for y.
-= f(x) = 2x + 3  →  f(4) = 11`,
-[['If f(x) = 2x + 3 then f(4) =', '11', '9', '14', '24', '2·4 + 3.'],
- ['The domain of 1/(x − 2) is all real numbers except', '2', '0', '−2', '1', 'The denominator cannot be zero.'],
- ['f(x) = x², g(x) = x + 1. f(g(2)) =', '9', '5', '6', '4', 'g(2) = 3, then 3² = 9.'],
- ['The inverse of f(x) = 3x − 6 is', '(x + 6)/3', '(x − 6)/3', '3x + 6', '6 − 3x', 'Solve x = 3y − 6.']]);
+ESI.unit(11, 'maths', 'Unit 1: Relations and functions',
+`- A function gives exactly one output for each input.
+= (f∘g)(x) = f(g(x))
+- Inverse: solve y = f(x) for x.
+- You cannot divide by zero or take the square root of a negative number.`,
+[['f(x) = 2x + 5 and g(x) = 2x + 5. Find f(g(3)).', '27', '121', '22', '28', 'First g, then f.'],
+ ['f(x) = 5x − 8. Find f(−3).', '−23', '−6', '−7', '29', 'Substitute x.'],
+ ['f(x) = 2x − 4. Find f⁻¹(4).', '4', '0', '8', '5', 'Solve 2x − 4 = the value.'],
+ ['What is the domain of f(x) = 1/(x + 5)?', 'all real x except −5', 'all real x except 5', 'x > −5', 'all real x', 'The bottom cannot be 0.'],
+ ['f(x) = 2x + 3 and g(x) = 2x + 4. Find f(g(1)).', '15', '14', '30', '11', 'First g, then f.'],
+ ['f(x) = 3x − 9. Find f(−2).', '−15', '−8', '3', '21', 'Substitute x.'],
+ ['f(x) = 3x − 1. Find f⁻¹(5).', '2', '14', '4/3', '6', 'Solve 3x − 1 = the value.'],
+ ['What is the domain of f(x) = √(x + 5)?', 'x ≥ −5', 'x ≤ −5', 'x ≥ 5', 'all real x', 'The inside cannot be negative.'],
+ ['f(x) = 3x + 2 and g(x) = 4x + 3. Find f(g(2)).', '35', '88', '19', '36', 'First g, then f.'],
+ ['f(x) = 4x − 9. Find f(2).', '−1', '−3', '17', '−14', 'Substitute x.']]);
 
-ESI.unit(11, 'physics', 'Vectors',
-`- A scalar has size only: mass, time, temperature.
-- A vector has size and direction: force, velocity.
+ESI.unit(11, 'maths', 'Unit 2: Rational expressions and functions',
+`- A rational expression is one polynomial divided by another.
+= (x² − a²)/(x − a) = x + a, when x ≠ a
+- Vertical asymptote: where the bottom is 0.
+- Equal degrees: the horizontal asymptote is the ratio of the leading coefficients.`,
+[['Solve 49/(x − 1) = 7.', '8', '344', '7', '6', 'x − 1 = 49/7.'],
+ ['Solve 24/(x − 2) = 8.', '5', '194', '3', '1', 'x − 2 = 24/8.'],
+ ['What is the horizontal asymptote of y = (8x + 9)/(x − 3)?', 'y = 8', 'y = 3', 'x = 8', 'y = 0', 'Ratio of the leading coefficients.'],
+ ['Solve 21/(x − 1) = 7.', '4', '148', '3', '2', 'x − 1 = 21/7.'],
+ ['What is the vertical asymptote of y = (x + 9)/(x − 6)?', 'x = 6', 'x = −6', 'x = −9', 'y = 6', 'Set the bottom to 0.'],
+ ['Find the value of (x² − 81)/(x − 9) when x = 16.', '25', '7', '175', '26', 'It simplifies to x + 9.'],
+ ['What is the horizontal asymptote of y = (8x + 1)/(2x − 5)?', 'y = 4', 'y = 0.2', 'x = 4', 'y = 0', 'Ratio of the leading coefficients.'],
+ ['Solve 14/(x − 2) = 2.', '9', '30', '7', '5', 'x − 2 = 14/2.'],
+ ['What is the vertical asymptote of y = (x + 8)/(x − 6)?', 'x = 6', 'x = −6', 'x = −8', 'y = 6', 'Set the bottom to 0.'],
+ ['Find the value of (x² − 4)/(x − 2) when x = 19.', '21', '17', '357', '22', 'It simplifies to x + 2.']]);
+
+ESI.unit(11, 'maths', 'Unit 3: Matrices',
+`- Add entry by entry; multiply by a number entry by entry.
+- AB exists when the columns of A match the rows of B.
+- Multiply row by column.`,
+[['A = [1 5; 3 4] and B = [1 1; 3 1] (rows separated by ;). What is AB?', '[16 6; 15 7]', '[1 5; 9 4]', '[16 15; 6 7]', '[2 6; 6 5]', 'Row times column.'],
+ ['A = [6 9; 6 7] and B = [5 6; 5 7]. What is 3A + B?', '[23 33; 23 28]', '[11 15; 11 14]', '[33 45; 33 42]', '[21 27; 21 28]', 'Multiply each entry, then add.'],
+ ['A is a 2 × 5 matrix and B is 5 × 3. What is the order of AB?', '2 × 3', '5 × 5', '3 × 2', '2 × 5', 'Outer numbers.'],
+ ['A = [4 5; 2 5] and B = [2 4; 3 5] (rows separated by ;). What is AB?', '[23 41; 19 33]', '[8 20; 6 25]', '[23 19; 41 33]', '[6 9; 5 10]', 'Row times column.'],
+ ['A = [9 6; 6 6] and B = [9 9; 5 7]. What is 2A + B?', '[27 21; 17 19]', '[18 15; 11 13]', '[36 30; 22 26]', '[27 24; 16 20]', 'Multiply each entry, then add.'],
+ ['A = [4 1; 4 4] and B = [1 2; 1 2] (rows separated by ;). What is AB?', '[5 10; 8 16]', '[4 2; 4 8]', '[5 8; 10 16]', '[5 3; 5 6]', 'Row times column.'],
+ ['A = [7 7; 8 2] and B = [5 5; 2 8]. What is 2A + B?', '[19 19; 18 12]', '[12 12; 10 10]', '[24 24; 20 20]', '[17 17; 12 18]', 'Multiply each entry, then add.'],
+ ['A = [5 5; 3 1] and B = [1 2; 1 3] (rows separated by ;). What is AB?', '[10 25; 4 9]', '[5 10; 3 3]', '[10 4; 25 9]', '[6 7; 4 4]', 'Row times column.'],
+ ['A = [4 1; 6 1] and B = [9 6; 8 6]. What is 2A + B?', '[17 8; 20 8]', '[13 7; 14 7]', '[26 14; 28 14]', '[22 13; 22 13]', 'Multiply each entry, then add.'],
+ ['A is a 3 × 4 matrix and B is 4 × 2. What is the order of AB?', '3 × 2', '4 × 4', '2 × 3', '3 × 4', 'Outer numbers.']]);
+
+ESI.unit(11, 'maths', 'Unit 4: Determinants',
+`= det [a b; c d] = ad − bc
+- A matrix is singular when its determinant is 0.
+- For a triangular matrix, multiply the main diagonal.`,
+[['For which value of k is the matrix [k 6; 2 2] singular?', '6', '24', '1/6', '7', 'Determinant 0: 2k − 12 = 0.'],
+ ['What is the determinant of [6 3; -2 -2]?', '−6', '−18', '6', '−5', 'ad − bc.'],
+ ['Find the determinant of the upper triangular matrix [3 3 6; 0 6 1; 0 0 1].', '18', '10', '36', '19', 'Product of the main diagonal.'],
+ ['For which value of k is the matrix [k 4; 3 2] singular?', '6', '24', '1/6', '5', 'Determinant 0: 2k − 12 = 0.'],
+ ['What is the determinant of [6 4; 0 -1]?', '−6', '4', '6', '−5', 'ad − bc.'],
+ ['Find the determinant of the upper triangular matrix [4 1 1; 0 4 6; 0 0 2].', '32', '10', '38', '6', 'Product of the main diagonal.'],
+ ['For which value of k is the matrix [k 2; 2 1] singular?', '4', '0.25', '3', '5', 'Determinant 0: 1k − 4 = 0.'],
+ ['What is the determinant of [3 1; -6 9]?', '33', '21', '−27', '−33', 'ad − bc.'],
+ ['Find the determinant of the upper triangular matrix [3 6 2; 0 1 3; 0 0 1].', '3', '5', '39', '36', 'Product of the main diagonal.'],
+ ['For which value of k is the matrix [k 4; 2 2] singular?', '4', '16', '0.25', '5', 'Determinant 0: 2k − 8 = 0.']]);
+
+ESI.unit(11, 'maths', 'Unit 5: Vectors',
+`= |v| = √(x² + y²)
+= u · v = x₁x₂ + y₁y₂
+- Perpendicular vectors have a dot product of 0.`,
+[['What is the magnitude of the vector (7, −24)?', '25', '31', '17', '625', '√(x² + y²).'],
+ ['What is the dot product of (−6, 0) and (5, 7)?', '−30', '−42', '6', '−29', 'ac + bd.'],
+ ['u = (−6, 0) and v = (−4, 3). What is 3u − v?', '(−14, −3)', '(−22, 3)', '(−2, −3)', '(−6, −9)', 'Component by component.'],
+ ['For which k are (3, 3) and (k, 3) perpendicular?', '−3', '3', '−2', '−4', 'Their dot product is 0.'],
+ ['What is the magnitude of the vector (9, 12)?', '15', '21', '3', '225', '√(x² + y²).'],
+ ['What is the dot product of (8, −3) and (0, 5)?', '−15', '40', '15', '10', 'ac + bd.'],
+ ['u = (2, 7) and v = (−6, −5). What is 2u − v?', '(10, 19)', '(−2, 9)', '(8, 12)', '(16, 24)', 'Component by component.'],
+ ['For which k are (2, 2) and (k, 9) perpendicular?', '−9', '9', '−4/9', '−8', 'Their dot product is 0.'],
+ ['What is the magnitude of the vector (−5, −12)?', '13', '17', '7', '169', '√(x² + y²).'],
+ ['What is the dot product of (−3, 5) and (−6, 6)?', '48', '−48', '−12', '2', 'ac + bd.']]);
+
+ESI.unit(11, 'maths', 'Unit 6: Transformations of the plane',
+`- Reflect in the x-axis: (x, y) → (x, −y). In the y-axis: (−x, y).
+- Reflect in y = x: (y, x).
+- Rotate 90° anticlockwise: (−y, x). Rotate 180°: (−x, −y).
+- Translate by (h, k): (x + h, y + k).`,
+[['The point (4, 8) is reflected in the x-axis. Where is it now?', '(4, −8)', '(−4, 8)', '(8, 4)', '(−8, 4)', 'Apply the rule of the transformation.'],
+ ['The point (1, 8) is reflected in the line y = x. Where is it now?', '(8, 1)', '(1, −8)', '(−1, 8)', '(−8, 1)', 'Apply the rule of the transformation.'],
+ ['The point (3, 7) is reflected in the y-axis. Where is it now?', '(−3, 7)', '(3, −7)', '(7, 3)', '(−7, 3)', 'Apply the rule of the transformation.'],
+ ['The point (3, 9) is reflected in the y-axis. Where is it now?', '(−3, 9)', '(3, −9)', '(9, 3)', '(−9, 3)', 'Apply the rule of the transformation.'],
+ ['The point (5, 9) is reflected in the x-axis. Where is it now?', '(5, −9)', '(−5, 9)', '(9, 5)', '(−9, 5)', 'Apply the rule of the transformation.'],
+ ['The point (5, 7) is reflected in the x-axis. Where is it now?', '(5, −7)', '(−5, 7)', '(7, 5)', '(−7, 5)', 'Apply the rule of the transformation.'],
+ ['The point (4, 8) is translated by (3, −2). Where is it now?', '(7, 6)', '(4, −8)', '(−4, 8)', '(8, 4)', 'Apply the rule of the transformation.'],
+ ['The point (4, 7) is reflected in the line y = x. Where is it now?', '(7, 4)', '(4, −7)', '(−4, 7)', '(−7, 4)', 'Apply the rule of the transformation.'],
+ ['The point (2, 9) is translated by (2, 1). Where is it now?', '(4, 10)', '(2, −9)', '(−2, 9)', '(9, 2)', 'Apply the rule of the transformation.'],
+ ['The point (1, 9) is reflected in the y-axis. Where is it now?', '(−1, 9)', '(1, −9)', '(9, 1)', '(−9, 1)', 'Apply the rule of the transformation.']]);
+
+ESI.unit(11, 'maths', 'Unit 7: Statistics',
+`= mean = sum ÷ n
+= variance = Σ(x − mean)² ÷ n
+= standard deviation = √variance
+- Median: the middle value after ordering.`,
+[['Find the median of 9, 29, 11, 18, 26, 15.', '16.5', '18', '15', '17.5', 'Order the data; average the two middle values.'],
+ ['For the data 28, 19, 24, 6, 8, 21, 16, what is the inter-quartile range?', '16', '22', '19', '8', 'Q1 is the 2nd and Q3 the 6th of the 7 ordered values.'],
+ ['Find the variance of the population 31, 33, 35, 37, 29.', '8', '40', '10', '33', 'Variance = average of (x − mean)², mean = 33.'],
+ ['Find the mean of 5, 6, 26, 18, 15.', '14', '15', '21', '17.5', 'Mean = sum ÷ number of values.'],
+ ['Find the coefficient of range of 24, 13, 28, 20, 22.', '15/41', '15', '13/28', '41/15', '(L − S)/(L + S).'],
+ ['Find the median of 5, 7, 11, 16, 18, 3.', '9', '10', '7', '11', 'Order the data; average the two middle values.'],
+ ['For the data 13, 7, 16, 24, 6, 22, 17, what is the quartile deviation?', '7.5', '15', '14.5', '16', 'QD = (Q3 − Q1)/2.'],
+ ['Find the variance of the population 39, 35, 31, 47, 43.', '32', '160', '40', '39', 'Variance = average of (x − mean)², mean = 39.'],
+ ['Find the mean of 5, 7, 25, 12, 16.', '13', '12', '20', '16.25', 'Mean = sum ÷ number of values.'],
+ ['Find the coefficient of range of 26, 16, 6, 24, 2.', '6/7', '24', '1/13', '7/6', '(L − S)/(L + S).']]);
+
+ESI.unit(11, 'maths', 'Unit 8: Probability',
+`= probability = favourable outcomes ÷ all outcomes
+- For independent events, multiply.
+- Without replacement, the numbers change after each draw.`,
+[['A bag has 2 red and 7 blue balls. Two are drawn without replacement. Probability both are red?', '1/36', '0.0494', '2/9', '4/9', 'a/(a+b) × (a−1)/(a+b−1).'],
+ ['A bag has 4 red and 8 blue balls. Two are drawn without replacement. Probability both are red?', '1/11', '1/9', '1/3', '2/3', 'a/(a+b) × (a−1)/(a+b−1).'],
+ ['A bag has 6 red and 7 blue balls. Two are drawn without replacement. Probability both are red?', '5/26', '0.213', '6/13', '12/13', 'a/(a+b) × (a−1)/(a+b−1).'],
+ ['Two dice are thrown. What is the probability that the total is 6?', '5/36', '5/12', '1/6', '41/36', '5 of the 36 outcomes.'],
+ ['A bag has 2 red and 4 blue balls. Two are drawn without replacement. Probability both are red?', '1/15', '1/9', '1/3', '2/3', 'a/(a+b) × (a−1)/(a+b−1).'],
+ ['A bag has 3 red and 5 blue balls. Two are drawn without replacement. Probability both are red?', '3/28', '0.141', '0.375', '0.75', 'a/(a+b) × (a−1)/(a+b−1).'],
+ ['Two dice are thrown. What is the probability that the total is 12?', '1/36', '1/12', '1/3', '1/18', '1 of the 36 outcomes.'],
+ ['A bag has 4 red and 3 blue balls. Two are drawn without replacement. Probability both are red?', '2/7', '16/49', '4/7', '8/7', 'a/(a+b) × (a−1)/(a+b−1).'],
+ ['A bag has 5 red and 5 blue balls. Two are drawn without replacement. Probability both are red?', '2/9', '0.25', '0.5', '1', 'a/(a+b) × (a−1)/(a+b−1).'],
+ ['A bag has 5 red and 6 blue balls. Two are drawn without replacement. Probability both are red?', '2/11', '0.207', '5/11', '10/11', 'a/(a+b) × (a−1)/(a+b−1).']]);
+
+ESI.unit(11, 'physics', 'Unit 1: Physics and human society',
+`- Physics studies matter, energy and their interactions.
+- Base SI units include the metre, kilogram, second and ampere.
+- Accuracy is closeness to the true value; precision is closeness of repeated readings.`,
+[['The branch of physics that studies heat is', 'thermodynamics', 'optics', 'acoustics', 'mechanics', 'Answer: thermodynamics'],
+ ['The study of light is', 'optics', 'acoustics', 'mechanics', 'geology', 'Answer: optics'],
+ ['The study of sound is', 'acoustics', 'optics', 'nuclear physics', 'astronomy', 'Answer: acoustics'],
+ ['Which is a step in the scientific method?', 'testing a hypothesis', 'ignoring data', 'only guessing the result', 'copying a neighbour', 'Answer: testing a hypothesis'],
+ ['One kilometre equals', '1000 m', '100 m', '10 000 m', '10 m', 'Answer: 1000 m'],
+ ['One hour equals', '3600 s', '60 s', '360 s', '1000 s', 'Answer: 3600 s'],
+ ['Which quantity has the unit kg/m³?', 'density', 'pressure', 'speed', 'force', 'Answer: density'],
+ ['A prefix meaning one thousandth is', 'milli', 'kilo', 'centi', 'mega', 'Answer: milli'],
+ ['The smallest division on a metre rule is usually', '1 mm', '1 cm', '0.01 mm', '1 m', 'Answer: 1 mm'],
+ ['Mobile phones depend mainly on the physics of', 'electromagnetic waves', 'levers only', 'heat engines only', 'floating only', 'Answer: electromagnetic waves']]);
+
+ESI.unit(11, 'physics', 'Unit 2: Vectors',
+`- A scalar has size only; a vector has size and direction.
 ## Perpendicular vectors
 = R = √(A² + B²)
 ## Components
 = Fx = F cos θ      Fy = F sin θ`,
-[['The size of a vector with components 3 and 4 is', '5', '7', '12', '1', '√(9 + 16).'],
- ['Forces of 6 N and 8 N at right angles give a resultant of', '10 N', '14 N', '2 N', '48 N', '√(36 + 64).'],
- ['Which is a scalar?', 'Mass', 'Force', 'Velocity', 'Displacement', 'Mass has no direction.'],
- ['A 10 N force at 60° to the horizontal has horizontal component', '5 N', '10 N', '8.7 N', '6 N', '10 cos 60° = 5.']]);
+[['Two displacements of 7 m and 24 m act in opposite directions. What is the size of the resultant?', '17 m', '25 m', '31 m', '625 m', 'Subtract them.'],
+ ['A force of 50 N acts 37° above the horizontal (sin 37° = 0.6). What is its vertical component?', '30 N', '40 N', '50 N', '250/3 N', 'F sin θ.'],
+ ['Two displacements of 120 m and 160 m act at right angles. What is the size of the resultant?', '200 m', '280 m', '40 m', '40000 m', 'R = √(A² + B²).'],
+ ['Two velocities of 70 m/s and 240 m/s act in opposite directions. What is the size of the resultant?', '170 m/s', '250 m/s', '310 m/s', '62500 m/s', 'Subtract them.'],
+ ['A ball is thrown at 100 m/s 53° above the horizontal (cos 53° = 0.6). What is its horizontal component?', '60 m/s', '80 m/s', '100 m/s', '500/3 m/s', 'v cos θ.'],
+ ['Two displacements of 9 m and 12 m act in opposite directions. What is the size of the resultant?', '3 m', '15 m', '21 m', '225 m', 'Subtract them.'],
+ ['A force of 50 N acts 37° above the horizontal (cos 37° = 0.8). What is its horizontal component?', '40 N', '30 N', '50 N', '62.5 N', 'F cos θ.'],
+ ['Two displacements of 80 m and 150 m act in the same direction. What is the size of the resultant?', '230 m', '170 m', '70 m', '28900 m', 'Add them.'],
+ ['A force of 200 N acts 37° above the horizontal (cos 37° = 0.8). What is its horizontal component?', '160 N', '120 N', '200 N', '250 N', 'F cos θ.'],
+ ['Two velocities of 36 m/s and 48 m/s act at right angles. What is the size of the resultant?', '60 m/s', '84 m/s', '12 m/s', '3600 m/s', 'R = √(A² + B²).']]);
 
-ESI.unit(11, 'chemistry', 'The mole',
-`One mole holds 6.022 × 10²³ particles.
-= moles n = mass m / molar mass M
-At STP (0 °C, 1 atm) one mole of an ideal gas takes 22.4 L.
-= M(H₂O) = 18 g/mol      M(CO₂) = 44 g/mol`,
-[['How many moles are in 36 g of water?', '2', '0.5', '18', '36', '36 ÷ 18.'],
- ['The molar mass of CO₂ is', '44 g/mol', '28 g/mol', '32 g/mol', '12 g/mol', '12 + 2 × 16.'],
- ['1 mol of an ideal gas at STP occupies', '22.4 L', '1 L', '2.24 L', '224 L', 'Molar volume.'],
- ['0.5 mol of particles contains about', '3.01 × 10²³', '6.02 × 10²³', '1.2 × 10²⁴', '5 × 10²²', 'Half of Avogadro\'s number.']]);
+ESI.unit(11, 'physics', 'Unit 3: Kinematics',
+`= v = u + at
+= s = ut + ½at²
+= v² = u² + 2as
+= average speed = total distance ÷ total time
+- In free fall g is about 10 m/s².`,
+[['A car starts at 0 m/s and accelerates at 3 m/s² for 2 s. How far does it travel?', '6 m', '12 m', '7 m', '5 m', 's = ut + ½at².'],
+ ['A car goes from 4 m/s to 24 m/s in 5 s. What is its acceleration?', '4 m/s²', '4.8 m/s²', '20 m/s²', '5.6 m/s²', 'a = (v − u)/t.'],
+ ['A car starts at 2 m/s and accelerates at 4 m/s² for 3 s. What is its final velocity?', '14 m/s', '16 m/s', '10 m/s', '36 m/s', 'v = u + at.'],
+ ['A car starts at 10 m/s and accelerates at 2 m/s² for 4 s. How far does it travel?', '56 m', '72 m', '16 m', '57 m', 's = ut + ½at².'],
+ ['A car starts at 0 m/s and accelerates at 4 m/s² for 6 s. What is its final velocity?', '24 m/s', '4 m/s', '144 m/s', '25 m/s', 'v = u + at.'],
+ ['A car starts at 5 m/s and accelerates at 5 m/s² for 6 s. What is its final velocity?', '35 m/s', '40 m/s', '180 m/s', '36 m/s', 'v = u + at.'],
+ ['A car starts at 10 m/s and accelerates at 4 m/s² for 5 s. What is its final velocity?', '30 m/s', '40 m/s', '54 m/s', '100 m/s', 'v = u + at.'],
+ ['A car starts at 2 m/s and accelerates at 5 m/s² for 5 s. What is its final velocity?', '27 m/s', '29 m/s', '15 m/s', '125 m/s', 'v = u + at.'],
+ ['A car goes from 4 m/s to 13 m/s in 3 s. What is its acceleration?', '3 m/s²', '13/3 m/s²', '9 m/s²', '17/3 m/s²', 'a = (v − u)/t.'],
+ ['A car starts at 0 m/s and accelerates at 5 m/s² for 3 s. What is its final velocity?', '15 m/s', '5 m/s', '45 m/s', '16 m/s', 'v = u + at.']]);
 
-ESI.unit(11, 'biology', 'Biological molecules',
-`- Carbohydrates: energy; built from simple sugars.
-- Proteins: built from amino acids; enzymes and structure.
-- Lipids: energy store and membranes.
-- Nucleic acids: DNA and RNA, built from nucleotides.
-## Food tests
-Iodine for starch, Benedict's for reducing sugar, Biuret for protein.`,
-[['Proteins are built from', 'amino acids', 'fatty acids', 'nucleotides', 'glycerol', 'Joined by peptide bonds.'],
- ['Iodine solution turns blue-black with', 'starch', 'protein', 'fat', 'water', 'The starch test.'],
- ['The Biuret test detects', 'protein', 'starch', 'glucose', 'salt', 'It turns purple.'],
- ['DNA is made of', 'nucleotides', 'amino acids', 'sugars only', 'lipids', 'Sugar, phosphate and base.']]);
+ESI.unit(11, 'physics', 'Unit 4: Dynamics',
+`= F = ma
+= W = mg
+= friction f = μN
+= momentum p = mv      impulse = FΔt
+= work W = Fd      power P = W/t
+= kinetic energy = ½mv²`,
+[['A net force of 10 N acts on a 2 kg body. What is its acceleration?', '5 m/s²', '20 m/s²', '0.2 m/s²', '8 m/s²', 'a = F/m.'],
+ ['A force of 12 N moves a box 4 m in the direction of the force. How much work is done?', '48 J', '3 J', '16 J', '480 J', 'W = Fd.'],
+ ['A 40 kg box slides on a level floor with coefficient of friction 0.5 (g = 10 m/s²). What is the friction force?', '200 N', '20 N', '400 N', '800 N', 'f = μmg.'],
+ ['A net force of 8 N acts on a 2 kg body. What is its acceleration?', '4 m/s²', '16 m/s²', '0.25 m/s²', '6 m/s²', 'a = F/m.'],
+ ['What is the kinetic energy of a 5 kg body moving at 8 m/s?', '160 J', '40 J', '320 J', '20 J', 'KE = ½mv².'],
+ ['What is the momentum of a 5 kg body moving at 8 m/s?', '40 kg·m/s', '13 kg·m/s', '320 kg·m/s', '1.6 kg·m/s', 'p = mv.'],
+ ['A 2 kg box slides on a level floor with coefficient of friction 0.5 (g = 10 m/s²). What is the friction force?', '10 N', '1 N', '20 N', '40 N', 'f = μmg.'],
+ ['A 10 kg box slides on a level floor with coefficient of friction 0.4 (g = 10 m/s²). What is the friction force?', '40 N', '4 N', '100 N', '250 N', 'f = μmg.'],
+ ['A 40 kg box slides on a level floor with coefficient of friction 0.1 (g = 10 m/s²). What is the friction force?', '40 N', '4 N', '400 N', '4000 N', 'f = μmg.'],
+ ['A net force of 6 N acts on a 2 kg body. What is its acceleration?', '3 m/s²', '12 m/s²', '1/3 m/s²', '4 m/s²', 'a = F/m.']]);
 
-ESI.unit(11, 'english', 'Reported speech',
-`When the reporting verb is in the past, the tense usually moves back.
-- "I am tired." → She said she was tired.
-- "I will come." → He said he would come.
-- "Where do you live?" → She asked where I lived.
-In reported questions use statement word order.`,
-[['He said, "I am busy." → He said he ___ busy.', 'was', 'is', 'will be', 'has', 'am → was.'],
- ['"I will call." → She said she ___ call.', 'would', 'will', 'shall', 'can', 'will → would.'],
- ['She asked where ___.', 'I lived', 'did I live', 'do I live', 'lived I', 'No question word order.'],
- ['"Close the door," he said. → He told me ___ the door.', 'to close', 'close', 'closed', 'closing', 'Commands use "to" + verb.']]);
+ESI.unit(11, 'chemistry', 'Unit 1: Atomic structure',
+`- Atomic number = protons. Mass number = protons + neutrons.
+- Isotopes have different numbers of neutrons.
+= E = hν
+- Electrons fill the lowest energy orbitals first.`,
+[['The mass number is the number of', 'protons plus neutrons', 'protons only', 'electrons only', 'neutrons minus protons', 'Answer: protons plus neutrons'],
+ ['The charge of a neutron is', 'zero', '+1', '−1', '+2', 'Answer: zero'],
+ ['An atom that loses an electron becomes', 'a positive ion', 'a negative ion', 'an isotope', 'a neutron', 'Answer: a positive ion'],
+ ['The shape of an s orbital is', 'spherical', 'dumbbell', 'clover', 'cube', 'Answer: spherical'],
+ ['The electron arrangement of sodium is', '2, 8, 1', '2, 8, 2', '2, 7, 2', '2, 8, 8', 'Answer: 2, 8, 1'],
+ ['Elements in the same group have the same number of', 'outer electrons', 'neutrons', 'shells', 'protons', 'Answer: outer electrons'],
+ ['A neutral phosphorus atom has mass number 31 and atomic number 15. How many neutrons does it have?', '16', '31', '15', '46', 'A − Z.'],
+ ['A neutral aluminium atom has mass number 27 and atomic number 13. How many electrons does it have?', '13', '27', '16', '15', 'Neutral: electrons = protons.'],
+ ['A neutral calcium atom has mass number 40 and atomic number 20. How many neutrons does it have?', '20', '40', '60', '21', 'A − Z.'],
+ ['A neutral copper atom has mass number 63 and atomic number 29. How many protons does it have?', '29', '63', '36', '92', 'Z.']]);
 
-ESI.unit(11, 'aptitude', 'Percent and ratio',
-`= x% of N = (x / 100) × N
-- Increase of p%: multiply by (1 + p/100).
-- Ratio 2 : 3 has 5 equal parts.
-- For direct proportion, find the value of one first.`,
-[['20% of 150 is', '30', '20', '3', '75', '0.2 × 150.'],
- ['A price of 200 birr rises by 10%. The new price is', '220 birr', '210 birr', '190 birr', '300 birr', '200 × 1.1.'],
- ['50 is shared in the ratio 2 : 3. The smaller share is', '20', '30', '10', '25', '5 parts of 10 each.'],
- ['3 pens cost 45 birr. 7 pens cost', '105 birr', '90 birr', '315 birr', '52 birr', 'One pen is 15 birr.']]);
+ESI.unit(11, 'chemistry', 'Unit 2: Chemical bonding',
+`- Ionic: electrons are transferred. Covalent: electrons are shared.
+- Metallic: positive ions in a sea of electrons.
+- Electron pairs repel, which decides the shape of a molecule.`,
+[['The bond in MgO is', 'ionic', 'covalent', 'metallic', 'hydrogen bonding only', 'Answer: ionic'],
+ ['A double covalent bond shares', 'two pairs of electrons', 'one pair', 'three pairs', 'no electrons', 'Answer: two pairs of electrons'],
+ ['The molecule O₂ has a', 'double bond', 'single bond', 'triple bond', 'ionic bond', 'Answer: double bond'],
+ ['Metals conduct electricity because of', 'electrons that can move', 'fixed ions only', 'neutrons', 'strong molecules', 'Answer: electrons that can move'],
+ ['Which molecule is linear?', 'HCl', 'H₂O', 'NH₃', 'CH₄', 'Answer: HCl'],
+ ['In a coordinate covalent bond the shared pair comes from', 'one atom', 'both atoms equally', 'neither atom', 'the nucleus', 'Answer: one atom'],
+ ['Which molecule is non-polar?', 'CO₂', 'H₂O', 'NH₃', 'HCl', 'Answer: CO₂'],
+ ['Ionic compounds usually have', 'high melting points', 'very low melting points', 'no charged particles', 'the gas state at room temperature', 'Answer: high melting points'],
+ ['The bond angle in methane is about', '109.5°', '90°', '120°', '180°', 'Answer: 109.5°'],
+ ['The number of lone pairs on oxygen in water is', '2', '1', '0', '4', 'Answer: 2']]);
 
-ESI.unit(11, 'history', 'The Aksumite Kingdom',
-`Aksum was a powerful state in northern Ethiopia and Eritrea in the first millennium.
-- Adulis was its main port on the Red Sea.
-- It minted its own coins.
-- King Ezana adopted Christianity in the 4th century.
-- It left great stelae, and used the Ge'ez script.`,
-[['The main port of Aksum was', 'Adulis', 'Zeila', 'Massawa', 'Berbera', 'On the Red Sea coast.'],
- ['Which king of Aksum adopted Christianity?', 'Ezana', 'Lalibela', 'Zara Yaqob', 'Kaleb', 'In the 4th century.'],
- ['Aksum is famous for its tall', 'stelae', 'pyramids', 'castles', 'temples of marble', 'Carved stone monuments.'],
- ['The script used at Aksum was', "Ge'ez", 'Latin', 'Arabic', 'Cyrillic', 'It is still used in liturgy.']]);
+ESI.unit(11, 'chemistry', 'Unit 3: Physical states of matter',
+`- Gas particles move randomly and are far apart.
+= Boyle: P₁V₁ = P₂V₂ (constant temperature)
+= Charles: V₁/T₁ = V₂/T₂ (constant pressure, kelvin)`,
+[['In a solid, particles', 'vibrate about fixed positions', 'move freely everywhere', 'have no energy', 'are very far apart', 'Answer: vibrate about fixed positions'],
+ ['The pressure of a gas is caused by', 'particles hitting the walls', 'particles standing still', 'gravity only', 'the colour of the gas', 'Answer: particles hitting the walls'],
+ ['The change from gas to liquid is', 'condensation', 'evaporation', 'melting', 'sublimation', 'Answer: condensation'],
+ ['At constant temperature, doubling the pressure of a gas makes its volume', 'half', 'double', 'four times as large', 'unchanged', 'Answer: half'],
+ ['The SI unit of pressure is the', 'pascal', 'joule', 'kelvin', 'mole', 'Answer: pascal'],
+ ['A temperature of 27 °C in kelvin is', '300 K', '27 K', '246 K', '327 K', 'Answer: 300 K'],
+ ['A gas occupies 12 L at 1 atm. At the same temperature, what is its volume at 3 atm?', '4 L', '36 L', '12 L', '5 L', 'P₁V₁ = P₂V₂.'],
+ ['A gas occupies 2 L at 3 atm. At the same temperature, what is its volume at 9 atm?', '2/3 L', '6 L', '2 L', '5/3 L', 'P₁V₁ = P₂V₂.'],
+ ['A gas occupies 6 L at 300 K. At the same pressure, what is its volume at 600 K?', '12 L', '3 L', '306 L', '6 L', 'V₁/T₁ = V₂/T₂.'],
+ ['A gas occupies 4 L at 2 atm. At the same temperature, what is its volume at 6 atm?', '4/3 L', '12 L', '4 L', '2 L', 'P₁V₁ = P₂V₂.']]);
 
-ESI.unit(11, 'geography', 'Map scale',
-`Scale is the relation between distance on a map and on the ground.
-- Statement: 1 cm represents 1 km.
-- Representative fraction: 1 : 50,000.
-- Linear (bar) scale.
-= ground distance = map distance × scale
-A large-scale map shows a small area in much detail.`,
-[['On a 1 : 50,000 map, 2 cm equals', '1 km', '100 km', '10 km', '500 m', '2 × 50,000 cm = 1 km.'],
- ['Which scale stays correct when a map is enlarged?', 'Linear (bar) scale', 'Representative fraction', 'Statement scale', 'None', 'The bar is enlarged with the map.'],
- ['Which is the largest scale?', '1 : 10,000', '1 : 50,000', '1 : 250,000', '1 : 1,000,000', 'The larger the fraction, the larger the scale.'],
- ['A large-scale map shows', 'a small area in detail', 'the whole world', 'less detail', 'only oceans', 'For example a town plan.']]);
+ESI.unit(11, 'chemistry', 'Unit 4: Chemical kinetics',
+`- Rate is the change in concentration with time.
+- Concentration, temperature, surface area and catalysts affect the rate.
+- A catalyst lowers the activation energy and is not used up.`,
+[['As reactants are used up, the rate of a reaction usually', 'decreases', 'increases', 'stays the same', 'becomes infinite', 'Answer: decreases'],
+ ['At the end of a reaction, a catalyst is', 'unchanged in amount', 'used up', 'doubled', 'turned into product', 'Answer: unchanged in amount'],
+ ['On an energy profile, the top of the curve is the', 'transition state', 'product', 'reactant', 'solvent', 'Answer: transition state'],
+ ['Which reacts fastest with acid?', 'powdered marble', 'one large lump of marble', 'a lump of marble in ice', 'a lump in very dilute cold acid', 'Answer: powdered marble'],
+ ['The order of a reaction is found', 'by experiment', 'from the balanced equation alone', 'from the colour', 'from the molar mass', 'Answer: by experiment'],
+ ['A unit of reaction rate is', 'mol per litre per second', 'mol per litre', 'second', 'gram per mole', 'Answer: mol per litre per second'],
+ ['A reactant falls from 1.9 M to 0.7 M in 20 s. What is the average rate of disappearance?', '0.06 M/s', '0.035 M/s', '0.13 M/s', '0.095 M/s', 'rate = change in concentration ÷ time.'],
+ ['A reactant falls from 1.2 M to 0.2 M in 25 s. What is the average rate of disappearance?', '0.04 M/s', '0.008 M/s', '0.056 M/s', '0.048 M/s', 'rate = change in concentration ÷ time.'],
+ ['A reactant falls from 0.5 M to 0.3 M in 100 s. What is the average rate of disappearance?', '0.002 M/s', '0.003 M/s', '0.008 M/s', '0.005 M/s', 'rate = change in concentration ÷ time.'],
+ ['A reactant falls from 0.8 M to 0.6 M in 100 s. What is the average rate of disappearance?', '0.002 M/s', '0.006 M/s', '0.014 M/s', '0.008 M/s', 'rate = change in concentration ÷ time.']]);
+
+ESI.unit(11, 'chemistry', 'Unit 5: Chemical equilibrium',
+`- A reversible reaction reaches equilibrium when both rates are equal.
+- Le Chatelier: the system shifts to oppose a change.
+= Kc = concentrations of products ÷ reactants, each raised to its coefficient`,
+[['A reversible reaction is written with the sign', '⇌', '→', '=', '↑', 'Answer: ⇌'],
+ ['At equilibrium the concentrations of reactants and products', 'stay constant', 'are always equal', 'keep changing', 'become zero', 'Answer: stay constant'],
+ ['Adding more reactant shifts an equilibrium', 'towards the products', 'towards the reactants', 'nowhere', 'until the reaction stops', 'Answer: towards the products'],
+ ['The product of the Haber process is', 'ammonia', 'sulfuric acid', 'nitric oxide', 'methane', 'Answer: ammonia'],
+ ['In the Kc expression the concentrations of products are', 'on top', 'at the bottom', 'left out', 'added to the reactants', 'Answer: on top'],
+ ['A very small Kc means that at equilibrium there are', 'mostly reactants', 'mostly products', 'no reactants', 'only catalysts', 'Answer: mostly reactants'],
+ ['For H₂ + I₂ ⇌ 2HI at equilibrium: [H₂] = 4 M, [I₂] = 2 M, [HI] = 4 M. What is Kc?', '2', '0.5', '4/3', '3', 'Kc = [HI]²/([H₂][I₂]).'],
+ ['For H₂ + I₂ ⇌ 2HI at equilibrium: [H₂] = 0.5 M, [I₂] = 1 M, [HI] = 8 M. What is Kc?', '128', '16', '0.00781', '32/3', 'Kc = [HI]²/([H₂][I₂]).'],
+ ['For H₂ + I₂ ⇌ 2HI at equilibrium: [H₂] = 2 M, [I₂] = 4 M, [HI] = 2 M. What is Kc?', '0.5', '0.25', '2', '2/3', 'Kc = [HI]²/([H₂][I₂]).'],
+ ['For H₂ + I₂ ⇌ 2HI at equilibrium: [H₂] = 1 M, [I₂] = 1 M, [HI] = 8 M. What is Kc?', '64', '8', '0.0156', '65', 'Kc = [HI]²/([H₂][I₂]).']]);
+
+ESI.unit(11, 'biology', 'The science of biology',
+`- Observe, ask, form a hypothesis, experiment, analyse, conclude.
+- A control group lets you compare.
+- A theory is supported by much evidence.`,
+[['A possible explanation that can be tested is a', 'hypothesis', 'fact', 'law', 'result', 'Answer: hypothesis'],
+ ['What should follow an experiment?', 'analysing the data', 'observing the problem', 'forming a hypothesis', 'asking the question', 'Answer: analysing the data'],
+ ['The branch of biology that studies cells is', 'cytology', 'ecology', 'taxonomy', 'palaeontology', 'Answer: cytology'],
+ ['The study of microorganisms is', 'microbiology', 'zoology', 'botany', 'anatomy', 'Answer: microbiology'],
+ ['The study of plants is', 'botany', 'zoology', 'mycology', 'entomology', 'Answer: botany'],
+ ['The study of organisms and their environment is', 'ecology', 'genetics', 'histology', 'embryology', 'Answer: ecology'],
+ ['Making yoghurt is an example of', 'biotechnology', 'astronomy', 'geology', 'mechanics', 'Answer: biotechnology'],
+ ['An experiment that keeps all other factors the same is a', 'fair test', 'biased test', 'guess', 'survey', 'Answer: fair test'],
+ ['Bars used to compare categories make a', 'bar graph', 'map', 'essay', 'label', 'Answer: bar graph'],
+ ['A vaccine protects by', 'preparing the immune system', 'killing all body cells', 'replacing the blood', 'lowering body temperature', 'Answer: preparing the immune system']]);
+
+ESI.unit(11, 'biology', 'Animals',
+`- Vertebrates have a backbone; invertebrates do not.
+- Homeotherms keep a constant body temperature.
+- Insects may go through complete or incomplete metamorphosis.`,
+[['Animals with moist skin that live both in water and on land are', 'amphibians', 'reptiles', 'birds', 'mammals', 'Answer: amphibians'],
+ ['Which has a hard outer skeleton?', 'an insect', 'an earthworm', 'a fish', 'a jellyfish', 'Answer: an insect'],
+ ['A crab belongs to the', 'arthropods', 'molluscs', 'annelids', 'echinoderms', 'Answer: arthropods'],
+ ['A snail belongs to the', 'molluscs', 'arthropods', 'chordates', 'cnidarians', 'Answer: molluscs'],
+ ['A starfish belongs to the', 'echinoderms', 'annelids', 'sponges', 'reptiles', 'Answer: echinoderms'],
+ ['Simple animals with many pores in their bodies are', 'sponges', 'flatworms', 'insects', 'fishes', 'Answer: sponges'],
+ ['The animal group with the most species is', 'arthropods', 'mammals', 'birds', 'amphibians', 'Answer: arthropods'],
+ ['Animals that eat only plants are', 'herbivores', 'carnivores', 'omnivores', 'decomposers', 'Answer: herbivores'],
+ ['Reptiles are covered with', 'dry scales', 'feathers', 'hair', 'moist skin', 'Answer: dry scales'],
+ ['The body temperature of a frog', 'changes with the surroundings', 'stays constant', 'is always 37 °C', 'is always above 40 °C', 'Answer: changes with the surroundings']]);
+
+ESI.unit(11, 'biology', 'Enzymes',
+`- Enzymes are protein catalysts with an active site.
+- Temperature, pH and substrate concentration change their rate.
+- Inhibitors slow them; cofactors help them.`,
+[['The substance an enzyme acts on is its', 'substrate', 'product', 'cofactor', 'inhibitor', 'Answer: substrate'],
+ ['Enzymes are made in cells by', 'ribosomes', 'lysosomes', 'the cell wall', 'vacuoles', 'Answer: ribosomes'],
+ ['At low temperature most enzymes work', 'slowly', 'at their fastest', 'never again', 'twice as fast', 'Answer: slowly'],
+ ['After a reaction an enzyme is', 'free to be used again', 'destroyed', 'turned into product', 'stored as fat', 'Answer: free to be used again'],
+ ['Salivary amylase starts digestion in the', 'mouth', 'stomach', 'large intestine', 'liver', 'Answer: mouth'],
+ ['Which enzyme digests proteins?', 'trypsin', 'amylase', 'lipase', 'catalase', 'Answer: trypsin'],
+ ['A metal ion needed by an enzyme is a', 'cofactor', 'substrate', 'inhibitor', 'product', 'Answer: cofactor'],
+ ['Raising the substrate concentration at first', 'increases the rate', 'stops the reaction', 'denatures the enzyme', 'lowers the temperature', 'Answer: increases the rate'],
+ ['The lock and key idea explains why enzymes are', 'specific', 'coloured', 'large', 'heavy', 'Answer: specific'],
+ ['Poisons such as cyanide often act as enzyme', 'inhibitors', 'activators', 'substrates', 'coenzymes', 'Answer: inhibitors']]);
+
+ESI.unit(11, 'biology', 'Genetics',
+`- A gene is a length of DNA; alleles are its forms.
+- A dominant allele shows when one copy is present.
+- Mitosis gives identical cells; meiosis gives gametes.`,
+[['Chromosomes are made of DNA and', 'protein', 'starch', 'cellulose', 'fat', 'Answer: protein'],
+ ['The shape of DNA is a', 'double helix', 'single ring', 'flat sheet', 'sphere', 'Answer: double helix'],
+ ['The first offspring of two pure-breeding parents are the', 'F1 generation', 'parent generation', 'F2 generation', 'gametes', 'Answer: F1 generation'],
+ ['A heterozygous genotype is', 'Aa', 'AA', 'aa', 'A', 'Answer: Aa'],
+ ['If T (tall) is dominant, a Tt plant is', 'tall', 'short', 'medium', 'of no height', 'Answer: tall'],
+ ['Mitosis produces', 'two identical cells', 'four different cells', 'one cell', 'gametes', 'Answer: two identical cells'],
+ ['Sickle cell anaemia is caused by', 'a gene mutation', 'a virus', 'lack of exercise', 'cold weather', 'Answer: a gene mutation'],
+ ['The sex of a child depends on whether the father passes on', 'an X or a Y chromosome', 'a mitochondrion', 'a ribosome', 'a cell wall', 'Answer: an X or a Y chromosome'],
+ ['A chart showing inheritance in a family is a', 'pedigree', 'rainfall graph', 'food web', 'key', 'Answer: pedigree'],
+ ['The position of a gene on a chromosome is its', 'locus', 'codon', 'allele', 'gamete', 'Answer: locus']]);
+
+ESI.unit(11, 'biology', 'Population and natural resources',
+`= growth = (births + immigration) − (deaths + emigration)
+- Carrying capacity is the largest population an area can support.
+- Renewable resources can be replaced; non-renewable ones cannot.`,
+[['The number of births per 1000 people in a year is the', 'birth rate', 'death rate', 'growth rate', 'density', 'Answer: birth rate'],
+ ['Movement of individuals out of an area is', 'emigration', 'immigration', 'natality', 'mortality', 'Answer: emigration'],
+ ['An S-shaped growth curve is called', 'logistic', 'exponential', 'linear', 'random', 'Answer: logistic'],
+ ['Which factor does not depend on population density?', 'drought', 'competition', 'disease', 'predation', 'Answer: drought'],
+ ['Renewable resources', 'can be replaced naturally', 'can never be replaced', 'are all minerals', 'do not exist', 'Answer: can be replaced naturally'],
+ ['Planting trees on bare land is', 'afforestation', 'deforestation', 'desertification', 'urbanisation', 'Answer: afforestation'],
+ ['The clearing of forests is', 'deforestation', 'afforestation', 'irrigation', 'conservation', 'Answer: deforestation'],
+ ['A species in danger of disappearing is', 'endangered', 'common', 'domestic', 'invasive', 'Answer: endangered'],
+ ['Biodiversity means', 'the variety of living things', 'the number of people', 'the area of a country', 'the amount of rain', 'Answer: the variety of living things'],
+ ['The Ethiopian wolf lives mainly in the', 'highlands', 'lowland deserts', 'Red Sea', 'rainforests', 'Answer: highlands']]);
+
+ESI.unit(11, 'english', 'Tenses',
+`- Present perfect: have/has + past participle.
+- Past perfect: had + past participle (the earlier past action).
+- Past continuous: was/were + -ing.`,
+[['She ___ here since 2020.', 'has lived', 'lives', 'is living', 'live', 'Answer: has lived'],
+ ['When we arrived, the match ___.', 'had started', 'has started', 'starts', 'is starting', 'Answer: had started'],
+ ['By next June I ___ my studies.', 'will have finished', 'finished', 'have finished', 'finish', 'Answer: will have finished'],
+ ['Look! The children ___ in the yard.', 'are playing', 'play', 'played', 'has played', 'Answer: are playing'],
+ ['Water ___ at 100 °C at sea level.', 'boils', 'is boiling', 'boiled', 'boil', 'Answer: boils'],
+ ['I ___ my keys yesterday.', 'lost', 'have lost', 'lose', 'had been losing', 'Answer: lost'],
+ ['He ___ dinner when the phone rang.', 'was cooking', 'cooks', 'has cooked', 'is cooking', 'Answer: was cooking'],
+ ['They ___ for two hours before the bus came.', 'had been waiting', 'are waiting', 'have waited', 'wait', 'Answer: had been waiting'],
+ ['This time tomorrow we ___ to Adama.', 'will be travelling', 'travelled', 'have travelled', 'travel', 'Answer: will be travelling'],
+ ['I ___ this film already.', 'have seen', 'see', 'am seeing', 'had see', 'Answer: have seen']]);
+
+ESI.unit(11, 'english', 'Conditionals, wishes and reported speech',
+`- If + present, will + verb.
+- If + had done, would have done.
+- wish + past for now; wish + had done for the past.
+- Reported speech moves the tense back.`,
+[['If you mix blue and yellow, you ___ green.', 'get', 'got', 'would get', 'had got', 'Answer: get'],
+ ['If I had studied, I ___ the test.', 'would have passed', 'will pass', 'passed', 'pass', 'Answer: would have passed'],
+ ['I wish I ___ more time now.', 'had', 'have', 'will have', 'am having', 'Answer: had'],
+ ['If she ___ early, she will catch the bus.', 'leaves', 'left', 'had left', 'would leave', 'Answer: leaves'],
+ ['He asked me where I ___.', 'lived', 'do live', 'am live', 'living', 'Answer: lived'],
+ ['She said she ___ come the next day.', 'would', 'will', 'shall', 'can', 'Answer: would'],
+ ['Unless you hurry, you ___ late.', 'will be', 'would have been', 'are being', 'were', 'Answer: will be'],
+ ['If only I ___ harder last year!', 'had worked', 'work', 'have worked', 'would work', 'Answer: had worked'],
+ ['"Don\'t be late," he told us. → He told us ___ late.', 'not to be', 'to not being', 'don\'t be', 'not being', 'Answer: not to be'],
+ ['The nurse asked whether I ___ any pain.', 'had', 'have got do', 'am having', 'do have', 'Answer: had']]);
+
+ESI.unit(11, 'english', 'Passive voice and clauses',
+`- Passive: be + past participle.
+- who (people), which (things), whose (possession), where (place).`,
+[['The window ___ by the wind last night.', 'was broken', 'broke', 'is breaking', 'has break', 'Answer: was broken'],
+ ['Coffee ___ in the Kaffa area for centuries.', 'has been grown', 'has grown by', 'is growing', 'have grown', 'Answer: has been grown'],
+ ['The bridge ___ when we visited.', 'was being built', 'built', 'is building', 'has built', 'Answer: was being built'],
+ ['The man ___ car was stolen called the police.', 'whose', 'who', 'which', 'whom', 'Answer: whose'],
+ ['I remember the day ___ we met.', 'when', 'which', 'who', 'whose', 'Answer: when'],
+ ['The book ___ you gave me is useful.', 'that', 'who', 'where', 'whose', 'Answer: that'],
+ ['Teff ___ by many farmers here.', 'is grown', 'grows by', 'is growing', 'grew', 'Answer: is grown'],
+ ['The work must ___ today.', 'be finished', 'finish', 'be finishing', 'finished', 'Answer: be finished'],
+ ['___ by the noise, the baby woke up.', 'Disturbed', 'Disturbing', 'Disturb', 'To disturb', 'Answer: Disturbed'],
+ ['The woman ___ next to me is a doctor.', 'sitting', 'sat to', 'sits', 'who sit', 'Answer: sitting']]);
+
+ESI.unit(11, 'english', 'Verb patterns and modals',
+`- avoid, stop, look forward to + -ing.
+- decide, want + to.
+- make, let + person + verb.
+- must (duty, sure), mustn't (forbidden).`,
+[['She avoided ___ the question.', 'answering', 'to answer', 'answer', 'answered', 'Answer: answering'],
+ ['We decided ___ early.', 'to leave', 'leaving', 'leave', 'left', 'Answer: to leave'],
+ ['My mother made me ___ my room.', 'clean', 'to clean', 'cleaning', 'cleaned', 'Answer: clean'],
+ ['You ___ smoke here; it is forbidden.', 'mustn\'t', 'needn\'t', 'don\'t have to', 'might', 'Answer: mustn\'t'],
+ ['He looks exhausted; he ___ have worked all night.', 'must', 'can\'t', 'shouldn\'t', 'needn\'t', 'Answer: must'],
+ ['I look forward to ___ from you.', 'hearing', 'hear', 'heard', 'be heard', 'Answer: hearing'],
+ ['You ___ see a doctor; that is my advice.', 'should', 'mustn\'t', 'can\'t', 'would', 'Answer: should'],
+ ['He stopped ___ because it harms health.', 'smoking', 'to smoke', 'smoke', 'smoked', 'Answer: smoking'],
+ ['They let us ___ the library.', 'use', 'to use', 'using', 'used', 'Answer: use'],
+ ['___ I borrow your pen, please?', 'May', 'Must', 'Should to', 'Ought', 'Answer: May']]);
+
+ESI.unit(11, 'english', 'Comparison, agreement and linking words',
+`- -er than, the -est, the more ..., the more ...
+- Each + singular verb.
+- although + clause; despite + noun.`,
+[['Today is ___ than yesterday.', 'hotter', 'hot', 'hottest', 'more hot', 'Answer: hotter'],
+ ['She is the ___ student in class.', 'most hardworking', 'more hardworking', 'hardworkinger', 'much hardworking', 'Answer: most hardworking'],
+ ['The sooner we start, ___ we finish.', 'the sooner', 'the soonest', 'sooner the', 'more soon', 'Answer: the sooner'],
+ ['I bought ___ umbrella.', 'an', 'a', 'the a', 'some an', 'Answer: an'],
+ ['He is interested ___ science.', 'in', 'at', 'on', 'of', 'Answer: in'],
+ ['Each of the boys ___ a book.', 'has', 'have', 'having', 'are', 'Answer: has'],
+ ['Neither the teacher nor the students ___ here.', 'are', 'is', 'am', 'be', 'Answer: are'],
+ ['___ the rain, we went out.', 'Despite', 'Although', 'Because', 'However', 'Answer: Despite'],
+ ['He was ill, ___ he stayed at home.', 'so', 'because', 'although', 'despite', 'Answer: so'],
+ ['She prefers tea ___ coffee.', 'to', 'than', 'from', 'that', 'Answer: to']]);
+
+ESI.unit(11, 'aptitude', 'Words: synonyms, antonyms and analogies',
+`- Read every option before choosing.
+- In an analogy, say the relationship in a sentence first.`,
+[['Choose the synonym of "rapid".', 'fast', 'slow', 'weak', 'late', 'Answer: fast'],
+ ['Choose the synonym of "assist".', 'help', 'stop', 'refuse', 'delay', 'Answer: help'],
+ ['Choose the antonym of "accept".', 'refuse', 'receive', 'agree', 'take', 'Answer: refuse'],
+ ['Choose the antonym of "ancient".', 'modern', 'old', 'early', 'past', 'Answer: modern'],
+ ['Choose the synonym of "difficult".', 'hard', 'easy', 'soft', 'plain', 'Answer: hard'],
+ ['Choose the antonym of "arrive".', 'depart', 'reach', 'enter', 'come', 'Answer: depart'],
+ ['Bird is to nest as bee is to', 'hive', 'den', 'stable', 'kennel', 'Answer: hive'],
+ ['Pen is to write as knife is to', 'cut', 'sew', 'paint', 'dig', 'Answer: cut'],
+ ['Doctor is to hospital as teacher is to', 'school', 'farm', 'court', 'market', 'Answer: school'],
+ ['Hot is to cold as light is to', 'dark', 'lamp', 'sun', 'bright', 'Answer: dark']]);
+
+ESI.unit(11, 'aptitude', 'Series and coding',
+`- Check the differences or ratios between terms.
+- In letter series and codes, count the steps in the alphabet.`,
+[['What comes next: 7, 10, 13, 16, 19, …?', '22', '23', '21', '44', 'The differences go up by 0.'],
+ ['What letter comes next: G, I, K, M, …?', 'O', 'P', 'N', 'Q', 'Skip 1 letters each time.'],
+ ['In a code, TEFF is written as UFGG. How is GOLD written?', 'HPME', 'IQNF', 'FNKC', 'GOLD', 'Each letter moves 1 places.'],
+ ['What comes next: 24, 35, 48, 63, 80, …?', '99', '97', '100', '98', 'Squares of consecutive numbers, plus -1.'],
+ ['What comes next: 16, 19, 25, 34, 46, …?', '61', '58', '49', '62', 'The differences go up by 3.'],
+ ['What letter comes next: G, J, M, P, …?', 'S', 'T', 'R', 'U', 'Skip 2 letters each time.'],
+ ['What comes next: 35, 48, 63, 80, 99, …?', '120', '118', '121', '119', 'Squares of consecutive numbers, plus -1.'],
+ ['What comes next: 19, 22, 25, 28, 31, …?', '34', '35', '33', '68', 'The differences go up by 0.'],
+ ['In a code, SALT is written as RZKS. How is BIRD written?', 'AHQC', 'BIRD', 'CJSE', 'ZGPB', 'Each letter moves -1 places.'],
+ ['What comes next: 38, 51, 66, 83, 102, …?', '123', '121', '124', '122', 'Squares of consecutive numbers, plus 2.']]);
+
+ESI.unit(11, 'aptitude', 'Quantitative reasoning',
+`= percentage = part ÷ whole × 100
+= average = sum ÷ count
+= speed = distance ÷ time
+- For work problems, add the rates.`,
+[['A can do a job in 8 days and B in 24 days. Working together, how many days do they need?', '6', '16', '32', '7', 'Add the rates: 1/a + 1/b.'],
+ ['A father is 2 times as old as his son. Their ages add up to 24. How old is the son?', '8', '16', '12', '9', 'son × (1 + 2) = total.'],
+ ['What is 30% of 400?', '120', '40/3', '430', '4000/3', 'Multiply by the percentage over 100.'],
+ ['The average of four marks is 62. Three of them are 45, 42, 75. What is the fourth?', '86', '62', '161', '54', 'Fourth = 4 × average − sum of the others.'],
+ ['Boys and girls in a class are in the ratio 2 : 7. There are 20 boys. How many students are there altogether?', '90', '70', '27', '29', 'One part = 10.'],
+ ['A car covers 360 km in 4 hours. What is its speed?', '90 km/h', '1440 km/h', '356 km/h', '45 km/h', 'Speed = distance ÷ time.'],
+ ['What is 10% of 80?', '8', '90', '800', '9', 'Multiply by the percentage over 100.'],
+ ['What is the average of 70, 41, 72, 57?', '60', '240', '31', '80', 'Sum ÷ count.'],
+ ['How long does it take to travel 80 km at 40 km/h?', '2 hours', '0.5 hours', '4 hours', '40 hours', 'Time = distance ÷ speed.'],
+ ['A father is 3 times as old as his son. Their ages add up to 52. How old is the son?', '13', '39', '17', '26', 'son × (1 + 3) = total.']]);
+
+ESI.unit(11, 'aptitude', 'Logic and data',
+`- In syllogisms, use only what the statements say.
+- In data questions, read the labels before calculating.`,
+[['A school enrolled these students: 2021: 24, 2022: 36, 2023: 30, 2024: 60. What was the average per year?', '37.5', '150', '50', '36', 'Total ÷ 4.'],
+ ['All pilots are adults. All adults are people. Which must be true?', 'All pilots are people.', 'All people are pilots.', 'No pilots are people.', 'All adults are pilots.', 'The chain passes on.'],
+ ['A school enrolled these students: 2021: 60, 2022: 24, 2023: 36, 2024: 30. By how many did enrolment differ between 2021 and 2024?', '30', '90', '24', '6', 'Subtract.'],
+ ['A school enrolled these students: 2021: 30, 2022: 20, 2023: 60, 2024: 50. In which year was enrolment highest?', '2023', '2021', '2022', '2024', 'Compare the values.'],
+ ['A school enrolled these students: 2021: 30, 2022: 80, 2023: 45, 2024: 40. What was the average per year?', '48.75', '195', '65', '50', 'Total ÷ 4.'],
+ ['A school enrolled these students: 2021: 36, 2022: 24, 2023: 60, 2024: 30. What was the average per year?', '37.5', '150', '50', '36', 'Total ÷ 4.'],
+ ['A school enrolled these students: 2021: 80, 2022: 24, 2023: 45, 2024: 60. What was the average per year?', '52.25', '209', '209/3', '56', 'Total ÷ 4.'],
+ ['A school enrolled these students: 2021: 36, 2022: 24, 2023: 60, 2024: 30. How many were enrolled in all?', '150', '120', '60', '126', 'Add the four values.'],
+ ['A school enrolled these students: 2021: 20, 2022: 36, 2023: 60, 2024: 50. By how many did enrolment differ between 2021 and 2024?', '30', '70', '40', '14', 'Subtract.'],
+ ['A school enrolled these students: 2021: 36, 2022: 80, 2023: 60, 2024: 30. How many were enrolled in all?', '206', '176', '80', '207', 'Add the four values.']]);
+
+ESI.unit(11, 'history', 'Unit 1: History, historiography and human evolution',
+`- History is studied from written, oral and material sources.
+- Primary sources come from the time of the event.
+- Ethiopia has some of the oldest human ancestor fossils.`,
+[['The writing of history and its methods is', 'historiography', 'geography', 'astronomy', 'biology', 'Answer: historiography'],
+ ['A first-hand account from the time of an event is a', 'primary source', 'secondary source', 'textbook', 'rumour', 'Answer: primary source'],
+ ['The study of past life through dug-up remains is', 'archaeology', 'astronomy', 'meteorology', 'economics', 'Answer: archaeology'],
+ ['Oral traditions are passed on by', 'word of mouth', 'printed books only', 'computers', 'satellites', 'Answer: word of mouth'],
+ ['Lucy belongs to the group', 'Australopithecus', 'Homo sapiens', 'Neanderthal', 'dinosaur', 'Answer: Australopithecus'],
+ ['The area where Lucy was found is', 'Hadar in the Afar region', 'Aksum', 'Lalibela', 'Harar', 'Answer: Hadar in the Afar region'],
+ ['The time before writing is called', 'prehistory', 'the modern age', 'the Middle Ages', 'antiquity', 'Answer: prehistory'],
+ ['The age of the first stone tools is the', 'Stone Age', 'Iron Age', 'Bronze Age', 'Space Age', 'Answer: Stone Age'],
+ ['The change from hunting and gathering to farming is the', 'Neolithic revolution', 'Industrial Revolution', 'French Revolution', 'Green Revolution', 'Answer: Neolithic revolution'],
+ ['Homo sapiens means', 'wise human', 'upright ape', 'handy ape', 'ancient fish', 'Answer: wise human']]);
+
+ESI.unit(11, 'history', 'Unit 2: Ancient civilizations up to c. 500 AD',
+`- Early civilizations grew in river valleys: Nile, Tigris and Euphrates, Indus, Huang He.
+- Greece and Rome shaped government and law.`,
+[['The rulers of ancient Egypt were called', 'pharaohs', 'consuls', 'sultans', 'tsars', 'Answer: pharaohs'],
+ ['The picture writing of Egypt was', 'hieroglyphics', 'cuneiform', 'Ge\'ez', 'Latin', 'Answer: hieroglyphics'],
+ ['The writing of the Sumerians was', 'cuneiform', 'hieroglyphics', 'the Latin alphabet', 'Chinese characters', 'Answer: cuneiform'],
+ ['The kingdom of Kush lay in', 'Nubia', 'Greece', 'India', 'Persia', 'Answer: Nubia'],
+ ['Athens is known for an early form of', 'democracy', 'feudalism', 'communism', 'colonialism', 'Answer: democracy'],
+ ['The Great Wall was built in', 'China', 'Egypt', 'Rome', 'Peru', 'Answer: China'],
+ ['The Roman Republic was led by elected', 'consuls', 'pharaohs', 'emperors', 'popes', 'Answer: consuls'],
+ ['Alexander the Great came from', 'Macedonia', 'Carthage', 'Babylon', 'Rome', 'Answer: Macedonia'],
+ ['The ancient Chinese invented', 'paper', 'the telephone', 'the steam engine', 'the radio', 'Answer: paper'],
+ ['The Western Roman Empire fell in', '476 AD', '1453 AD', '44 BC', '800 AD', 'Answer: 476 AD']]);
+
+ESI.unit(11, 'history', 'Unit 3: Ethiopia and the Horn to the end of the 13th century',
+`- D'mt came before Aksum.
+- Aksum traded on the Red Sea and minted coins.
+- The Zagwe built the churches of Lalibela.
+- Muslim states such as Shewa grew.`,
+[['The Cushitic, Semitic and Omotic languages belong to the family', 'Afro-Asiatic', 'Nilo-Saharan', 'Indo-European', 'Niger-Congo', 'Answer: Afro-Asiatic'],
+ ['The state before Aksum, linked with the temple at Yeha, was', 'D\'mt', 'Zagwe', 'Adal', 'Kaffa', 'Answer: D\'mt'],
+ ['The Aksumite king who sent an army to South Arabia was', 'Kaleb', 'Lalibela', 'Susenyos', 'Menelik II', 'Answer: Kaleb'],
+ ['The decline of Aksum is partly linked to', 'the loss of Red Sea trade', 'the Italian invasion', 'the printing press', 'steamships', 'Answer: the loss of Red Sea trade'],
+ ['The Zagwe centre was', 'Roha (Lalibela)', 'Gondar', 'Harar', 'Adulis', 'Answer: Roha (Lalibela)'],
+ ['Before world religions spread, peoples of the Horn mostly followed', 'their own traditional religions', 'Buddhism', 'Hinduism', 'Shinto', 'Answer: their own traditional religions'],
+ ['The best known Zagwe king is', 'Lalibela', 'Ezana', 'Tewodros', 'Iyasu', 'Answer: Lalibela'],
+ ['Aksumite coins show that the state had', 'organised trade', 'no rulers', 'barter only', 'no writing', 'Answer: organised trade'],
+ ['The Sultanate of Shewa was a', 'Muslim state', 'monastery', 'Roman colony', 'Greek city', 'Answer: Muslim state'],
+ ['Aksumite inscriptions were written in Ge\'ez and also', 'Greek', 'French', 'Chinese', 'Swahili', 'Answer: Greek']]);
+
+ESI.unit(11, 'history', 'Unit 4: The Middle Ages and early modern world',
+`- Feudal Europe was based on land held for service.
+- Islam spread from the 7th century.
+- Renaissance, Reformation and voyages of exploration followed.`,
+[['Feudalism was based on', 'land given in return for service', 'factory wages', 'equal voting', 'free trade', 'Answer: land given in return for service'],
+ ['The Byzantine capital was', 'Constantinople', 'Rome', 'Paris', 'London', 'Answer: Constantinople'],
+ ['Islam arose in the', '7th century', '1st century', '12th century', '16th century', 'Answer: 7th century'],
+ ['The Crusades were fought mainly for control of', 'the Holy Land', 'the Americas', 'China', 'Australia', 'Answer: the Holy Land'],
+ ['The Ottomans took Constantinople in', '1453', '1492', '1066', '1789', 'Answer: 1453'],
+ ['Columbus reached the Americas in', '1492', '1453', '1521', '1776', 'Answer: 1492'],
+ ['The Protestant Reformation is linked with', 'Martin Luther', 'Napoleon', 'Galileo', 'Isaac Newton', 'Answer: Martin Luther'],
+ ['Gutenberg is known for the', 'printing press', 'compass', 'steam engine', 'telescope', 'Answer: printing press'],
+ ['The painter of the Mona Lisa was', 'Leonardo da Vinci', 'Michelangelo', 'Raphael', 'Donatello', 'Answer: Leonardo da Vinci'],
+ ['A medieval European serf was', 'tied to the land', 'owner of the kingdom', 'a free merchant', 'head of the church', 'Answer: tied to the land']]);
+
+ESI.unit(11, 'history', 'Unit 5: Peoples and states of Africa to 1500',
+`- African language families: Afro-Asiatic, Niger-Congo, Nilo-Saharan, Khoisan.
+- Ghana, Mali and Songhai grew with the trans-Saharan trade.
+- Swahili towns traded across the Indian Ocean.`,
+[['Khoisan languages are known for their', 'click sounds', 'lack of consonants', 'Latin origin', 'Semitic roots', 'Answer: click sounds'],
+ ['The capital of ancient Ghana was', 'Koumbi Saleh', 'Timbuktu', 'Great Zimbabwe', 'Carthage', 'Answer: Koumbi Saleh'],
+ ['The founder of the Mali empire was', 'Sundiata Keita', 'Sonni Ali', 'Shaka', 'Ezana', 'Answer: Sundiata Keita'],
+ ['The ruler who greatly expanded Songhai in the 15th century was', 'Sonni Ali', 'Sundiata', 'Kaleb', 'Menelik', 'Answer: Sonni Ali'],
+ ['The Berbers lived mainly in', 'North Africa', 'southern Africa', 'Madagascar', 'Central Africa', 'Answer: North Africa'],
+ ['Swahili grew from contact between Bantu speakers and', 'Arab traders', 'Vikings', 'Aztecs', 'Japanese sailors', 'Answer: Arab traders'],
+ ['The wealth of Great Zimbabwe was linked to', 'gold and cattle', 'oil', 'silk farming', 'whaling', 'Answer: gold and cattle'],
+ ['A major good carried north across the Sahara was', 'gold', 'ice', 'rubber', 'cocoa', 'Answer: gold'],
+ ['The Fatimids came to rule', 'Egypt', 'Ghana', 'Kongo', 'Great Zimbabwe', 'Answer: Egypt'],
+ ['Nilo-Saharan languages are spoken mainly in', 'parts of the Nile and Sahel areas', 'western Europe', 'the Cape only', 'Madagascar', 'Answer: parts of the Nile and Sahel areas']]);
+
+ESI.unit(11, 'history', 'Unit 6: Africa and the outside world, 1500 to 1880s',
+`- The Atlantic slave trade took millions of Africans to the Americas.
+- Portuguese, Dutch, Omani and other powers held coastal points.
+- Abolition brought a change to trade in goods.`,
+[['The Portuguese built the fort of Elmina in today\'s', 'Ghana', 'Kenya', 'Egypt', 'Namibia', 'Answer: Ghana'],
+ ['The Atlantic slave trade was driven by the demand for labour on', 'American plantations', 'Asian railways', 'Russian farms', 'European ships only', 'Answer: American plantations'],
+ ['Olaudah Equiano is known for', 'writing about his life under slavery', 'founding Mali', 'building Gondar', 'inventing the compass', 'Answer: writing about his life under slavery'],
+ ['The Omanis drove the Portuguese from much of the', 'East African coast', 'Mediterranean', 'Congo basin', 'Niger delta', 'Answer: East African coast'],
+ ['The Great Trek was made by', 'Boers moving inland', 'Zulus to Europe', 'Portuguese to Brazil', 'Egyptians to Sudan', 'Answer: Boers moving inland'],
+ ['Samori Toure built a state in', 'West Africa', 'southern Africa', 'the Horn', 'Madagascar', 'Answer: West Africa'],
+ ['The king of Buganda who received explorers and missionaries was', 'Mutesa I', 'Shaka', 'Askia', 'Lalibela', 'Answer: Mutesa I'],
+ ['Lewanika was a ruler of the', 'Lozi', 'Asante', 'Somali', 'Tuareg', 'Answer: Lozi'],
+ ['The Asante state was centred on', 'Kumasi', 'Lagos', 'Dakar', 'Zanzibar', 'Answer: Kumasi'],
+ ['Abolitionists were people who', 'wanted to end slavery', 'traded captives', 'built slave forts', 'opposed schools', 'Answer: wanted to end slavery']]);
+
+ESI.unit(11, 'history', 'Unit 7: Ethiopia, 13th to mid-16th century',
+`- The "Solomonic" dynasty took power in 1270.
+- Muslim sultanates, especially Ifat and Adal, grew.
+- Imam Ahmad's war; Portuguese help; battle of Wayna Daga, 1543.`,
+[['The Christian kingdom of this period lay mainly in the', 'central and northern highlands', 'Red Sea islands', 'far south-west lowlands', 'Nubian desert', 'Answer: central and northern highlands'],
+ ['Royal chronicles of the time were written mainly in', 'Ge\'ez', 'Latin', 'Swahili', 'French', 'Answer: Ge\'ez'],
+ ['The Council of Debre Mitmaq under Zara Yaqob dealt with', 'church disputes such as the Sabbath', 'a tax on cars', 'a sea battle', 'printing', 'Answer: church disputes such as the Sabbath'],
+ ['The state of Hadiya was in the', 'south', 'far north', 'Red Sea coast', 'Nubia', 'Answer: south'],
+ ['An important military advantage of Imam Ahmad\'s army was', 'firearms', 'tanks', 'aircraft', 'steam ships', 'Answer: firearms'],
+ ['The battle of Shimbra Kure (1529) was won by', 'Imam Ahmad', 'Lebna Dengel', 'Galawdewos', 'the Portuguese', 'Answer: Imam Ahmad'],
+ ['Galawdewos is the emperor who', 'fought back after Imam Ahmad\'s conquests', 'signed the Wuchale treaty', 'founded Addis Ababa', 'built Aksum', 'Answer: fought back after Imam Ahmad\'s conquests'],
+ ['The Portuguese force of 1541 was led by', 'Christopher da Gama', 'Columbus', 'Magellan', 'Henry the Navigator', 'Answer: Christopher da Gama'],
+ ['The royal woman who sought contact with Portugal was Queen', 'Eleni', 'Taytu', 'Zewditu', 'Mentewab', 'Answer: Eleni'],
+ ['Adal\'s war leader Imam Ahmad was also known as', 'Gragn', 'Abba Jifar', 'Sehul', 'Amlak', 'Answer: Gragn']]);
+
+ESI.unit(11, 'history', 'Unit 8: Ethiopia, mid-16th to mid-19th century',
+`- The Oromo movement and the Gadaa system.
+- Gondar was the royal centre from the 1630s.
+- Era of the Princes, ended with Tewodros II (1855).`,
+[['The Gadaa system divides society into', 'grades that pass through in turn', 'hereditary castes only', 'provinces with kings', 'trade guilds', 'Answer: grades that pass through in turn'],
+ ['The general assembly under Gadaa is the', 'Gumi (Caffee)', 'Senate', 'Parliament of Gondar', 'Divan', 'Answer: Gumi (Caffee)'],
+ ['The leader chosen for one Gadaa term is the', 'Abba Gadaa', 'Ras', 'Negus', 'Sultan', 'Answer: Abba Gadaa'],
+ ['Moggaasa was a way of', 'adopting people into a clan', 'paying tax', 'crowning emperors', 'building walls', 'Answer: adopting people into a clan'],
+ ['The old city of Harar was protected by', 'its wall (jugol)', 'a sea moat', 'a glacier', 'a Roman fort', 'Answer: its wall (jugol)'],
+ ['Mentewab was a powerful', 'empress in Gondar', 'sultan of Harar', 'king of Kaffa', 'Portuguese captain', 'Answer: empress in Gondar'],
+ ['Ras Mikael Sehul came from', 'Tigray', 'Shewa', 'Harar', 'Jimma', 'Answer: Tigray'],
+ ['In the early 19th century the kingdom of Shewa was expanded by', 'Sahle Selassie', 'Susenyos', 'Abba Jifar', 'Imam Ahmad', 'Answer: Sahle Selassie'],
+ ['The Gibe states grew partly through', 'long-distance trade', 'whaling', 'oil exports', 'railways', 'Answer: long-distance trade'],
+ ['Kassa Hailu took the throne name', 'Tewodros II', 'Yohannes IV', 'Menelik II', 'Takla Giyorgis', 'Answer: Tewodros II']]);
+
+ESI.unit(11, 'history', 'Unit 9: The age of revolutions, 1789 to 1815',
+`- The Industrial Revolution began in Britain.
+- The American (1776) and French (1789) revolutions.
+- Napoleon's rise and fall; the Congress of Vienna.`,
+[['The first industry changed by new machines in Britain was', 'textiles', 'computing', 'aircraft', 'plastics', 'Answer: textiles'],
+ ['James Watt is known for improving the', 'steam engine', 'telephone', 'aeroplane', 'printing press', 'Answer: steam engine'],
+ ['The first president of the United States was', 'George Washington', 'Thomas Jefferson', 'Abraham Lincoln', 'Benjamin Franklin', 'Answer: George Washington'],
+ ['Before 1789, French society was divided into three', 'Estates', 'castes', 'age grades', 'dynasties', 'Answer: Estates'],
+ ['The prison stormed at the start of the French Revolution was the', 'Bastille', 'Kremlin', 'Colosseum', 'Alamo', 'Answer: Bastille'],
+ ['The Declaration of the Rights of Man was made in', 'France', 'Russia', 'Japan', 'Egypt', 'Answer: France'],
+ ['The French king executed during the revolution was', 'Louis XVI', 'Louis XIV', 'Napoleon III', 'Charles I', 'Answer: Louis XVI'],
+ ['Napoleon became emperor in', '1804', '1789', '1815', '1871', 'Answer: 1804'],
+ ['The harsh period led by Robespierre is called the', 'Reign of Terror', 'Renaissance', 'Cold War', 'Great Depression', 'Answer: Reign of Terror'],
+ ['The Congress of Vienna met because of the defeat of', 'Napoleon', 'Hitler', 'Caesar', 'Shaka', 'Answer: Napoleon']]);
+
+ESI.unit(11, 'geography', 'Landforms of Africa',
+`- Africa is mostly plateau.
+- The Great Rift Valley was formed by faulting.
+- Highest peaks: Kilimanjaro (Africa), Ras Dashen (Ethiopia).`,
+[['Africa is often described as a', 'plateau continent', 'island continent', 'frozen continent', 'continent of plains only', 'Answer: plateau continent'],
+ ['The highest mountain in Africa is', 'Kilimanjaro', 'Ras Dashen', 'Mount Kenya', 'Toubkal', 'Answer: Kilimanjaro'],
+ ['The highest mountains of Ethiopia are the', 'Simien Mountains', 'Atlas Mountains', 'Drakensberg', 'Ahaggar', 'Answer: Simien Mountains'],
+ ['The Great Rift Valley was formed by', 'faulting', 'wind erosion', 'glaciers', 'coral growth', 'Answer: faulting'],
+ ['Lake Tana is the source of the', 'Blue Nile', 'White Nile', 'Awash', 'Omo', 'Answer: Blue Nile'],
+ ['The Omo River flows into', 'Lake Turkana', 'the Red Sea', 'Lake Tana', 'the Atlantic Ocean', 'Answer: Lake Turkana'],
+ ['The mountains of north-west Africa are the', 'Atlas', 'Drakensberg', 'Simien', 'Ruwenzori', 'Answer: Atlas'],
+ ['The Drakensberg mountains are in', 'southern Africa', 'West Africa', 'the Horn', 'North Africa', 'Answer: southern Africa'],
+ ['The Sahara is a', 'desert', 'rainforest', 'mountain range', 'river delta', 'Answer: desert'],
+ ['The Afar depression lies in the', 'north-east of Ethiopia', 'far south-west of Ethiopia', 'Cape region', 'Congo basin', 'Answer: north-east of Ethiopia']]);
+
+ESI.unit(11, 'geography', 'Climate and drainage of Africa',
+`- Climate zones run from equatorial to Mediterranean.
+- Drainage goes to the Atlantic, Indian and Mediterranean, or stays inland.
+- Temperature falls as altitude rises.`,
+[['An inland drainage basin in Africa is the', 'Lake Chad basin', 'Congo basin', 'Niger basin', 'Orange basin', 'Answer: Lake Chad basin'],
+ ['A Mediterranean climate has its rain mainly in', 'winter', 'summer', 'every season equally', 'no season', 'Answer: winter'],
+ ['An equatorial climate has', 'high rainfall all year', 'no rain', 'very cold winters', 'frequent snow', 'Answer: high rainfall all year'],
+ ['The savanna climate is also called', 'tropical continental', 'polar', 'tundra', 'marine west coast', 'Answer: tropical continental'],
+ ['The Nile flows into the', 'Mediterranean Sea', 'Red Sea', 'Atlantic Ocean', 'Indian Ocean', 'Answer: Mediterranean Sea'],
+ ['Africa\'s largest ocean drainage system is that of the', 'Atlantic', 'Indian', 'Pacific', 'Arctic', 'Answer: Atlantic'],
+ ['The Congo River flows into the', 'Atlantic Ocean', 'Indian Ocean', 'Red Sea', 'Mediterranean Sea', 'Answer: Atlantic Ocean'],
+ ['A desert receives', 'very little rain', 'very heavy rain', 'snow all year', 'daily monsoon floods', 'Answer: very little rain'],
+ ['As altitude rises, temperature usually', 'falls', 'rises', 'stays the same', 'doubles', 'Answer: falls'],
+ ['Tropical rainforest grows mainly near the', 'equator', 'poles', 'Cape', 'centre of the Sahara', 'Answer: equator']]);
+
+ESI.unit(11, 'geography', 'Population',
+`= birth rate = births ÷ population × 1000
+= natural increase % = (birth rate − death rate) ÷ 10
+= dependency ratio = (young + old) ÷ working age × 100
+= doubling time ≈ 70 ÷ growth rate`,
+[['A town has 2,450,000 males and 2,500,000 females. What is the sex ratio (males per 100 females)?', '98', '102', '49.5', '−50000', 'Males ÷ females × 100.'],
+ ['A country has 10,000,000 people and 350,000 live births in a year. What is the crude birth rate per 1000?', '35', '350', '3.5', '28.6', 'CBR = births ÷ population × 1000.'],
+ ['A population grows at 7% a year. Using the rule of 70, in about how many years will it double?', '10 years', '490 years', '100/7 years', '20 years', 'Doubling time ≈ 70 ÷ growth rate.'],
+ ['The crude birth rate is 32 per 1000 and the crude death rate 10 per 1000. What is the rate of natural increase in per cent?', '2.2%', '22%', '4.2%', '0.22%', '(CBR − CDR) ÷ 10.'],
+ ['A town has 50,000 males and 40,000 females. What is the sex ratio (males per 100 females)?', '125', '80', '55.6', '10000', 'Males ÷ females × 100.'],
+ ['A region has 80,000 people and a density of 200 per km². What is its area in km²?', '400', '80000', '4000', '40', 'Area = population ÷ density.'],
+ ['38% of a population is under 15 and 10% is over 64. What is the age dependency ratio per 100 working-age people (1 decimal place)?', '92.3', '48', '52', '73.1', 'Dependants ÷ working-age × 100.'],
+ ['The crude birth rate is 35 per 1000 and the crude death rate 15 per 1000. What is the rate of natural increase in per cent?', '2%', '20%', '5%', '0.2%', '(CBR − CDR) ÷ 10.'],
+ ['A town has 110,000 males and 100,000 females. What is the sex ratio (males per 100 females)?', '110', '90.9', '52.4', '10000', 'Males ÷ females × 100.'],
+ ['A country has 8,000,000 people and 320,000 live births in a year. What is the crude birth rate per 1000?', '40', '400', '4', '25', 'CBR = births ÷ population × 1000.']]);
+
+ESI.unit(11, 'geography', 'Economy and natural resources',
+`- Primary: farming, fishing, mining.
+- Secondary: making goods.
+- Tertiary: services.
+- Coffee is a leading Ethiopian export.`,
+[['Farming, fishing and mining are', 'primary activities', 'secondary activities', 'tertiary activities', 'quaternary activities', 'Answer: primary activities'],
+ ['Making cloth in a factory is a', 'secondary activity', 'primary activity', 'tertiary activity', 'hunting activity', 'Answer: secondary activity'],
+ ['Teaching and banking are', 'tertiary activities', 'primary activities', 'secondary activities', 'extracting activities', 'Answer: tertiary activities'],
+ ['Subsistence farming mainly produces food for', 'the family', 'export', 'factories abroad', 'tourists', 'Answer: the family'],
+ ['A leading export crop of Ethiopia is', 'coffee', 'rubber', 'cocoa', 'palm oil', 'Answer: coffee'],
+ ['Nigeria\'s main export is', 'petroleum', 'coffee', 'tea', 'wool', 'Answer: petroleum'],
+ ['South Africa is well known for mining', 'gold and diamonds', 'coral', 'amber', 'pearls', 'Answer: gold and diamonds'],
+ ['Pastoralism is mainly practised in', 'dry lowlands', 'dense rainforest', 'polar ice', 'city centres', 'Answer: dry lowlands'],
+ ['Trade between countries is', 'international trade', 'barter', 'retail', 'subsistence', 'Answer: international trade'],
+ ['Ecotourism lets visitors', 'enjoy nature with little damage', 'open mines', 'cut forests', 'hunt rare animals', 'Answer: enjoy nature with little damage']]);
+
+ESI.unit(11, 'geography', 'Environment and map work',
+`- Removing plants speeds erosion; terraces and trees slow it.
+= real distance = map distance × scale
+- Contours join places of equal height.`,
+[['Soil erosion is increased by', 'removing plant cover', 'planting trees', 'terracing', 'contour ploughing', 'Answer: removing plant cover'],
+ ['Terracing helps to', 'reduce erosion on slopes', 'increase runoff', 'remove soil', 'dry up rivers', 'Answer: reduce erosion on slopes'],
+ ['The key of a map shows', 'what the symbols mean', 'the news date', 'the price of land', 'the author\'s age', 'Answer: what the symbols mean'],
+ ['The direction opposite to north-east is', 'south-west', 'south-east', 'north-west', 'west', 'Answer: south-west'],
+ ['Desertification means', 'land becoming like desert', 'forests spreading', 'lakes forming', 'cities shrinking', 'Answer: land becoming like desert'],
+ ['Global warming is linked mainly to', 'greenhouse gases', 'phases of the moon', 'earthquakes', 'tides', 'Answer: greenhouse gases'],
+ ['A renewable source of electricity used in Ethiopia is', 'hydropower', 'coal', 'diesel', 'petroleum', 'Answer: hydropower'],
+ ['A contour line joins places of equal', 'height', 'rainfall', 'temperature', 'population', 'Answer: height'],
+ ['Lines of latitude run', 'east to west', 'north to south', 'through both poles', 'diagonally', 'Answer: east to west'],
+ ['GIS stands for', 'Geographic Information System', 'General Island Survey', 'Global Iron Source', 'Ground Ice Station', 'Answer: Geographic Information System']]);
 
 ESI.unit(11, 'economics', 'Demand and supply',
 `- Law of demand: other things equal, when price rises, quantity demanded falls.
