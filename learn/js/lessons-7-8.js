@@ -59,18 +59,121 @@ Deebii kee walqixxaattii jalqabaa keessa galchi: 2 × 6 + 5 = 17.`,
  ['2x − 4 = 10 yoo ta\'e, x = ?', '7', '3', '5', '14', '2x = 14, x = 7.'],
  ['5x + 3 = 28 yoo ta\'e, x = ?', '5', '6', '25', '31', '5x = 25, x = 5.']]);
 
-ESI.unit(8, 'science', 'Seelii (The cell)',
-`Seeliin bu'uura lubbu qabeeyyii hundaati.
-## Kutaalee seelii
-- Niwukiliyasii: hojii seelii to'ata.
-- Membireenii seelii: waan seelii seenuu fi ba'u to'ata.
-- Saayitoopilaazimii: dhangala'aa kutaaleen biroo keessa jiran.
-## Biqiltuu fi bineensa
-Seeliin biqiltuu dallaa seelii (cell wall) fi kilooroopilaastii qaba. Seeliin bineensaa hin qabu.`,
-[['Bu\'uurri lubbu qabeeyyii maali?', 'Seelii', 'Tishuu', 'Orgaanii', 'Dhiiga', 'Lubbu qabeessi hundi seelii irraa ijaarama.'],
- ['Kutaan hojii seelii to\'atu kami?', 'Niwukiliyasii', 'Dallaa seelii', 'Saayitoopilaazimii', 'Vaakiyuulii', 'Niwukiliyasiin odeeffannoo sanyii qaba.'],
- ['Seelii biqiltuu keessatti qofa kan argamu kami?', 'Kilooroopilaastii', 'Niwukiliyasii', 'Saayitoopilaazimii', 'Membireenii seelii', 'Kilooroopilaastiin nyaata qopheessa.'],
- ['Biqiltuun ifa aduutiin nyaata qopheessuun maal jedhama?', 'Footoosintesisii', 'Hargansuu', 'Bullaa\'uu', 'Hurka ta\'uu', 'Footoosintesisiin kilooroopilaastii keessatti raawwatama.']]);
+ESI.unit(8, 'science', 'Boqonnaa 1: Qorannaa saayinsaawaa',
+`- Safara: qaama hin beekamne qaama beekamaa waliin madaaluu.
+- Bu'uuraa: hanga (kg), dheerina (m), yeroo (s), teempireechara (K).
+= ρ = m / V
+= °F = (9/5)°C + 32
+= K = °C + 273`,
+[['Yuunitiin SI dheerinaa kami?', 'Meetira', 'Kiiloogiraamii', 'Sekondii', 'Keelviinii', 'Dheerinni meetiraan safarama.'],
+ ['Kanneen keessaa safara aadaa kan ta\'e kami?', 'Taakkuu', 'Meetira', 'Liitirii', 'Giraamii', 'Taakkuun harka namaati.'],
+ ['1 kg giraamii meeqa?', '1000 g', '100 g', '10 g', '10000 g', 'Kiiloo jechuun 1000.'],
+ ['2 m saantimeetira meeqa?', '200 cm', '20 cm', '2000 cm', '2 cm', '1 m = 100 cm.'],
+ ['Bishaan qulqulluun teempireechara meeqatti cabbaa\'a?', '0 °C', '100 °C', '37 °C', '−273 °C', 'Cabbiin 0 °C tti uumama.'],
+ ['Wanti hangi isaa 20 g, qabeen isaa 4 cm³ ta\'e rukkinni isaa meeqa?', '5 g/cm³', '80 g/cm³', '16 g/cm³', '24 g/cm³', '20 ÷ 4.'],
+ ['Qorannaa saayinsaawaa keessatti yaaliin maaliif fayyada?', 'Mala dha\'uu mirkaneessuuf', 'Ragaa dhoksuuf', 'Gaaffii balleessuuf', 'Safara dhiisuuf', 'Yaaliin ragaa kenna.'],
+ ['Qabee dhangala\'aa safaruuf maaltu fayyada?', 'Silindarii safaraa', 'Ruulara', 'Teermomeetira', 'Madaalii', 'Sararoota qabee qaba.'],
+ ['Yuunitiin qabee kami?', 'm³', 'm²', 'kg', 'N', 'Qabeen dheerina sadii baay\'isuudha.'],
+ ['Humni yuunitii maaliin safarama?', 'Niwutoonii', 'Meetira', 'Liitirii', 'Keelviinii', 'Yuunitiin isaa N dha.']]);
+
+ESI.unit(8, 'science', 'Boqonnaa 2: Qabiyyee fi caasaa maatarii',
+`- Maatariin qabee fi hanga qaba.
+- Atoomii: niwukilasii (pirootoonii +, niwutiroonii) fi elektiroonii (−).
+= Z = lakkoofsa pirootoonii
+= A = p + n
+- Molakiyuuliin atoomota walitti hidhaman qaba.`,
+[['Kanneen keessaa maatarii kan ta\'e kami?', 'Qilleensa', 'Gaaddidduu', 'Ifa', 'Yaada', 'Qilleensi qabee fi hanga qaba.'],
+ ['Giddu-galli atoomii maal jedhama?', 'Niwukilasii', 'Membireenii', 'Molakiyuulii', 'Oorbiitii ala', 'Pirootoonii fi niwutiroonii qaba.'],
+ ['Elektiroonoonni chaarjii maalii qabu?', 'Negaatiivii', 'Poozatiivii', 'Hin qaban', 'Lamaanuu', 'Mallattoon isaanii (−).'],
+ ['Atoomiin pirootoonii 3 qabu lakkoofsi atoomaawaa isaa meeqa?', '3', '6', '7', '4', 'Z = p.'],
+ ['Z = 5, A = 11 yoo ta\'e niwutiroonii meeqa?', '6', '5', '11', '16', '11 − 5.'],
+ ['Molakiyuuliin bishaanii foormulaan isaa kami?', 'H₂O', 'CO₂', 'O₂', 'NaCl', 'Haayidiroojiinii 2, oksijiinii 1.'],
+ ['H₂O keessatti atoomii meeqatu jira?', '3', '2', '1', '4', 'H lama, O tokko.'],
+ ['Kanneen keessaa elementii kan ta\'e kami?', 'Oksijiinii', 'Bishaan', 'Ashaboo nyaataa', 'Kaarboon daayooksaayidii', 'Elementiin atoomii gosa tokkoo qaba.'],
+ ['Mallattoon sooddiyeemii kami?', 'Na', 'So', 'S', 'N', 'Na dha.'],
+ ['Mallattoon kaalsiyeemii kami?', 'Ca', 'C', 'Cl', 'K', 'Ca dha.']]);
+
+ESI.unit(8, 'science', 'Boqonnaa 3: Kompaawundoota ramaduu',
+`- Orgaanikii: kaarboonii irratti ijaarama. Inorgaanikii: kan biroo.
+= Alkeenii (alkane): CₙH₂ₙ₊₂
+= Alkiinii (alkene): CₙH₂ₙ
+= Alkaayinii (alkyne): CₙH₂ₙ₋₂
+= Asiidii + beezii → ashaboo + bishaan`,
+[['Foormulaan miiteenii kami?', 'CH₄', 'C₂H₆', 'CO₂', 'H₂O', 'Kaarboonii 1, haayidiroojiinii 4.'],
+ ['Alkiiniin (alkene) kaarboonii 2 qabu kami?', 'C₂H₄', 'C₂H₆', 'C₂H₂', 'CH₄', 'CₙH₂ₙ.'],
+ ['Loomiin dhandhama akkamii qabdi?', 'Dhangaggaa\'aa', 'Hadhaawaa', 'Mi\'aawaa', 'Soogiddaa', 'Asiidii qabdi.'],
+ ['Saamunaan harka keessatti mucucaataa kan ta\'u maaliif?', 'Amala beezii waan qabuuf', 'Asiidii cimaa waan ta\'eef', 'Ashaboo nyaataa waan ta\'eef', 'Sibiila waan ta\'eef', 'Beeziin ni mucucaata.'],
+ ['Liitmasiin diimaan cuquliisa yoo ta\'e furmaanni sun maali?', 'Beezii', 'Asiidii', 'Ashaboo qofa', 'Bishaan qulqulluu', 'Beeziin cuquliisa godha.'],
+ ['MgO oksaayidii gosa kamii ti?', 'Beezawaa', 'Asiidawaa', 'Ashaboo', 'Orgaanikii', 'Sibiila irraa uumame.'],
+ ['SO₂ oksaayidii gosa kamii ti?', 'Asiidawaa', 'Beezawaa', 'Niiwtiraalii', 'Ashaboo', 'Sibiilalawaa irraa.'],
+ ['Asiidiin salfarikii foormulaan isaa kami?', 'H₂SO₄', 'HCl', 'NaOH', 'HNO₂', 'H₂SO₄ dha.'],
+ ['Ashaboon nyaataa foormulaan isaa kami?', 'NaCl', 'CaO', 'NaOH', 'KCl₂', 'Sooddiyeemii kiloorayidii.'],
+ ['Kompaawundiin orgaanikii yeroo gubatu gaasii kam kenna?', 'CO₂', 'He', 'Ne', 'Na', 'Kaarbooniin oksijiinii waliin makama.']]);
+
+ESI.unit(8, 'science', 'Boqonnaa 4: Sirnoota qaamaa namaa fi fayyaa',
+`- Gogaa: eegumsa, miira, teempireechara.
+- Maashaa: sochii. Lafee: deeggarsa fi eegumsa.
+- Bullaa'insa: afaan → isoofagasii → garaacha → mar'imaan.
+- Hargansuu: O₂ galcha, CO₂ baasa.
+- Onnee: goloota 4. Wal-hormaataa: dhaloota haaraa.`,
+[['Miirri tuttuqaa irra caalaa kutaa qaamaa kamiin beekama?', 'Gogaa', 'Lafee', 'Tiruu', 'Kalee', 'Gogaan narvii qaba.'],
+ ['Kanneen keessaa lafeen dheeraan kami?', 'Lafee tafaa', 'Lafee mataa', 'Cinaacha', 'Lafee gurraa', 'Lukaa keessa jira.'],
+ ['Nyaanni afaan keessatti maaliin caccabfama?', 'Ilkaanii fi salivaan', 'Sombaan', 'Kaleedhaan', 'Onneedhaan', 'Daakuun jalqaba.'],
+ ['Garaachi nyaata maaliin caccabsa?', 'Asiidii fi enzaayimii', 'Oksijiinii', 'Dafqa', 'Spermii', 'Cuunfaa garaachaa.'],
+ ['Qilleensi jalqaba karaa kamiin seena?', 'Funyaan', 'Gurra', 'Ija', 'Onnee', 'Funyaan calala.'],
+ ['Gaasiin seelota keenyaaf barbaachisu kami?', 'Oksijiinii', 'Heeliyeemii', 'Naayitiroojinii qofa', 'Kaarboon daayooksaayidii', 'Anniisaa baasuuf.'],
+ ['Dhiigni diimaa kan ta\'u maaliif?', 'Heemoogiloobiinii', 'Pilaazimaa', 'Seelota adii', 'Bishaan', 'Seelota diimaa keessa jira.'],
+ ['Rukuttaan onnee eessatti harkaan dhagahama?', 'Harka mogolee', 'Rifeensa', 'Qeensa', 'Ilkaan', 'Ateeriin itti siqa.'],
+ ['Ulfi namaa ji\'a meeqa turti?', '9', '3', '12', '24', 'Naannoo ji\'a sagal.'],
+ ['Fayyaa qaamaaf maaltu gaarii dha?', 'Nyaata madaalawaa fi sochii', 'Tamboo', 'Hirriba dhiisuu', 'Bishaan dhiisuu', 'Qaama jabeessa.']]);
+
+ESI.unit(8, 'science', 'Boqonnaa 5: Sirnakkoo fi qabeenya uumamaa',
+`- Sirnakkoo: lubbu-qabeeyyii fi naannoo isaanii.
+- Qopheessituu → soorattuu → burkuteessituu.
+- Funcaa soorataa walitti hidhamee saaphuuphee uuma.
+- Kunuunsa: in-situ (iddoo isaatti), ex-situ (iddoo biraatti).`,
+[['Kanneen keessaa lubbu-qabeessa (biotic) kan ta\'e kami?', 'Muka', 'Dhagaa', 'Bishaan', 'Qilleensa', 'Mukni ni guddata.'],
+ ['Muka irraa maal arganna?', 'Oksijiinii fi nyaata', 'Pilaastikii', 'Sibiila', 'Ashaboo', 'Footosinteesisii.'],
+ ['Marga → hoolaa → waraabessa keessatti soorattuu jalqabaa kami?', 'Hoolaa', 'Marga', 'Waraabessa', 'Aduu', 'Marga nyaatti.'],
+ ['Fangasiin sirnakkoo keessatti maal hojjeta?', 'Wantoota du\'an diiga', 'Ifa irraa nyaata qopheessa', 'Bineensa adamsa', 'Rooba uuma', 'Burkuteessituu.'],
+ ['Raammoon garaa namaa keessa jiraattu hariiroo maalii agarsiisti?', 'Maxxantummaa', 'Wal-utubbii', 'Piriideeshinii', 'Kunuunsa', 'Namni ni miidhama.'],
+ ['Bineensonni bosonaa yoo adamsaman maal ta\'u?', 'Ni badu', 'Ni baay\'atu', 'Ni jabaatu', 'Homaa hin ta\'an', 'Sanyiin ni hir\'ata.'],
+ ['Biyyeen qonnaaf gaarii kan ta\'e kami?', 'Biyyee walmakaa (loam)', 'Cirrachaa qofa', 'Dhagaa', 'Suphee cimaa qofa', 'Bishaan giddu-galeessa qaba.'],
+ ['Beeladoonni baay\'een lafa tokko dheeduun maal fida?', 'Dhiqama biyyee', 'Bosona dabaluu', 'Bishaan qulqulluu', 'Lafa gabbisuu', 'Lafti ni qullaawa.'],
+ ['Ispeesiimeenii zoo keessatti kunuunsuun gosa kamii ti?', 'Ex-situ', 'In-situ', 'Marsaa', 'Funcaa', 'Iddoo jireenyaan alatti.'],
+ ['Qabeenya haaromfamu (renewable) kami?', 'Bishaan', 'Boba\'aa dhagaa', 'Warqee', 'Sibiila albuudaa', 'Roobaan deebi\'a.']]);
+
+ESI.unit(8, 'science', 'Boqonnaa 6: Sirna soolaarii',
+`- Aduun urjii, handhuura sirna soolaarii.
+- Pilaaneetota 8: Meerkurii, Veenusii, Lafa, Maarsii, Juuppiitarii, Saatarnii, Yuuraanusii, Neeptuunii.
+- Ji'i saatalaayitii uumamaa Lafaati.`,
+[['Ifni fi ho\'i Lafaa irra caalaa eessaa dhufa?', 'Aduu', 'Ji\'a', 'Urjiiwwan fagoo', 'Juuppiitarii', 'Aduun madda anniisaa.'],
+ ['Pilaaneetii irra jiraannu maal jedhama?', 'Lafa', 'Maarsii', 'Veenusii', 'Saatarnii', 'Lafa dha.'],
+ ['Pilaaneetiin Lafaatti dhiyaatu kan Aduu irraa lammaffaa kami?', 'Veenusii', 'Maarsii', 'Meerkurii', 'Neeptuunii', 'Lammaffaa dha.'],
+ ['Pilaaneetiin Maarsii booda dhufu kami?', 'Juuppiitarii', 'Saatarnii', 'Lafa', 'Yuuraanusii', 'Tartiiba shanaffaa.'],
+ ['Ji\'i ifa isaa eessaa argata?', 'Aduu irraa calaqqisiisa', 'Ofii isaa uuma', 'Lafa irraa qofa', 'Koometii irraa', 'Ji\'i ifa hin uumu.'],
+ ['Lafti siiqqee ofii irra si\'a tokko naannawuuf sa\'aatii meeqa fudhatti?', '24', '12', '365', '30', 'Guyyaa tokko.'],
+ ['Waggaan tokko guyyaa meeqa naannoo?', '365', '30', '7', '100', 'Lafti Aduu marsiti.'],
+ ['Sochiin Lafti Aduu naannawuu maal jedhama?', 'Mariinsa (revolution)', 'Hurkuu', 'Hollannaa', 'Calaqqee', 'Waggaa tokko fudhata.'],
+ ['Kanneen keessaa urjii kan ta\'e kami?', 'Aduu', 'Lafa', 'Ji\'a', 'Maarsii', 'Ifa ofii qabdi.'],
+ ['Qaamni xixiqqaan dhagaa kan Aduu marsu maal jedhama?', 'Astirooyidii', 'Urjii', 'Saatalaayitii', 'Gaaddidduu', 'Sabata keessa jiru.']]);
+
+ESI.unit(8, 'science', 'Boqonnaa 7: Ta\'iiwwan uumamaa',
+`- Ifni sarara sirriin deema.
+- Sagaleen hollannaa irraa uumama; iddoo duwwaa hin darbu.
+- Ho'i qaama ho'aa irraa gara qabbanaa'aatti yaa'a.
+- Daandiin elektirikii cufaan kaarentii dabarsa.
+- Maagineetii: N fi S.`,
+[['Kanneen keessaa madda ifaa kan ta\'e kami?', 'Ibsaa', 'Daawwitii', 'Kitaaba', 'Dhagaa', 'Ifa ofii kenna.'],
+ ['Daawwitii keessatti of arguun maal irratti hundaa\'a?', 'Calaqqee ifaa', 'Sagalee', 'Ho\'a', 'Maagineetii', 'Ifni ni deebi\'a.'],
+ ['Sagaleen gurra keenya kan ga\'u maaliin?', 'Qilleensaan', 'Iddoo duwwaadhaan', 'Ifaan', 'Maagineetiin', 'Meedhiyeemii barbaada.'],
+ ['Bakakkaan yeroo balaqqeessa\'u maaltu dursa mul\'ata?', 'Ifa', 'Sagalee', 'Lamaanuu walqixa', 'Homaa', 'Ifni saffisaa dha.'],
+ ['Uffanni jabbiiroo maaliif nu ho\'isa?', 'Ho\'i akka hin baane waan ittisuuf', 'Ho\'a waan uumuuf', 'Qilleensa waan qabbaneessuuf', 'Ifa waan kennuuf', 'Ho\'a tursa.'],
+ ['Wayaan elektirikii maaliif pilaastikiin haguugama?', 'Elektirikiin akka nama hin miineef', 'Ifa akka kennuuf', 'Ulfaataa ta\'uuf', 'Maagineetii ta\'uuf', 'Pilaastikiin hin dabarsu.'],
+ ['Swiichiin yoo banamu bulbiin maal ta\'a?', 'Ni dhaama', 'Ni ibsa', 'Ni cabbaa\'a', 'Ni guddata', 'Daandiin ni kutama.'],
+ ['Poolonni maagineetii faallaan (N fi S) maal godhu?', 'Wal harkisu', 'Wal dhiibu', 'Homaa hin godhan', 'Ni badu', 'Harkisuu dha.'],
+ ['Kanneen keessaa maagineetiin kan hin harkifamne kami?', 'Muka', 'Mismaara sibiilaa', 'Ayiranii', 'Niikeela', 'Muki maagineetawaa miti.'],
+ ['Teempireechara safaruuf maaltu fayyada?', 'Teermomeetira', 'Kompaasii', 'Ruulara', 'Baatirii', 'Ho\'ina safara.']]);
 
 ESI.unit(8, 'english', 'Past simple tense',
 `We use the past simple for actions that finished in the past.

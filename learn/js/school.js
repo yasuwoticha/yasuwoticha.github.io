@@ -71,6 +71,22 @@
 
   // Exam plans: one exam every second Saturday from "start". Topics are [English, Afaan Oromo]; no questions here.
   ESI.plans = {
+    '8:science': { start: '2027-01-02', topics: [
+      ['Measurement and scientific investigation', 'Safara fi qorannaa saayinsaawaa'],
+      ['Temperature, density and scientific notation', 'Teempireechara, rukkina fi barreeffama saayinsaawaa'],
+      ['Matter and atoms', 'Maatarii fi atoomii'],
+      ['Organic compounds', 'Kompaawundoota orgaanikii'],
+      ['Oxides, acids, bases and salts', 'Oksaayidii, asiidii, beezii fi ashaboo'],
+      ['Revision of units 1 to 3', 'Irra-deebii boqonnaa 1-3'],
+      ['Skin, muscles and bones', 'Gogaa, maashaa fi lafee'],
+      ['Digestion and breathing', 'Bullaa\'insa nyaataa fi hargansuu'],
+      ['Blood circulation and reproduction', 'Marsaa dhiigaa fi wal-hormaataa'],
+      ['Ecosystems and conservation', 'Sirnakkoo fi kunuunsa'],
+      ['The solar system', 'Sirna soolaarii'],
+      ['Light, sound, heat, electricity and magnetism', 'Ifa, sagalee, ho\'a, elektirikii fi maagineetii'],
+      ['Revision of units 4 to 7', 'Irra-deebii boqonnaa 4-7'],
+      ['Model exam: all seven units', 'Qormaata moodeelaa: boqonnaa 1-7']
+    ] },
     '12:physics': { start: '2027-01-02', topics: [
       ['Physics in other fields', 'Fiiziksii dameewwan biroo keessatti'],
       ['Projectile motion', 'Sochii darbatamaa'],
