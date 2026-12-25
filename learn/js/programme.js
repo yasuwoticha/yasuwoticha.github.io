@@ -73,14 +73,14 @@ G-7, part 5|G-7, part 5|Grammar and reading 5
 G-7, part 6|G-7, part 6|Grammar and reading 6
 G-7, part 7|G-7, part 7|Grammar and reading 7
 G-7, part 8|G-7, part 8|Grammar and reading 8
-G-8: rational numbers|G-8: scientific investigation|Grammar and reading 9
-G-8: squares, cubes and roots|G-8: matter and atoms|Grammar and reading 10
-G-8: equations and inequalities|G-8: compounds|Grammar and reading 11
-G-8: similar figures|G-8: skin, muscles, bones, digestion|Grammar and reading 12
-G-8: angles and Pythagoras|G-8: breathing, blood, reproduction|Grammar and reading 13
-G-8: circles|G-8: ecosystems and resources|Grammar and reading 14
-G-8: solids|G-8: the solar system|Grammar and reading 15
-G-8: probability|G-8: light, sound, heat, electricity|Grammar and reading 16
+G-8: rational numbers|G-8: scientific investigation|G-8: Units 1 and 2
+G-8: squares, cubes and roots|G-8: matter and atoms|G-8: Unit 3
+G-8: equations and inequalities|G-8: compounds|G-8: Units 4 and 5
+G-8: similar figures|G-8: skin, muscles, bones, digestion|G-8: Unit 6
+G-8: angles and Pythagoras|G-8: breathing, blood, reproduction|G-8: Unit 7
+G-8: circles|G-8: ecosystems and resources|G-8: Unit 8
+G-8: solids|G-8: the solar system|G-8: Unit 9
+G-8: probability|G-8: light, sound, heat, electricity|G-8: Unit 10
 G-7 revision|G-7 revision|Past exam practice 1
 G-8 revision|G-8 revision|Past exam practice 2
 G-7 and G-8 worksheet|G-7 and G-8 questions|Past exam practice 3

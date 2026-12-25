@@ -71,6 +71,22 @@
 
   // Exam plans: one exam every second Saturday from "start". Topics are [English, Afaan Oromo]; no questions here.
   ESI.plans = {
+    '8:english': { start: '2027-01-02', topics: [
+      ['Economic activities in rural areas', 'Sochii dinagdee baadiyyaa'],
+      ['Types of calendars', 'Gosoota kaalaandarii'],
+      ['Traffic rules', 'Seera tiraafikaa'],
+      ['Endemic animals', 'Bineensota Itoophiyaa qofaa'],
+      ['Livestock farming', 'Horsiisa horii'],
+      ['Revision of units 1 to 5', 'Irra-deebii boqonnaa 1-5'],
+      ['Afforestation', 'Bosona dhaabuu'],
+      ['Charity', 'Arjooma'],
+      ['Personal hygiene', 'Qulqullina dhuunfaa'],
+      ['Gender equality', 'Wal-qixxummaa saalaa'],
+      ['Computer technology', 'Teeknooloojii kompiitaraa'],
+      ['Conversation and punctuation', 'Haasaa fi sirna tuqaalee'],
+      ['Revision of units 6 to 10', 'Irra-deebii boqonnaa 6-10'],
+      ['Model exam: all ten units', 'Qormaata moodeelaa: boqonnaa 1-10']
+    ] },
     '8:science': { start: '2027-01-02', topics: [
       ['Measurement and scientific investigation', 'Safara fi qorannaa saayinsaawaa'],
       ['Temperature, density and scientific notation', 'Teempireechara, rukkina fi barreeffama saayinsaawaa'],
