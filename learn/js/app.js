@@ -150,6 +150,31 @@
         '</span>' + ext(ESI.libraryBase + r[0], t('open'), 'small ghost') + '</li>';
     }).join('') + '</ul></details>';
   }
+  /* Notes and worksheets grouped by the unit named in the file. */
+  function byUnit(rows) {
+    var groups = {};
+    rows.forEach(function (r) {
+      var key = !r[5] ? 'none' : r[5].indexOf(' ') < 0 ? r[5] : 'many';
+      (groups[key] = groups[key] || []).push(r);
+    });
+    return Object.keys(groups).filter(function (k) { return +k; }).sort(function (a, b) { return a - b; }).map(function (k) {
+      return fold(t('unit') + ' ' + k, groups[k]);
+    }).join('') + fold(t('severalUnits'), groups.many || []) + fold(groups.none && groups.none.length === rows.length ?
+      t('notesSheets') : t('noUnit'), groups.none || []);
+  }
+  function extraShelf(kind) {
+    var rows = (ESI.library || []).filter(function (r) { return r[2] === kind; });
+    return head(t(kind === 'other' ? 'otherSubjects' : 'unsorted'), t('members'), '#/library') + ESI.grades.concat(['']).map(function (g) {
+      var mine = lib(kind, g);
+      return mine.length ? '<h2>' + (g ? t('grade') + ' ' + g : t('noGrade')) + '</h2>' + fold(t('examPapers'), lib(kind, g, true)) +
+        byUnit(lib(kind, g, false)) : '';
+    }).join('') + (rows.length ? '' : '<p class="empty">' + t('noFiles') + '</p>');
+  }
+  function extraCard(kind) {
+    var n = (ESI.library || []).filter(function (r) { return r[2] === kind; }).length;
+    return n ? '<a class="card person" href="#/library/' + kind + '"><span class="avatar">+</span><span><strong>' +
+      t(kind === 'other' ? 'otherSubjects' : 'unsorted') + '</strong><small>' + n + ' ' + t('fileWord') + '</small></span></a>' : '';
+  }
   function libName(id) { return id === 'entrance' ? t('entranceAll') : id === 'boarding' ? t('boarding') : sname(id); }
   /* What each teacher looks after: [subject, grade] pairs; grade '' means the file name states no grade. */
   function shelf(id) {
@@ -168,18 +193,18 @@
     return Object.keys(seen).length;
   }
   function libraryHome() {
-    return head(t('files'), t('members')) + groups(studyLink()) + '<div class="grid">' + Object.keys(ESI.teachers).map(function (id) {
+    return head(t('byTeacher'), t('members')) + groups(studyLink()) + '<div class="grid">' + Object.keys(ESI.teachers).map(function (id) {
       var p = ESI.teachers[id], subjects = Object.keys(ESI.classesOf(id)).filter(function (s) { return s !== 'programming'; });
       return shelfCount(id) ? '<a class="card person" href="#/library/' + id + '"><span class="avatar">' + initials(p.name) +
         '</span><span><strong>' + esc(p.name) + '</strong><small>' + esc(subjects.map(sname).join(', ')) + '</small><small>' +
         shelfCount(id) + ' ' + t('fileWord') + '</small></span></a>' : '';
-    }).join('') + '</div>';
+    }).join('') + extraCard('other') + extraCard('unsorted') + '</div>';
   }
   function libraryTeacher(id) {
     return head(ESI.teachers[id].name, t('members'), '#/library') + shelf(id).map(function (p) {
       var where = p[1] === null ? '' : ' · ' + (p[1] === '' ? t('noGrade') : t('grade') + ' ' + p[1]);
       return '<h2>' + esc(libName(p[0]) + where) + '</h2>' + fold(t('examPapers'), lib(p[0], p[1], true)) +
-        fold(t('notesSheets'), lib(p[0], p[1], false));
+        byUnit(lib(p[0], p[1], false));
     }).join('');
   }
   function examShelf(g, stream) {
@@ -200,7 +225,7 @@
     return '<section class="hero"><p class="eyebrow">' + t('founded') + '</p><h1>' + t('heroTitle') + '</h1><p>' + t('heroText') + '</p>' +
       '<a class="btn sun" href="' + (mine ? '#/grade/' + mine : '#/learn') + '">' +
       (mine ? t('myGrade') + ' ' + mine : t('start')) + '</a><a class="btn outline" href="#/about">' + t('story') + '</a></section>' +
-      groups(studyLink() + codeLink()) + '<p><a class="btn" href="#/library">' + t('files') + '</a></p>' + examBanner() +
+      groups(studyLink() + codeLink()) + '<p><a class="btn" href="#/library">' + t('byTeacher') + '</a></p>' + examBanner() +
       (notes.length ? '<h2>' + t('notices') + '</h2>' + newsList(notes, '→') : '') +
       '<h2>' + t('chooseGrade') + '</h2>' + gradeGrid() +
       '<h2>' + t('how') + '</h2><ol class="steps"><li>' + t('how1') + '</li><li>' + t('how2') + '</li><li>' +
@@ -255,7 +280,7 @@
           path + '">' + t('note') + '</a><a class="btn small" href="#/practice/' + path + '">' + t('practice') + '</a></span></li>';
       }).join('') + '</ul><p class="hint">' + t('starter') + '</p><h2>' + t('files') + '</h2>' +
       (files.length || lib(id, g).length ? '<p class="hint">' + t('members') + '</p>' + (files.length ? newsList(files, '↓') : '') +
-        fold(t('examPapers'), lib(id, g, true)) + fold(t('notesSheets'), lib(id, g, false)) + groups(studyLink()) :
+        fold(t('examPapers'), lib(id, g, true)) + byUnit(lib(id, g, false)) + groups(studyLink()) :
         '<p class="hint">' + t('noFiles') + '</p>');
   }
 
@@ -359,7 +384,7 @@
             return ESI.codeTeacher[l.id] === id;
           }).map(function (l) { return l.title.replace(' basics', ''); }).join(', ');
           return '<li>' + esc(what) + ' <small>' + t('grade') + ' ' + classes[s].join(', ') + '</small></li>';
-        }).join('') + '</ul>' + (shelfCount(id) ? '<a href="#/library/' + id + '">' + t('files') + ' (' + shelfCount(id) + ')</a>' : '') +
+        }).join('') + '</ul>' + (shelfCount(id) ? '<a href="#/library/' + id + '">' + t('byTeacher') + ' (' + shelfCount(id) + ')</a>' : '') +
         '</div></div>';
     }).join('') + '</div><p class="center">' + t('contact') + ': <a href="mailto:' + esc(C.contactEmail) + '">' +
       esc(C.contactEmail) + '</a>' + (!IN_APP && C.portfolioUrl ? '<br><a href="' + esc(C.portfolioUrl) + '">' +
@@ -398,7 +423,7 @@
       case 'try': return tryPage(lesson(p[1]) ? p[1] : '');
       case 'team': return team();
       case 'about': return about();
-      case 'library': return ESI.teachers[p[1]] ? libraryTeacher(p[1]) : libraryHome();
+      case 'library': return ESI.teachers[p[1]] ? libraryTeacher(p[1]) : /^(other|unsorted)$/.test(p[1]) ? extraShelf(p[1]) : libraryHome();
       case 'progress': return progress();
       default: return home();
     }
