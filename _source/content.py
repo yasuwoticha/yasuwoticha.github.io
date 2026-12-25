@@ -33,13 +33,14 @@ NAV = [
 GLANCE = [
     ("Builds software", "Python, Java and the web", "photo/code.webp", "/projects/java-applications/"),
     ("Builds machines", "Models made from scratch", "models/helicopter-cover.webp", "/projects/mechanical-prototypes/"),
-    ("Founded an initiative", "300+ rural students", "photo/phone.webp", "/projects/scholars-initiative/"),
+    ("Founded an initiative", "150+ rural students", "photo/phone.webp", "/projects/scholars-initiative/"),
     ("Teaches", "Mathematics and aptitude", "photo/chalk.webp", "/experience/"),
 ]
 
 ABOUT = (
     "I'm Yasin Woticha Nure, from Oromia, Ethiopia. I finished high school at Dodola Ifa Boru Special "
-    "Boarding School in 2025. Now I teach myself computer science and AI, and I run the Ethiopian Scholars "
+    "Boarding School in 2025. Since then I have been teaching myself computer science and AI, volunteering as a "
+    "tutor and with the Red Cross, helping my family on our farm, and running the Ethiopian Scholars "
     "Initiative for students in rural areas and small towns who have few learning materials."
 )
 
@@ -70,10 +71,10 @@ LANGUAGES = [
 SCENES = [
     {"kind": "signal", "image": "hero-1920.webp", "alt": "A web of connected lines",
      "title": "A network for students far from the city",
-     "text": "The Ethiopian Scholars Initiative connects mentors with rural students across four regions."},
+     "text": "The Ethiopian Scholars Initiative connects mentors with rural students across four zones of Oromia."},
     {"kind": "photo", "image": "photo/desk.webp", "alt": "A study desk at night with a laptop and books",
      "title": "2021: Dodola Ifa Boru boarding school",
-     "text": "Four years on a full-ride merit scholarship, finishing with a 95.53% average."},
+     "text": "Four years on a full-ride merit scholarship, finishing with a 95.48% average."},
     {"kind": "poster", "image": "cover-aircraft.svg", "alt": "Line drawing of a small aircraft",
      "title": "Recycled materials that flew",
      "text": "A motorized model aircraft, a live flight demonstration and a 30,000 ETB grant."},
@@ -105,17 +106,18 @@ EXPERIENCE = [
      "place": "Ethiopian Scholars Initiative, Oromia", "period": "July 2025 to present",
      "url": "/projects/scholars-initiative/",
      "points": [
-         "Founded a virtual network connecting academic mentors with 300+ rural high school students.",
-         "Works across West Arsi, East Arsi, Bale and East Shewa, with 85%+ active participation.",
+         "Founded a virtual network connecting volunteer mentors with 150+ rural students.",
+         "90% of them succeeded in their exams with the team's support.",
+         "Works across the West Arsi, East Arsi, Bale and East Shewa zones of Oromia.",
          "Structured and delivered live Zoom sessions on STEM subjects, digital literacy and academic advising.",
          "Organized a student assembly in Nagele Metema in November 2026 to launch peer tutoring for Grades 5 to 10.",
      ]},
-    {"tab": "Mathematics mentor", "role": "Mathematics and Aptitude Lead Mentor",
-     "place": "Summer Boarding School Prep Program, Dodola and surrounding districts", "period": "2023 to 2025",
+    {"tab": "Independent tutoring", "role": "Volunteer tutor, working independently",
+     "place": "Dodola and surrounding areas", "period": "2023 to July 2025",
      "points": [
-         "Designed problem-solving drills in mathematics and spatial logic for boarding school scholarship exams.",
-         "Led a team of five volunteers.",
-         "Used Zoom to grow the program from one town to four surrounding districts.",
+         "Tutored students on my own for the Grade 8 ministry examination and the boarding school entrance examination.",
+         "Designed problem-solving drills in mathematics and spatial logic.",
+         "Taught Grade 9 students during the summer while I was at boarding school.",
      ]},
     {"tab": "Charity and Red Cross", "role": "Founder and Community Lead",
      "place": "School Charity Club and Ethiopian Red Cross", "period": "2022 to present",
@@ -129,6 +131,11 @@ EXPERIENCE = [
          "Looked after 50+ computer terminals.",
          "Diagnosed hardware and firmware faults and brought five broken desktop PCs back to work.",
      ]},
+    {"tab": "Family farm", "role": "Family responsibility",
+     "place": "Our family farm, Oromia", "period": "2025 to present",
+     "points": [
+         "Help my family with the work on our farm, alongside study and volunteering.",
+     ]},
 ]
 
 # group: software, engineering, simulation, community
@@ -139,14 +146,15 @@ PROJECTS = [
      "summary": "A virtual network of mentors for students in rural areas and small towns.",
      "why": "Many students outside the cities have little access to learning materials or someone to ask. I started this to change that.",
      "how": ["Live Zoom sessions on STEM, digital literacy and academic advising",
-             "300+ students across four regions", "85%+ active participation"],
+             "150+ students across four zones of Oromia", "90% of them succeeded in their exams"],
      "tags": ["Founder", "Zoom", "STEM", "Mentoring"],
-     "facts": [("Students", "300+"), ("Regions", "4"), ("Participation", "85%+"), ("Since", "July 2025")],
+     "facts": [("Students", "150+"), ("Zones", "4"), ("Succeeded", "90%"), ("Since", "July 2025")],
      "body": """
 <h2>Why I started it</h2>
 <p>Students in rural areas and small towns in Ethiopia often lack learning materials and guidance that students elsewhere take for granted. The Ethiopian Scholars Initiative connects them with strong academic mentors online.</p>
+<p>It began in 2023, when I was tutoring students on my own for the ministry and boarding school entrance examinations. In July 2025 I formed a team and founded the Initiative, and the idea grew from there.</p>
 <h2>What happens</h2>
-<p>Mentors run live, interactive sessions on STEM subjects and digital literacy, and advise students about their studies. The network reaches students in West Arsi, East Arsi, Bale and East Shewa.</p>
+<p>Mentors run live, interactive sessions on STEM subjects and digital literacy, and advise students about their studies. The network reaches students in the West Arsi, East Arsi, Bale and East Shewa zones of Oromia.</p>
 <h2>What comes next</h2>
 <p>In November 2026 a student assembly in Nagele Metema launched peer tutoring for Grades 5 to 10, so that students can also learn from one another between sessions.</p>
 <p><a class="button" href="/learn/">Open the free learning platform</a></p>
@@ -255,7 +263,7 @@ RECOGNITION = [
         ("4 yr", "Full-ride boarding scholarship", "A four-year merit award for secondary school.", "2021 to 2025"),
     ]),
     ("Examinations and study", [
-        ("95.53", "High school average", "Ranked in the top two of the class from Grade 9 to Grade 12.", "2025"),
+        ("95.48", "High school average", "Four-year average, Grades 9 to 12. Top two in class.", "2025"),
         ("565.72", "Ethiopian school leaving examination, out of 600",
          "Mathematics 98.33, Chemistry 97.5, Physics 93.22, Biology 93, English 92, Scholastic Aptitude 91.67.", "2025"),
     ]),
@@ -274,9 +282,9 @@ TIMELINE = [
     ("2021", "Ifa Boru", "Entering boarding school in Dodola on a full-ride merit scholarship.", False),
     ("2022", "Community service", "Starting the school Charity Club and serving with the Red Cross.", False),
     ("2023", "Teaching on my own", "Preparing students for Grade 8 and boarding entrance exams in my town and nearby areas.", False),
-    ("2025", "Graduation", "A 95.53% average and 565.72 out of 600 in the school leaving examination.", False),
+    ("2025", "Graduation", "A 95.48% four-year average and 565.72 out of 600 in the school leaving examination.", False),
     ("July 2025", "The Initiative", "Founding the Ethiopian Scholars Initiative with a team of volunteer students.", False),
-    ("2025 to now", "Self-study year", "Computer science, AI and software, alongside the Initiative.", False),
+    ("2025 to now", "Self-study and service", "Computer science and AI, volunteer tutoring, Red Cross service and helping on the family farm.", False),
     ("Next", "University", "Studying software and AI.", True),
 ]
 
@@ -299,7 +307,7 @@ MODEL_PHOTOS = [
 STORY = [
     ("Dodola", "photo/desk.webp", "A study desk at night", [
         "In 2021 I entered Dodola Ifa Boru Special Boarding School on a full-ride merit scholarship.",
-        "I looked after the computer lab as a student volunteer, and stayed in the top two of my class from Grade 9 to Grade 12. I graduated in 2025 with a 95.53% average.",
+        "I looked after the computer lab as a student volunteer, and stayed in the top two of my class from Grade 9 to Grade 12. I graduated in 2025 with a four-year average of 95.48%.",
     ]),
     ("Making things", MODEL_PHOTOS, "", [
         "I like to build the thing and see whether it works. I have made models of magnetic levitation, a hydraulic excavator, a helicopter and a wind turbine.",
@@ -307,10 +315,10 @@ STORY = [
     ]),
     ("Other students", "photo/chalk.webp", "A hand writing on a chalkboard", [
         "I prepared younger students for boarding school entrance exams, and organized books and materials for students who could not afford them.",
-        "From 2023 I taught on my own in my town and the surrounding areas. In July 2025, after finishing high school, I formed a team of volunteer students and founded the Ethiopian Scholars Initiative, because students in rural areas and small towns too often have no learning materials and nobody to ask.",
+        "From 2023 I taught on my own in my town and the surrounding areas. In July 2025, after finishing high school, I formed a team of volunteer students and founded the Ethiopian Scholars Initiative, because students in rural areas and small towns too often have no learning materials and nobody to ask. The idea has grown to reach four zones of Oromia.",
     ]),
-    ("The year between", "photo/laptop.webp", "Program code on a laptop screen", [
-        "Since finishing school I have been teaching myself computer science and AI: Python, Java, web technologies, algorithms and simulation, while running the Initiative.",
+    ("Since school", "photo/laptop.webp", "Program code on a laptop screen", [
+        "Since finishing school I have been teaching myself computer science and AI: Python, Java, web technologies, algorithms and simulation. Alongside it I tutor as a volunteer, serve with the Red Cross, run the Initiative and help my family on our farm.",
     ]),
     ("What's next", "", "", [
         "I want to study software and artificial intelligence at university, and bring that back to build useful tools for places with few resources.",
@@ -320,6 +328,7 @@ STORY = [
 BEYOND = [
     ("Red Cross", "Community health and youth emergency support."),
     ("Charity Club", "Books and learning materials for students who needed them."),
+    ("Family farm", "Helping my family with the work on our farm."),
     ("Five languages", "Afaan Oromo, Amharic, English, Arabic and some French."),
 ]
 

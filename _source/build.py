@@ -430,7 +430,7 @@ def resume():
     body += block("Education", (
         "<h3>Self-directed computer science and software study</h3><p>2025 to present. Python, object-oriented "
         "programming, data structures and algorithms, prompt engineering and web technologies.</p>"
-        "<h3>Dodola Ifa Boru Special Boarding School</h3><p>High school diploma, 2021 to 2025. Average 95.53%, "
+        "<h3>Dodola Ifa Boru Special Boarding School</h3><p>High school diploma, 2021 to 2025. Four-year average 95.48%, "
         "top two in class. Ethiopian school leaving examination: 565.72 out of 600.</p>"))
     body += block("Experience and leadership", experience_html)
     body += block("Projects", bullets("<strong>%s.</strong> %s" % (e(p["title"]), e(p["summary"]))
