@@ -52,6 +52,23 @@
   assign[12] = assign[11];
   ESI.teacherOf = function (g, subject) { return ESI.teachers[assign[g][subject]]; };
 
+  ESI.codeTeacher = { html: 'rahmato', css: 'rahmato', js: 'yasin', php: 'yasin', java: 'tulu', python: 'tulu' };
+
+  // Our story, as [English, Afaan Oromo].
+  ESI.story = [
+    ['From 2023, while I was still at boarding school, I taught on my own in Dodola and the surrounding areas. During the summer breaks I helped students prepare for the Grade 8 ministry examination and the boarding school entrance examination, and I taught Grade 9 students.',
+     'Bara 2023 irraa eegalee, osoo mana barumsaa bultii barachaa jiruu, Doddolaa fi naannoo ishee jiranitti dhuunfaa kootti barsiisaan ture. Boqonnaa gannaa keessa barattoonni qormaata ministeeraa kutaa 8 fi qormaata seensa mana barumsaa bultiif akka qophaa\'an nan gargaare, barattoota kutaa 9 illee nan barsiise.'],
+    ['After I finished high school in 2025, I brought together a team of talented students who give their time freely, without any payment. In July 2025 we founded the Ethiopian Scholars Initiative.',
+     'Bara 2025 barnoota sadarkaa lammaffaa erga xumuree booda, barattoota cimoo kaffaltii tokko malee yeroo isaanii bilisaan kennan garee tokkotti nan walitti qabe. Adoolessa 2025 keessa Ethiopian Scholars Initiative hundeessine.']
+  ];
+  // Shown until the Google Sheet has its own "timeline" rows: [date, title, details] in each language.
+  ESI.history = [
+    [['2023', 'Teaching begins', 'Independent classes in Dodola and nearby areas: Grade 8 ministry exam, boarding entrance exam and Grade 9 summer lessons.'],
+     ['2023', 'Barsiisuun jalqabame', 'Doddolaa fi naannoo isheetti barnoota dhuunfaa: qormaata ministeeraa kutaa 8, qormaata seensa mana barumsaa bultii fi barnoota gannaa kutaa 9.']],
+    [['July 2025', 'Initiative founded', 'A volunteer team joins. All teaching is free.'],
+     ['Adoolessa 2025', 'Initiative hundeeffame', 'Gareen tola ooltotaa makame. Barnoonni hundi bilisa.']]
+  ];
+
   ESI.classesOf = function (id) {
     var found = {};
     ESI.grades.forEach(function (g) {
@@ -59,7 +76,7 @@
         if (assign[g][s] === id) (found[s] = found[s] || []).push(g);
       });
     });
-    if (id === 'yasin') found.programming = [11, 12];
+    if (Object.keys(ESI.codeTeacher).some(function (l) { return ESI.codeTeacher[l] === id; })) found.programming = [11, 12];
     return found;
   };
 

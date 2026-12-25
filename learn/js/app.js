@@ -133,19 +133,34 @@
   }
   function home() {
     var mine = store('grade'), notes = news('notice').slice(-4).reverse();
-    return '<section class="hero"><h1>' + t('heroTitle') + '</h1><p>' + t('heroText') + '</p>' +
+    var group = news('telegram').filter(function (u) { return safeUrl(u.link); })[0];
+    return '<section class="hero"><p class="eyebrow">' + t('founded') + '</p><h1>' + t('heroTitle') + '</h1><p>' + t('heroText') + '</p>' +
       '<a class="btn sun" href="' + (mine ? '#/grade/' + mine : '#/learn') + '">' +
-      (mine ? t('myGrade') + ' ' + mine : t('start')) + '</a></section>' + examBanner() +
+      (mine ? t('myGrade') + ' ' + mine : t('start')) + '</a><a class="btn outline" href="#/about">' + t('story') + '</a></section>' +
+      (group ? '<p>' + ext(safeUrl(group.link), t('telegram'), 'ghost') + '</p>' : '') + examBanner() +
       (notes.length ? '<h2>' + t('notices') + '</h2>' + newsList(notes, '→') : '') +
       '<h2>' + t('chooseGrade') + '</h2>' + gradeGrid() +
       '<h2>' + t('how') + '</h2><ol class="steps"><li>' + t('how1') + '</li><li>' + t('how2') + '</li><li>' +
       t('how3') + '</li><li>' + t('how4') + '</li></ol>' +
-      '<div class="more"><a class="btn ghost" href="#/team">' + t('team') + '</a><a class="btn ghost" href="#/progress">' +
+      '<div class="more"><a class="btn ghost" href="#/about">' + t('about') + '</a><a class="btn ghost" href="#/team">' + t('team') + '</a><a class="btn ghost" href="#/progress">' +
       t('progress') + '</a></div>' +
       (IN_APP ? '' : '<p class="center"><a class="btn ghost" href="download/esi-learn.apk" download>' + t('install') + '</a></p>');
   }
+  function about() {
+    var n = lang === 'om' ? 1 : 0;
+    var rows = news('timeline').map(function (u) { return [u.date, u.title, u.details]; });
+    if (!rows.length) rows = ESI.history.map(function (h) { return h[n]; });
+    return head(t('story'), t('founded')) + '<article class="note">' + ESI.story.map(function (p) {
+      return '<p>' + esc(p[n]) + '</p>';
+    }).join('') + '<p><strong>' + esc(ESI.teachers.yasin.name) + '</strong>, ' + t('founder') + '</p></article><h2>' +
+      t('timeline') + '</h2><ol class="timeline">' + rows.map(function (r) {
+        return '<li><small>' + esc(r[0] || '') + '</small><strong>' + esc(r[1]) + '</strong>' +
+          (r[2] ? '<p>' + esc(r[2]) + '</p>' : '') + '</li>';
+      }).join('') + '</ol><p><a class="btn" href="#/team">' + t('team') + '</a></p>';
+  }
   function learn() { return head(t('chooseGrade')) + gradeGrid(); }
 
+  function codeTeacher(id) { return ESI.teachers[ESI.codeTeacher[id]].name; }
   function gradePage(g, stream) {
     store('grade', g);
     if (ESI.hasStreams(g)) {
@@ -161,7 +176,9 @@
         '</strong><small>' + esc(ESI.teacherOf(g, id).name) + '</small></span><em>' + units.length + ' ' + t('lessons') + '</em></a>';
     });
     if (g >= 11) cards.push('<a class="card subject" href="#/code">' + badge('programming') + '<span><strong>' +
-      t('programming') + '</strong><small>' + esc(ESI.teachers.yasin.name) + '</small></span><em>' + ESI.code.length + ' ' +
+      t('programming') + '</strong><small>' + esc(['rahmato', 'yasin', 'tulu'].map(function (i) {
+        return ESI.teachers[i].name.split(' ')[0];
+      }).join(', ')) + '</small></span><em>' + ESI.code.length + ' ' +
       t('lessons') + '</em></a>');
     return head(t('grade') + ' ' + g, t('subjects'), '#/learn') + tabs + '<div class="grid">' + cards.join('') + '</div>';
   }
@@ -243,13 +260,13 @@
     return head(t('programming'), t('codeText')) + '<p><a class="btn sun" href="#/try">' + t('tryIt') + '</a></p><div class="grid">' +
       ESI.code.map(function (l) {
         return '<a class="card subject" href="#/code/' + l.id + '">' + badge('programming') + '<span><strong>' + esc(l.title) +
-          '</strong><small>' + esc(ESI.teachers.yasin.name) + '</small></span></a>';
+          '</strong><small>' + esc(codeTeacher(l.id)) + '</small></span></a>';
       }).join('') + '</div>';
   }
   function lesson(id) { return ESI.code.filter(function (l) { return l.id === id; })[0]; }
   function codeLesson(id) {
     var l = lesson(id), web = /^(html|css|js)$/.test(id);
-    return head(l.title, t('programming'), '#/code') + '<article class="note">' + rich(l.note) + '<h3>' + t('sample') +
+    return head(l.title, t('programming') + ' · ' + codeTeacher(id), '#/code') + '<article class="note">' + rich(l.note) + '<h3>' + t('sample') +
       '</h3><pre><code>' + esc(l.sample) + '</code></pre></article>' +
       (web ? '<a class="btn sun" href="#/try/' + id + '">' + t('tryIt') + '</a> ' : '') +
       '<a class="btn" href="#/codequiz/' + id + '">' + t('practice') + '</a>';
@@ -266,7 +283,10 @@
       var p = ESI.teachers[id], classes = ESI.classesOf(id);
       return '<div class="card person"><span class="avatar">' + initials(p.name) + '</span><div><strong>' + esc(p.name) + '</strong>' +
         (p.founder ? '<span class="tag">' + t('founder') + '</span>' : '') + '<ul>' + Object.keys(classes).map(function (s) {
-          return '<li>' + esc(sname(s)) + ' <small>' + t('grade') + ' ' + classes[s].join(', ') + '</small></li>';
+          var what = s !== 'programming' ? sname(s) : sname(s) + ': ' + ESI.code.filter(function (l) {
+            return ESI.codeTeacher[l.id] === id;
+          }).map(function (l) { return l.title.replace(' basics', ''); }).join(', ');
+          return '<li>' + esc(what) + ' <small>' + t('grade') + ' ' + classes[s].join(', ') + '</small></li>';
         }).join('') + '</ul></div></div>';
     }).join('') + '</div><p class="center">' + t('contact') + ': <a href="mailto:' + esc(C.contactEmail) + '">' +
       esc(C.contactEmail) + '</a>' + (!IN_APP && C.portfolioUrl ? '<br><a href="' + esc(C.portfolioUrl) + '">' +
@@ -304,6 +324,7 @@
         return quizView();
       case 'try': return tryPage(lesson(p[1]) ? p[1] : '');
       case 'team': return team();
+      case 'about': return about();
       case 'progress': return progress();
       default: return home();
     }

@@ -5,6 +5,6 @@ window.ESI_CONFIG = {
   // The first Saturday exam. Every later exam is 14 days after the one before.
   firstExamDate: '2027-01-02',
   // Founder's portfolio (website only).
-  portfolioUrl: '/',
+  portfolioUrl: '',
   contactEmail: 'yasin.w.nure@gmail.com'
 };

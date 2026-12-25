@@ -55,5 +55,8 @@ ESI.words = {
   noScores: ['No practice scores yet. Open a lesson and try the questions.', 'Hanga ammaatti qabxii hin qabdu. Barnoota banii gaaffii yaali.'],
   scoresHere: ['Your best practice scores, kept only on this phone or computer.', 'Qabxiin kee inni guddaan bilbila kana irratti qofa kuufama.'],
   install: ['Download the Android app', 'Appii Android buusi'],
-  contact: ['Contact', 'Nu quunnami']
+  contact: ['Contact', 'Nu quunnami'],
+  about: ['About us', 'Waa\'ee keenya'], story: ['Our story', 'Seenaa keenya'], timeline: ['Timeline', 'Tartiiba yeroo'],
+  founded: ['Founded in July 2025 · Free, taught by volunteers', 'Adoolessa 2025 hundeeffame · Bilisa, tola ooltotaan'],
+  telegram: ['Join our Telegram group', 'Garee Telegram keenyaatti makami']
 };

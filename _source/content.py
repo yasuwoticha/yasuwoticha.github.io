@@ -102,7 +102,7 @@ PATH = [
 
 EXPERIENCE = [
     {"tab": "Scholars Initiative", "role": "Founder and General Coordinator",
-     "place": "Ethiopian Scholars Initiative, Oromia", "period": "2023 to present",
+     "place": "Ethiopian Scholars Initiative, Oromia", "period": "July 2025 to present",
      "url": "/projects/scholars-initiative/",
      "points": [
          "Founded a virtual network connecting academic mentors with 300+ rural high school students.",
@@ -141,7 +141,7 @@ PROJECTS = [
      "how": ["Live Zoom sessions on STEM, digital literacy and academic advising",
              "300+ students across four regions", "85%+ active participation"],
      "tags": ["Founder", "Zoom", "STEM", "Mentoring"],
-     "facts": [("Students", "300+"), ("Regions", "4"), ("Participation", "85%+"), ("Since", "2023")],
+     "facts": [("Students", "300+"), ("Regions", "4"), ("Participation", "85%+"), ("Since", "July 2025")],
      "body": """
 <h2>Why I started it</h2>
 <p>Students in rural areas and small towns in Ethiopia often lack learning materials and guidance that students elsewhere take for granted. The Ethiopian Scholars Initiative connects them with strong academic mentors online.</p>
@@ -268,8 +268,9 @@ CERTIFICATES = [
 TIMELINE = [
     ("2021", "Ifa Boru", "Entering boarding school in Dodola on a full-ride merit scholarship.", False),
     ("2022", "Community service", "Starting the school Charity Club and serving with the Red Cross.", False),
-    ("2023", "Teaching and leading", "Founding the Ethiopian Scholars Initiative and leading exam mentoring.", False),
+    ("2023", "Teaching on my own", "Preparing students for Grade 8 and boarding entrance exams in my town and nearby areas.", False),
     ("2025", "Graduation", "A 95.53% average and 565.72 out of 600 in the school leaving examination.", False),
+    ("July 2025", "The Initiative", "Founding the Ethiopian Scholars Initiative with a team of volunteer students.", False),
     ("2025 to now", "Self-study year", "Computer science, AI and software, alongside the Initiative.", False),
     ("Next", "University", "Studying software and AI.", True),
 ]
@@ -294,7 +295,7 @@ STORY = [
     ]),
     ("Other students", "photo/chalk.webp", "A hand writing on a chalkboard", [
         "I prepared younger students for boarding school entrance exams, and organized books and materials for students who could not afford them.",
-        "In 2023 I founded the Ethiopian Scholars Initiative, because students in rural areas and small towns too often have no learning materials and nobody to ask.",
+        "From 2023 I taught on my own in my town and the surrounding areas. In July 2025, after finishing high school, I formed a team of volunteer students and founded the Ethiopian Scholars Initiative, because students in rural areas and small towns too often have no learning materials and nobody to ask.",
     ]),
     ("The year between", "photo/laptop.webp", "Program code on a laptop screen", [
         "Since finishing school I have been teaching myself computer science and AI: Python, Java, web technologies, algorithms and simulation, while running the Initiative.",
