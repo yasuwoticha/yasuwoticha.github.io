@@ -143,9 +143,9 @@ iframe { width: 100%; height: 260px; margin-top: .8rem; border: 1px solid var(--
 
 @media (min-width: 800px) {
   body { padding-bottom: 0; }
-  nav { position: static; justify-content: center; border-top: 0; border-bottom: 1px solid var(--line); }
+  nav { position: static; justify-content: center; flex-wrap: wrap; overflow-x: visible; border-top: 0; border-bottom: 1px solid var(--line); }
   nav a.wide { display: block; }
-  nav a { flex: 0 0 auto; padding: .7rem 1.2rem; font-size: .92rem; border-top: 0; border-bottom: 3px solid transparent; }
+  nav a { flex: 0 0 auto; padding: .6rem .7rem; font-size: .9rem; border-top: 0; border-bottom: 3px solid transparent; }
   nav a[aria-current] { border-bottom-color: var(--sun); }
   .grades { grid-template-columns: repeat(6, 1fr); }
 }
