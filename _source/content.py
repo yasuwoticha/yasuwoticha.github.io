@@ -149,6 +149,7 @@ PROJECTS = [
 <p>Mentors run live, interactive sessions on STEM subjects and digital literacy, and advise students about their studies. The network reaches students in West Arsi, East Arsi, Bale and East Shewa.</p>
 <h2>What comes next</h2>
 <p>In November 2026 a student assembly in Nagele Metema launched peer tutoring for Grades 5 to 10, so that students can also learn from one another between sessions.</p>
+<p><a class="button" href="/learn/">Open the free learning platform</a></p>
 """},
     {"slug": "recycled-aircraft", "title": "Recycled-material model aircraft", "group": "engineering",
      "category": "Engineering", "featured": True, "cover": "cover-aircraft.svg",

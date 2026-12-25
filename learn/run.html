@@ -1,0 +1,10 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+// Shows the code a student typed. The frame around this page is sandboxed.
+addEventListener('message', function (e) {
+  if (e.source !== parent) return;
+  document.open(); document.write(String(e.data)); document.close();
+});
+</script>

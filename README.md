@@ -41,3 +41,8 @@ Yasin's own work. Replace them with real pictures when you have them.
 - phone: freestocks
 - notes: Rishi
 - the network background (`hero-*.webp`): Alina Grubnyak
+
+## The learning platform (`learn/`)
+
+Free classes for Grades 7-12, at `/learn/`. Its settings are in `learn/js/config.js` and its lessons in
+`learn/js/lessons-*.js`. After changing files, raise `VERSION` in `learn/sw.js`.

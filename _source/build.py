@@ -484,7 +484,7 @@ def extras():
     robots = "User-agent: *\nAllow: /\n"
     sitemap = ROOT / "sitemap.xml"
     if c.SITE["url"]:
-        pages = [t for _, t in c.NAV] + ["/resume/"] + [project_url(p) for p in c.PROJECTS]
+        pages = [t for _, t in c.NAV] + ["/resume/", "/learn/"] + [project_url(p) for p in c.PROJECTS]
         sitemap.write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
                            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                            + "".join("  <url><loc>%s</loc></url>\n" % e(absolute(p)) for p in pages)
