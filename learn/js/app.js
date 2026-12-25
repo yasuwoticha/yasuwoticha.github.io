@@ -48,6 +48,8 @@
     return out.join('');
   }
 
+  var mock = ESI.exam({ t: t, esc: esc, head: head, store: store, sname: sname, badge: badge, shuffled: shuffled, render: function (keep) { render(keep); } });
+
   /* ---------- news from the teachers' Google Sheet ---------- */
   var updates = store('updates') || [], stale = false;
   function parseCsv(text) {
@@ -291,6 +293,62 @@
       formCard(C.teacherAttendanceUrl, 'attTeacher', 'attTeacherText') + '</ul><p class="hint">' + t('privacy') + '</p>';
   }
 
+  /* ---------- tutors and past papers ---------- */
+  function tutors(subject) {
+    var ids = Object.keys(ESI.teachers), all = {};
+    ids.forEach(function (id) { Object.keys(ESI.classesOf(id)).forEach(function (s) { all[s] = 1; }); });
+    if (!all[subject]) subject = '';
+    var chips = '<p class="chips"><a href="#/tutors"' + (subject ? '' : ' aria-current="true"') + '>' + t('all') + '</a>' + Object.keys(all).map(function (s) {
+      return '<a href="#/tutors/' + s + '"' + (s === subject ? ' aria-current="true"' : '') + '>' + esc(sname(s)) + '</a>';
+    }).join('') + '</p>';
+    var group = safeUrl(C.studyGroupUrl);
+    return head(t('tutors'), t('tutorsText')) + chips + '<div class="grid">' + ids.map(function (id) {
+      var p = ESI.teachers[id], classes = ESI.classesOf(id);
+      if (subject && !classes[subject]) return '';
+      return '<div class="card person"><span class="avatar">' + initials(p.name) + '</span><div><strong>' + esc(p.name) + '</strong><ul>' +
+        Object.keys(classes).map(function (s) { return '<li>' + esc(sname(s)) + ' <small>' + t('grade') + ' ' + classes[s].join(', ') + '</small></li>'; }).join('') +
+        '</ul><p>' + (group ? ext(group, t('askSession'), 'small') : '') + '</p></div></div>';
+    }).join('') + '</div><p class="hint">' + t('askNote') + '</p><p><a class="btn sun" href="#/register">' + t('register') + '</a></p>';
+  }
+  var paperPick = { grade: 0, subject: '', year: '' };
+  function papers() {
+    var rows = (ESI.library || []).filter(function (r) { return r[4]; });
+    function year(r) { var m = r[1].match(/\b(20[01]\d)\b/); return m ? m[1] : ''; }
+    function grades(r) { return r[3] ? r[3].split(' ') : []; }
+    var g = paperPick.grade || +store('grade') || 12;
+    var inGrade = rows.filter(function (r) { return grades(r).indexOf(String(g)) >= 0; });
+    var subjects = {}, years = {};
+    inGrade.forEach(function (r) { subjects[r[2]] = 1; if (year(r)) years[year(r)] = 1; });
+    var shown = inGrade.filter(function (r) {
+      return (!subjects[paperPick.subject] || r[2] === paperPick.subject) && (!years[paperPick.year] || year(r) === paperPick.year);
+    });
+    function select(key, label, options) {
+      return '<label>' + t(label) + '<select data-paper="' + key + '">' + options.map(function (o) {
+        return '<option value="' + o[0] + '"' + (String(o[0]) === String(key === 'grade' ? g : paperPick[key]) ? ' selected' : '') + '>' + esc(o[1]) + '</option>';
+      }).join('') + '</select></label>';
+    }
+    function label(id) { return id === 'other' ? t('otherSubjects') : id === 'unsorted' ? t('unsorted') : libName(id); }
+    return head(t('papers'), t('members')) + '<div class="filters">' +
+      select('grade', 'grade', ESI.grades.map(function (n) { return [n, n]; })) +
+      select('subject', 'subjectWord', [['', t('all')]].concat(Object.keys(subjects).map(function (s) { return [s, label(s)]; }))) +
+      select('year', 'year', [['', t('all')]].concat(Object.keys(years).sort().reverse().map(function (y) { return [y, y]; }))) +
+      '</div>' + groups(studyLink()) + (shown.length ? '<ul class="stack">' + shown.map(function (r) {
+        return '<li class="card news"><div><strong>' + esc(r[1]) + '</strong><small>' + esc([label(r[2]), year(r), /old\s*curr/i.test(r[1]) ? t('oldCurr') : ''].filter(Boolean).join(' · ')) +
+          '</small></div>' + ext(ESI.libraryBase + r[0], t('open'), 'small ghost') + '</li>';
+      }).join('') + '</ul>' : '<p class="empty">' + t('noFiles') + '</p>');
+  }
+
+  /* ---------- the changing line at the top of the home page ---------- */
+  var spin = 0;
+  function spinText() { var list = t('spin').split('|'); return list[spin % list.length]; }
+  setInterval(function () {
+    var el = document.getElementById('spin');
+    if (el) { spin++; el.textContent = spinText(); }
+  }, 3000);
+  function offlineNote() {
+    return IN_APP || (navigator.serviceWorker && navigator.serviceWorker.controller) ? '<p class="center hint">✓ ' + t('offlineReady') + '</p>' : '';
+  }
+
   /* ---------- pages ---------- */
   function gradeGrid() {
     return '<div class="grades">' + ESI.grades.map(function (g) {
@@ -299,18 +357,20 @@
   }
   function home() {
     var mine = store('grade'), notes = news('notice').slice(-4).reverse();
-    return '<section class="hero"><p class="eyebrow">' + t('founded') + '</p><h1>' + t('heroTitle') + '</h1><p>' + t('heroText') + '</p>' +
+    return '<section class="hero"><p class="eyebrow">' + t('founded') + '</p><h1>' + t('heroTitle') + '</h1><p class="spin" id="spin">' + esc(spinText()) + '</p><p>' + t('heroText') + '</p>' +
       '<a class="btn sun" href="' + (mine ? '#/grade/' + mine : '#/learn') + '">' +
       (mine ? t('myGrade') + ' ' + mine : t('start')) + '</a><a class="btn outline" href="#/about">' + t('story') + '</a></section>' +
-      '<p class="groups"><a class="btn sun" href="#/register">' + t('register') + '</a><a class="btn ghost" href="#/attendance">' + t('attendance') + '</a></p>' +
-      groups(studyLink() + codeLink()) + '<p><a class="btn" href="#/programme">' + t('progTitle') + '</a> <a class="btn ghost" href="#/library">' + t('byTeacher') + '</a></p>' + examBanner() +
-      (notes.length ? '<h2>' + t('notices') + '</h2>' + newsList(notes, '→') : '') +
       '<h2>' + t('chooseGrade') + '</h2>' + gradeGrid() +
+      '<a class="exam-banner" href="#/check5' + (mine ? '/' + mine : '') + '"><span><small>' + t('check5Text') + '</small><strong>' + t('check5') +
+      '</strong></span><span class="count"><b>▶</b></span></a>' + mock.resumeCard() + mock.weakCard() + mock.stats() +
+      '<p class="groups"><a class="btn" href="#/mock">' + t('mock') + '</a> <a class="btn ghost" href="#/progress">' + t('progress') + '</a></p>' + examBanner() +
+      '<p class="groups"><a class="btn sun" href="#/register">' + t('register') + '</a><a class="btn ghost" href="#/attendance">' + t('attendance') + '</a></p>' +
+      groups(studyLink() + codeLink()) + '<p class="groups"><a class="btn" href="#/programme">' + t('progTitle') + '</a> <a class="btn ghost" href="#/library">' + t('byTeacher') + '</a> <a class="btn ghost" href="#/papers">' + t('papers') + '</a> <a class="btn ghost" href="#/tutors">' + t('tutors') + '</a></p>' +
+      (notes.length ? '<h2>' + t('notices') + '</h2>' + newsList(notes, '→') : '') +
       '<h2>' + t('how') + '</h2><ol class="steps"><li>' + t('how1') + '</li><li>' + t('how2') + '</li><li>' +
       t('how3') + '</li><li>' + t('how4') + '</li></ol>' +
-      '<div class="more"><a class="btn ghost" href="#/about">' + t('about') + '</a><a class="btn ghost" href="#/team">' + t('team') + '</a><a class="btn ghost" href="#/progress">' +
-      t('progress') + '</a></div>' +
-      (IN_APP ? '' : '<p class="center"><a class="btn ghost" href="download/esi-learn.apk" download>' + t('install') + '</a></p>');
+      '<div class="more"><a class="btn ghost" href="#/about">' + t('about') + '</a><a class="btn ghost" href="#/team">' + t('team') + '</a></div>' +
+      (IN_APP ? '' : '<p class="center"><a class="btn ghost" href="download/esi-learn.apk" download>' + t('install') + '</a></p>') + offlineNote();
   }
   function about() {
     var n = lang === 'om' ? 1 : 0;
@@ -329,6 +389,7 @@
   function codeTeacher(id) { return ESI.teachers[ESI.codeTeacher[id]].name; }
   function gradePage(g, stream) {
     store('grade', g);
+    if (g <= 8 && store('lang') === null) { lang = 'om'; store('lang', lang); }  // Grades 7-8 start in Afaan Oromoo
     if (ESI.hasStreams(g)) {
       stream = stream || store('stream') || 'natural';
       store('stream', stream);
@@ -365,8 +426,9 @@
   function unitPage(g, id, i) {
     var u = ESI.units[g + ':' + id][i];
     return head(u.title, sname(id) + ' · ' + t('grade') + ' ' + g, '#/subject/' + g + '/' + id) +
-      '<article class="note">' + rich(u.note) + '</article><a class="btn" href="#/practice/' + g + '/' + id + '/' + i + '">' +
-      t('practice') + '</a>';
+      '<article class="note">' + rich(u.note) + '</article><p class="groups"><a class="btn" href="#/practice/' + g + '/' + id + '/' + i + '">' +
+      t('practice') + '</a> <a class="btn ghost" href="#/quick/' + g + '/' + id + '/' + i + '">' + t('quickCheck') + '</a> <button class="btn ghost" data-x="mark" data-v="' +
+      g + '/' + id + '/' + i + '" aria-pressed="' + mock.marked(g + '/' + id + '/' + i) + '">' + (mock.marked(g + '/' + id + '/' + i) ? '★ ' + t('savedOne') : '☆ ' + t('saveNote')) + '</button></p>';
   }
 
   /* ---------- practice ---------- */
@@ -405,14 +467,15 @@
   }
   function saveScore() {
     var scores = store('scores') || {}, pct = Math.round(100 * quiz.right / quiz.list.length);
-    if (!scores[quiz.key] || pct >= scores[quiz.key].pct) scores[quiz.key] = { title: quiz.title, pct: pct };
-    store('scores', scores);
+    if (quiz.key.indexOf('quick/') !== 0 && (!scores[quiz.key] || pct >= scores[quiz.key].pct)) { scores[quiz.key] = { title: quiz.title, pct: pct }; store('scores', scores); }
+    mock.record(quiz.right);
+    if (quiz.key.indexOf('quick/') !== 0) mock.setUnit(quiz.key, pct);
   }
 
   /* ---------- exams, live classes, coding, people ---------- */
   function exams() {
     var g = store('grade'), links = news('exam', g, g >= 11 ? store('stream') : '');
-    return head(t('exams'), t('examRules')) + examBanner() +
+    return head(t('exams'), t('examRules')) + '<p><a class="btn sun" href="#/mock">' + t('mock') + '</a></p>' + mock.resumeCard() + examBanner() +
       (stale ? '<p class="hint">' + t('offline') + '</p>' : '') +
       (links.length ? '<p class="hint">' + t('members') + '</p>' + newsList(links, t('openExam')) : '<p class="empty">' + t('noExam') + '</p>') + groups(studyLink()) +
       plans(g, g >= 11 ? store('stream') : '') + examShelf(g, g >= 11 ? store('stream') : '') + '<h2>' + t('dates') + '</h2><ul class="dates">' + examDates(6).map(function (x) {
@@ -468,13 +531,6 @@
       esc(C.contactEmail) + '</a>' + (!IN_APP && C.portfolioUrl ? '<br><a href="' + esc(C.portfolioUrl) + '">' +
       t('portfolio') + '</a>' : '') + '</p>';
   }
-  function progress() {
-    var scores = store('scores') || {}, keys = Object.keys(scores);
-    return head(t('progress'), t('scoresHere')) + (keys.length ? '<ul class="stack">' + keys.map(function (k) {
-      return '<li class="card news"><strong>' + esc(scores[k].title) + '</strong><b>' + (+scores[k].pct) + '%</b></li>';
-    }).join('') + '</ul>' : '<p class="empty">' + t('noScores') + '</p>');
-  }
-
   /* ---------- router ---------- */
   function route(p) {
     var g = +p[1];
@@ -505,15 +561,24 @@
       case 'team': return team();
       case 'about': return about();
       case 'library': return ESI.teachers[p[1]] ? libraryTeacher(p[1]) : /^(other|unsorted)$/.test(p[1]) ? extraShelf(p[1]) : libraryHome();
-      case 'progress': return progress();
+      case 'progress': return mock.progress();
+      case 'mock': return mock.page(p);
+      case 'check5': return mock.checkPage(g);
+      case 'quick':
+        var w = (ESI.units[g + ':' + p[2]] || [])[+p[3]];
+        if (!w) return learn();
+        if (!quiz || quiz.key !== p.join('/')) startQuiz(p.join('/'), w.title, '#/unit/' + p.slice(1).join('/'), shuffled(w.questions).slice(0, 3));
+        return quizView();
+      case 'tutors': return tutors(p[1]);
+      case 'papers': return papers();
       default: return home();
     }
   }
   function render(keepPlace) {
     var p = location.hash.replace(/^#\/?/, '').split('/');
-    if (p[0] !== 'practice' && p[0] !== 'codequiz') quiz = null;
+    if (p[0] !== 'practice' && p[0] !== 'codequiz' && p[0] !== 'quick') quiz = null;
     view.innerHTML = route(p);
-    var tab = { grade: 'learn', subject: 'learn', unit: 'learn', practice: 'learn', codequiz: 'code', 'try': 'code' }[p[0]] || p[0] || 'home';
+    var tab = { grade: 'learn', subject: 'learn', unit: 'learn', practice: 'learn', quick: 'learn', mock: 'exams', check5: 'home', codequiz: 'code', 'try': 'code' }[p[0]] || p[0] || 'home';
     document.querySelectorAll('nav a').forEach(function (a) {
       a.textContent = t(a.dataset.tab);
       if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
@@ -526,6 +591,7 @@
   view.addEventListener('click', function (e) {
     var b = e.target.closest('button');
     if (!b) return;
+    if (b.dataset.x !== undefined) return mock.click(b);
     if (b.dataset.pick !== undefined && quiz && quiz.picked === null) {
       var q = quiz.list[quiz.n];
       quiz.picked = +b.dataset.pick;
@@ -543,6 +609,13 @@
       frame.onload = function () { frame.onload = null; frame.contentWindow.postMessage(code, '*'); };
       frame.src = 'run.html?' + Date.now();
     }
+  });
+  view.addEventListener('change', function (e) {
+    var key = e.target.dataset && e.target.dataset.paper;
+    if (!key) return;
+    paperPick[key] = key === 'grade' ? +e.target.value : e.target.value;
+    if (key === 'grade') { paperPick.subject = ''; paperPick.year = ''; }
+    render(true);
   });
   document.getElementById('lang').addEventListener('click', function () {
     lang = lang === 'en' ? 'om' : 'en'; store('lang', lang); render(true);

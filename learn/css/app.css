@@ -1,12 +1,12 @@
 :root {
-  --paper: #f6f3ea; --card: #ffffff; --ink: #14221f; --muted: #586663; --line: #e2dccb;
-  --brand: #0e4f4a; --brand-ink: #ffffff; --link: #0e655d; --sun: #f2a93b; --good: #1e7a3c; --bad: #b3362a;
+  --paper: #f8fafc; --card: #ffffff; --ink: #0f172a; --muted: #52606d; --line: #e2e8f0;
+  --brand: #065f46; --brand-ink: #ffffff; --link: #1e3a8a; --sun: #f59e0b; --good: #1e7a3c; --bad: #b3362a;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #0e1615; --card: #17211f; --ink: #e8efec; --muted: #9db0ab; --line: #2a3835;
-    --brand: #12645d; --link: #6fd0c4; --good: #6ed18b; --bad: #ff8d80;
+    --paper: #0b1220; --card: #131c2e; --ink: #e8eefc; --muted: #9fb0c9; --line: #26324a;
+    --brand: #0a6b51; --link: #9db4ff; --good: #6ed18b; --bad: #ff8d80;
     color-scheme: dark;
   }
 }
@@ -110,6 +110,36 @@ iframe { width: 100%; height: 260px; margin-top: .8rem; border: 1px solid var(--
 .tag { display: inline-block; margin-left: .45rem; font-size: .72rem; background: var(--sun); color: #241a05; border-radius: 999px; padding: .1rem .55rem; }
 
 :focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+
+.tabs button { flex: 1; padding: .55rem; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink); font: inherit; font-size: .92rem; cursor: pointer; }
+.tabs button + button { margin-left: .5rem; }
+.tabs button[aria-current] { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); font-weight: 700; }
+.spin { font-weight: 700; color: var(--sun); min-height: 1.6em; }
+.chips { display: flex; flex-wrap: wrap; margin: 0 0 .8rem; }
+.chips a { margin: 0 .4rem .4rem 0; padding: .35rem .8rem; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink); text-decoration: none; font-size: .85rem; }
+.chips a[aria-current] { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
+.filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: .6rem; margin-bottom: .8rem; }
+.filters label { font-size: .8rem; color: var(--muted); }
+.filters select { display: block; width: 100%; margin-top: .2rem; padding: .5rem; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink); font: inherit; }
+.clockbig { font-size: 1.8rem; font-variant-numeric: tabular-nums; margin-right: .8rem; vertical-align: middle; }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin: .8rem 0; }
+.stats .card { text-align: center; }
+.stats b { display: block; font-size: 1.6rem; color: var(--sun); line-height: 1.1; }
+.option.chosen { border-color: var(--link); font-weight: 700; }
+.examtop { display: flex; justify-content: space-between; align-items: center; margin-bottom: .4rem; }
+.examtop b { margin-left: .8rem; font-variant-numeric: tabular-nums; }
+.examnav { display: flex; justify-content: space-between; margin: .6rem 0 1rem; }
+.btn:disabled { opacity: .4; cursor: default; }
+.qgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: .35rem; }
+.qgrid button { padding: .5rem 0; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); font: inherit; font-size: .85rem; cursor: pointer; }
+.qgrid .done { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
+.qgrid .flag { border-color: var(--sun); border-width: 2px; }
+.qgrid .now { outline: 3px solid var(--sun); }
+.rings { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: .6rem; }
+.rings a { text-align: center; text-decoration: none; color: var(--ink); padding: .7rem .3rem; }
+.rings small { display: block; }
+.ring { width: 66px; height: 66px; margin: 0 auto .35rem; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--sun) calc(var(--p) * 1%), var(--line) 0); }
+.ring b { width: 52px; height: 52px; border-radius: 50%; background: var(--card); display: grid; place-items: center; font-size: .82rem; }
 
 @media (min-width: 800px) {
   body { padding-bottom: 0; }

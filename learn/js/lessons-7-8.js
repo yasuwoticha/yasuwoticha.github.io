@@ -1,48 +1,237 @@
 /* Starter lessons, Grade 7 and 8. Teachers should check and extend them. */
-ESI.unit(7, 'maths', 'Lakkoofsota guutuu (Integers)',
-`Lakkoofsonni guutuu: …, −3, −2, −1, 0, 1, 2, 3, …
-## Sarara lakkoofsaa
-- Lakkoofsi mirga jiru isa bitaa jiru caala.
-- Kanaaf −2 lakkoofsa −7 caala.
-## Ida'uu
-- Mallattoo wal fakkaataa: ida'i, mallattoo sana kenni.
-= (−3) + (−4) = −7
-- Mallattoo garaa garaa: isa guddaa irraa isa xiqqaa hir'isi, mallattoo isa guddaa kenni.
-= (−8) + 5 = −3
-## Baay'isuu
-- Mallattoo wal fakkaataa: poozatiivii. Mallattoo garaa garaa: negaatiivii.`,
-[['(−5) + 8 = ?', '3', '−3', '13', '−13', '8 − 5 = 3; mallattoon isa guddaa (8) poozatiivii dha.'],
- ['(−4) × (−6) = ?', '24', '−24', '−10', '10', 'Mallattoo wal fakkaataa baay\'isuun poozatiivii kenna.'],
- ['Kanneen keessaa isa kamtu caala?', '−2', '−7', '−10', '−5', 'Sarara lakkoofsaa irratti −2 gara mirgaatti argama.'],
- ['6 − (−2) = ?', '8', '4', '−8', '−4', 'Negaatiivii hir\'isuun ida\'uu dha: 6 + 2.']]);
+ESI.unit(7, 'maths', 'Boqonnaa 1: Lakkoofsota guutuu (integers)',
+`- Lakkoofsonni guutuu: …, −2, −1, 0, 1, 2, …
+- Mallattoo wal fakkaataa baay'isuun ida'amaa kenna.
+- Mallattoo garaagaraa baay'isuun hir'ifamaa kenna.`,
+[['31 − (−22) = ?', '53', '9', '−53', '−9', '31 − (−22) = 31 + 22.'],
+ ['8 × (−6) = ?', '−48', '48', '2', '14', 'Mallattoo walfakkaataa: ida\'amaa; garaagaraa: hir\'ifamaa.'],
+ ['6 + (−7) = ?', '−1', '13', '1', '0', 'Mallattoo lakkoofsotaa ilaali.'],
+ ['80 ÷ 8 = ?', '10', '−10', '8', '18', 'Hiruun faallaa baay\'isuuti.'],
+ ['22 − (−18) = ?', '40', '4', '−40', '−4', '22 − (−18) = 22 + 18.'],
+ ['7 × (−3) = ?', '−21', '21', '4', '10', 'Mallattoo walfakkaataa: ida\'amaa; garaagaraa: hir\'ifamaa.'],
+ ['5 + (−7) = ?', '−2', '12', '2', '−1', 'Mallattoo lakkoofsotaa ilaali.'],
+ ['(−8) ÷ (−4) = ?', '2', '−2', '−4', '3', 'Hiruun faallaa baay\'isuuti.'],
+ ['37 − (−20) = ?', '57', '17', '−57', '−17', '37 − (−20) = 37 + 20.'],
+ ['(−8) × (−8) = ?', '64', '−64', '−16', '0', 'Mallattoo walfakkaataa: ida\'amaa; garaagaraa: hir\'ifamaa.']]);
 
-ESI.unit(7, 'science', 'Wanta fi haalawwan isaa (Matter)',
-`Wanti (matter) waan hanga (mass) qabuu fi bakka qabatuu dha.
-## Haalawwan sadan
-- Jajjabaa: boca fi qabee dhaabbataa qaba.
-- Dhangala'aa: qabee dhaabbataa qaba, boca meeshaa keessa jiruu fudhata.
-- Gaasii: boca fi qabee dhaabbataa hin qabu.
-## Jijjiirama haalaa
-- Baquu (melting): jajjabaa → dhangala'aa
-- Hurka ta'uu (evaporation): dhangala'aa → gaasii
-- Ajjaa'uu (freezing): dhangala'aa → jajjabaa`,
-[['Haalli wantaa boca fi qabee dhaabbataa qabu isa kami?', 'Jajjabaa', 'Dhangala\'aa', 'Gaasii', 'Hurka', 'Jajjabaan boca isaa hin jijjiiru.'],
- ['Cabbiin yeroo baqu maal ta\'a?', 'Bishaan dhangala\'aa', 'Hurka', 'Jajjabaa biraa', 'Qilleensa', 'Baquun jajjabaa irraa gara dhangala\'aatti jijjiiruu dha.'],
- ['Bishaan yeroo danfu maal ta\'a?', 'Hurka (gaasii)', 'Cabbii', 'Jajjabaa', 'Hin jijjiiramu', 'Ho\'i bishaan gara gaasiitti jijjiira.'],
- ['Kanneen keessaa wanta (matter) kan hin taane kami?', 'Ifa (light)', 'Dhagaa', 'Bishaan', 'Qilleensa', 'Ifti hanga hin qabu, bakka hin qabatu.']]);
+ESI.unit(7, 'maths', 'Boqonnaa 2: Reeshoo fi dhibbantaa',
+`= dhibbantaa = kutaa ÷ waliigala × 100
+- Reeshoon hammoota lama walbira qaba.`,
+[['Namni tokko Birr 4300 dhala 1/5 n liqeeffate. Waliigala Birr meeqa deebisa?', '5160', '860', '3440', '6020', 'Dhala = 860; waliigala = 4300 + 860.'],
+ ['Obbo Tolaan qalama walqixa 8 bituuf Birr 427 baase. Tokkoon isaa Birr meeqa?', '53.375', '53.875', '53.125', '3416', '427 ÷ 8 = 53.375.'],
+ ['Birriin 45 reeshoo 2 : 3 n yoo qoodame, kutaan xiqqaan meeqa?', '18', '27', '9', '43', 'Waliigala gara kutaa 5 tti qoodi.'],
+ ['Namni tokko Birr 5900 dhala 1/10 n liqeeffate. Waliigala Birr meeqa deebisa?', '6490', '590', '5310', '7080', 'Dhala = 590; waliigala = 5900 + 590.'],
+ ['Birriin 182 reeshoo 3 : 4 n yoo qoodame, kutaan xiqqaan meeqa?', '78', '104', '26', '179', 'Waliigala gara kutaa 7 tti qoodi.'],
+ ['Carraan ta\'ii tokkoo 0.72 yoo ta\'e, dhibbantaan meeqa?', '72%', '0.72%', '28%', '720%', '× 100.'],
+ ['Namni tokko Birr 1300 dhala 3/25 n liqeeffate. Waliigala Birr meeqa deebisa?', '1456', '156', '1144', '1612', 'Dhala = 156; waliigala = 1300 + 156.'],
+ ['Aadde Caaltuun qalama walqixa 4 bituuf Birr 422 baaste. Tokkoon isaa Birr meeqa?', '105.5', '106', '105.25', '1688', '422 ÷ 4 = 105.5.'],
+ ['Birriin 232 reeshoo 3 : 5 n yoo qoodame, kutaan xiqqaan meeqa?', '87', '145', '29', '229', 'Waliigala gara kutaa 8 tti qoodi.'],
+ ['Carraan ta\'ii tokkoo 0.12 yoo ta\'e, dhibbantaan meeqa?', '12%', '0.12%', '88%', '120%', '× 100.']]);
 
-ESI.unit(7, 'english', 'Present simple tense',
-`We use the present simple for habits, facts and things that happen regularly.
-## Form
-- I / you / we / they + verb: They play football.
-- He / she / it + verb + s or es: She plays football. He goes to school.
-## Negative and question
-= I do not (don't) like it. She does not (doesn't) like it.
-= Do you read? Does he read?`,
-[['She ___ to school every day.', 'walks', 'walk', 'walking', 'are walk', 'With he, she and it the verb takes -s.'],
- ['___ they speak English?', 'Do', 'Does', 'Is', 'Are', '"Do" goes with "they".'],
- ['Water ___ at 100 °C at sea level.', 'boils', 'boil', 'is boil', 'boiling', 'A fact, and "water" is "it".'],
- ['He ___ like coffee.', "doesn't", "don't", "isn't", "aren't", 'Use "does not" with he.']]);
+ESI.unit(7, 'maths', 'Boqonnaa 3: Wal-qixxaattoo sararaa',
+`- Gama lamaan irratti hojii walfakkaataa hojjedhu.
+- Deebii kee bakka buusii mirkaneessi.`,
+[['2x + 22 = 46 furi.', 'x = 12', 'x = 34', 'x = 24', 'x = −12', '2x = 24.'],
+ ['x/6 + 8 = 13 furi.', 'x = 30', 'x = 5', 'x = 5/6', 'x = 126', 'x/6 = 5.'],
+ ['Lakkoofsa tokko si\'a 7 baay\'isnee 18 yoo itti daballe, 81 ta\'a. Lakkoofsi sun meeqa?', '9', '10', '63', '99/7', '7x + 18 = 81.'],
+ ['8x + 4 = −60 furi.', 'x = −8', 'x = −7', 'x = −64', 'x = 8', '8x = −64.'],
+ ['x/8 + 7 = 18 furi.', 'x = 88', 'x = 11', 'x = 11/8', 'x = 200', 'x/8 = 11.'],
+ ['Lakkoofsa tokko si\'a 3 baay\'isnee 10 yoo itti daballe, 70 ta\'a. Lakkoofsi sun meeqa?', '20', '21', '60', '80/3', '3x + 10 = 70.'],
+ ['5x + 17 = 52 furi.', 'x = 7', 'x = 69/5', 'x = 35', 'x = −7', '5x = 35.'],
+ ['x/4 + 9 = 15 furi.', 'x = 24', 'x = 6', 'x = 3/2', 'x = 96', 'x/4 = 6.'],
+ ['Lakkoofsa tokko si\'a 6 baay\'isnee 16 yoo itti daballe, 70 ta\'a. Lakkoofsi sun meeqa?', '9', '10', '54', '43/3', '6x + 16 = 70.'],
+ ['2x + 3 = 27 furi.', 'x = 12', 'x = 15', 'x = 24', 'x = −12', '2x = 24.']]);
+
+ESI.unit(7, 'maths', 'Boqonnaa 4: Boca joomeetirii',
+`- Ida'amni kofoota rogsadee 180° dha.
+- Kofni alaa ida'ama kofoota keessaa fagoo lamaanii ti.`,
+[['Kofoonni keessaa fagaatan lama 74° fi 77° yoo ta\'an, kofni alaa meeqa?', '151°', '29°', '106°', '161°', 'Kofa alaa = 74° + 77°.'],
+ ['Rogsadee miilli lamaan walqixa ta\'e keessatti kofni fiixee 44° dha. Kofoonni bu\'uuraa tokkoon tokkoon meeqa?', '68°', '136°', '44°', '78°', '(180° − 44°) ÷ 2.'],
+ ['Rogsadee tokko keessatti kofoonni lama 27° fi 45° dha. Kofa sadaffaa barbaadi.', '108°', '72°', '64°', '153°', '180° − 27° − 45°.'],
+ ['Kofoonni keessaa fagaatan lama 62° fi 29° yoo ta\'an, kofni alaa meeqa?', '91°', '89°', '118°', '101°', 'Kofa alaa = 62° + 29°.'],
+ ['Rogsadee tokko keessatti kofoonni lama 77° fi 65° dha. Kofa sadaffaa barbaadi.', '38°', '142°', '26°', '103°', '180° − 77° − 65°.'],
+ ['Kofoonni keessaa fagaatan lama 67° fi 80° yoo ta\'an, kofni alaa meeqa?', '147°', '33°', '113°', '157°', 'Kofa alaa = 67° + 80°.'],
+ ['Rogsadee miilli lamaan walqixa ta\'e keessatti kofni fiixee 100° dha. Kofoonni bu\'uuraa tokkoon tokkoon meeqa?', '40°', '80°', '100°', '50°', '(180° − 100°) ÷ 2.'],
+ ['Rogsadee tokko keessatti kofoonni lama 83° fi 59° dha. Kofa sadaffaa barbaadi.', '38°', '142°', '32°', '97°', '180° − 83° − 59°.'],
+ ['Kofoonni keessaa fagaatan lama 37° fi 51° yoo ta\'an, kofni alaa meeqa?', '88°', '92°', '143°', '98°', 'Kofa alaa = 37° + 51°.'],
+ ['Rogsadee miilli lamaan walqixa ta\'e keessatti kofni fiixee 32° dha. Kofoonni bu\'uuraa tokkoon tokkoon meeqa?', '74°', '148°', '32°', '84°', '(180° − 32°) ÷ 2.']]);
+
+ESI.unit(7, 'maths', 'Boqonnaa 5: Naannawaa fi bal\'ina',
+`= bal'ina rektaangilii = dheerina × dalga
+= naannawaa = 2 × (dheerina + dalga)
+= naannawaa geengoo = 2πr`,
+[['Geengoo raadiyeesii 28 cm qabuuf naannawaa barbaadi (π = 22/7).', '176 cm', '88 cm', '2464 cm', '198 cm', 'C = 2πr.'],
+ ['Miillonni rogsadee kofa sirrii 18 cm fi 24 cm dha. Naannawaan isaa meeqa?', '72 cm', '42 cm', '30 cm', '74 cm', 'Haayipootinasiin 30.'],
+ ['Rektaangiliin dheerina 7 cm fi dalga 4 cm qaba. Naannawaan (perimeter) isaa cm meeqa?', '22', '28', '11', '23', '2 × (dheerina + dalga).'],
+ ['Haayipootinasiin rogsadee kofa sirrii 51 cm, miilli tokko 24 cm dha. Bal\'inni isaa meeqa?', '540 cm²', '1080 cm²', '612 cm²', '564 cm²', 'Miila lammaffaa 45; (24 × 45)/2.'],
+ ['Geengoo raadiyeesii 63 cm qabuuf naannawaa barbaadi (π = 22/7).', '396 cm', '198 cm', '12474 cm', '418 cm', 'C = 2πr.'],
+ ['Rektaangiliin dheerina 18 cm fi dalga 5 cm qaba. Naannawaan (perimeter) isaa cm meeqa?', '46', '90', '23', '72', '2 × (dheerina + dalga).'],
+ ['Haayipootinasiin rogsadee kofa sirrii 61 cm, miilli tokko 11 cm dha. Bal\'inni isaa meeqa?', '330 cm²', '660 cm²', '671/2 cm²', '341 cm²', 'Miila lammaffaa 60; (11 × 60)/2.'],
+ ['Geengoo raadiyeesii 56 cm qabuuf naannawaa barbaadi (π = 22/7).', '352 cm', '176 cm', '9856 cm', '374 cm', 'C = 2πr.'],
+ ['Miillonni rogsadee kofa sirrii 12 cm fi 35 cm dha. Naannawaan isaa meeqa?', '84 cm', '47 cm', '37 cm', '86 cm', 'Haayipootinasiin 37.'],
+ ['Rektaangiliin dheerina 25 cm fi dalga 2 cm qaba. Bal\'inni (area) isaa cm² meeqa?', '50', '54', '27', '100', 'dheerina × dalga.']]);
+
+ESI.unit(7, 'maths', 'Boqonnaa 6: Odeeffannoo fi carraa',
+`= giddu-galeessa = ida'ama ÷ baay'ina
+= carraa = filannoo barbaadamu ÷ filannoo hunda`,
+[['Garaagarummaan (range) lakkoofsota 17, 52, 11, 41, 44 meeqa?', '41', '52', '63', '11', 'Guddaa − xiqqaa.'],
+ ['Giddu-galeessi (mean) lakkoofsota 11, 8, 2, 10, 9 meeqa?', '8', '40', '11', '9', 'Ida\'iitii baay\'ina isaaniitiin hiri.'],
+ ['Barattoota 400 keessaa 60 shamarran dha. Barataan tokko akka tasaa yoo filatame, carraan shamara ta\'uu meeqa?', '3/20', '17/20', '3/17', '1/60', '60 ÷ 400.'],
+ ['Garaagarummaan (range) lakkoofsota 20, 4, 58, 16, 46 meeqa?', '54', '58', '62', '4', 'Guddaa − xiqqaa.'],
+ ['Giddu-galeessi (mean) lakkoofsota 14, 13, 16, 15, 7 meeqa?', '13', '65', '16', '14', 'Ida\'iitii baay\'ina isaaniitiin hiri.'],
+ ['Barattoota 200 keessaa 70 shamarran dha. Barataan tokko akka tasaa yoo filatame, carraan shamara ta\'uu meeqa?', '7/20', '13/20', '7/13', '1/70', '70 ÷ 200.'],
+ ['Garaagarummaan (range) lakkoofsota 43, 57, 54, 24, 45 meeqa?', '33', '57', '81', '24', 'Guddaa − xiqqaa.'],
+ ['Giddu-galeessi (mean) lakkoofsota 10, 9, 12, 8, 6 meeqa?', '9', '45', '8', '12', 'Ida\'iitii baay\'ina isaaniitiin hiri.'],
+ ['Barattoota 400 keessaa 20 shamarran dha. Barataan tokko akka tasaa yoo filatame, carraan shamara ta\'uu meeqa?', '1/20', '19/20', '1/19', '1/40', '20 ÷ 400.'],
+ ['Garaagarummaan (range) lakkoofsota 48, 16, 20, 36, 50 meeqa?', '34', '50', '66', '16', 'Guddaa − xiqqaa.']]);
+
+ESI.unit(7, 'science', 'Boqonnaa 1: Saayinsii fi safartuu',
+`- Saayinsiin daawwannaa fi yaaliidhaan beekumsa barbaada.
+- Yuunitiiwwan SI: meetira, kiiloogiraamii, sekondii.`,
+[['Saayinsiin maali?', 'Beekumsa daawwannaa fi yaaliin argamu', 'Oduu durii qofa', 'Tapha', 'Sirba', 'Deebiin: Beekumsa daawwannaa fi yaaliin argamu'],
+ ['Tarkaanfiin jalqabaa qorannoo saayinsii kami?', 'Daawwachuu', 'Xumura barreessuu', 'Gabaasa dhiyeessuu', 'Yaaduu dhiisuu', 'Deebiin: Daawwachuu'],
+ ['Dheerina safaruuf maal fayyadamna?', 'Ruularii', 'Madaalii', 'Sa\'aatii', 'Teermomeetirii', 'Deebiin: Ruularii'],
+ ['Hanga safaruuf maal fayyadamna?', 'Madaalii', 'Ruularii', 'Teermomeetirii', 'Sa\'aatii', 'Deebiin: Madaalii'],
+ ['Yeroo safaruuf maal fayyadamna?', 'Sa\'aatii', 'Madaalii', 'Ruularii', 'Baaroomeetirii', 'Deebiin: Sa\'aatii'],
+ ['Teempireechara safaruuf maal fayyadamna?', 'Teermomeetirii', 'Ruularii', 'Madaalii', 'Sa\'aatii', 'Deebiin: Teermomeetirii'],
+ ['Yuunitiin SI dheerinaa kami?', 'Meetira', 'Liitirii', 'Kiiloogiraamii', 'Sekondii', 'Deebiin: Meetira'],
+ ['Yuunitiin SI hangaa kami?', 'Kiiloogiraamii', 'Meetira', 'Liitirii', 'Keelviinii', 'Deebiin: Kiiloogiraamii'],
+ ['Mana yaaliitti maal gochuu qabna?', 'Qajeelfama hordofuu', 'Keemikaala dhandhamuu', 'Taphachuu', 'Fiiguu', 'Deebiin: Qajeelfama hordofuu'],
+ ['Maaykiroskooppiin maaliif gargaara?', 'Wantoota xixiqqoo guddisee arguuf', 'Fagoo ilaaluuf', 'Hanga safaruuf', 'Yeroo lakkaa\'uuf', 'Deebiin: Wantoota xixiqqoo guddisee arguuf']]);
+
+ESI.unit(7, 'science', 'Boqonnaa 2: Wanta (matter)',
+`- Wanti waan hanga qabuu fi bakka qabatu dha.
+- Haalawwan: jajjabaa, dhangala'aa, gaasii.
+= rukkina = hanga ÷ qabee`,
+[['Wanti (matter) maali?', 'Waan hanga qabuu fi bakka qabatu', 'Ifa qofa', 'Sagalee qofa', 'Yaada', 'Deebiin: Waan hanga qabuu fi bakka qabatu'],
+ ['Haalawwan wantaa beekamoon sadan kami?', 'Jajjabaa, dhangala\'aa, gaasii', 'Diimaa, keelloo, magariisa', 'Guddaa, xiqqaa, giddu galeessa', 'Ho\'aa, qorraa, jiidhaa', 'Deebiin: Jajjabaa, dhangala\'aa, gaasii'],
+ ['Dhagaan haala kamiin argama?', 'Jajjabaa', 'Dhangala\'aa', 'Gaasii', 'Ifa', 'Deebiin: Jajjabaa'],
+ ['Qilleensi haala kamii qaba?', 'Gaasii', 'Jajjabaa', 'Dhangala\'aa', 'Sibiila', 'Deebiin: Gaasii'],
+ ['Bishaan dhugnu haala kamii qaba?', 'Dhangala\'aa', 'Jajjabaa', 'Gaasii', 'Cabbii', 'Deebiin: Dhangala\'aa'],
+ ['Cabbiin yoo baqu maal ta\'a?', 'Bishaan dhangala\'aa', 'Hurka', 'Dhagaa', 'Aara', 'Deebiin: Bishaan dhangala\'aa'],
+ ['Bishaan yoo baay\'ee qabbanaa\'u maal ta\'a?', 'Cabbii', 'Hurka', 'Gaasii', 'Zayitii', 'Deebiin: Cabbii'],
+ ['Boca meeshaa keessa jiruu kan fudhatu, qabee dhaabbataa kan qabu kami?', 'Dhangala\'aa', 'Jajjabaa', 'Gaasii', 'Dhagaa', 'Deebiin: Dhangala\'aa'],
+ ['Walitti makaan bishaanii fi sukkaaraa maal jedhama?', 'Bulbula', 'Elementii', 'Sibiila', 'Jajjabaa', 'Deebiin: Bulbula'],
+ ['Maagineetiin kam harkisa?', 'Sibiila', 'Muka', 'Pilaastikii', 'Burcuqqoo', 'Deebiin: Sibiila']]);
+
+ESI.unit(7, 'science', 'Boqonnaa 3: Humna, sochii fi anniisaa',
+`- Humni dhiibuu yookaan harkisuu dha.
+= saffisa = fageenya ÷ yeroo
+- Anniisaan bocaa gara biraatti ni jijjiirama.`,
+[['Humni (force) maali?', 'Dhiibuu yookaan harkisuu', 'Halluu wantaa', 'Yeroo', 'Teempireechara', 'Deebiin: Dhiibuu yookaan harkisuu'],
+ ['Yuunitiin humnaa kami?', 'Niwutoonii', 'Meetira', 'Juulii', 'Sekondii', 'Deebiin: Niwutoonii'],
+ ['Wanti lafatti akka kufu kan godhu maali?', 'Harkisa lafaa', 'Ifa', 'Sagalee', 'Dukkana', 'Deebiin: Harkisa lafaa'],
+ ['Saffisni (speed) akkamitti herregama?', 'Fageenya ÷ yeroo', 'Yeroo ÷ fageenya', 'Hanga × yeroo', 'Humna × hanga', 'Deebiin: Fageenya ÷ yeroo'],
+ ['Humni rigaa (friction) maal godha?', 'Sochii ni mormata', 'Sochii qofa saffisiisa', 'Ifa uuma', 'Hanga dabala', 'Deebiin: Sochii ni mormata'],
+ ['Anniisaan maali?', 'Dandeettii hojii hojjechuu', 'Meeshaa safaruu', 'Gosa wantaa', 'Halluu', 'Deebiin: Dandeettii hojii hojjechuu'],
+ ['Maddi anniisaa inni guddaan kami?', 'Aduu', 'Ji\'a', 'Dhagaa', 'Dukkana', 'Deebiin: Aduu'],
+ ['Sagaleen akkamitti uumama?', 'Raafama irraa', 'Ifa irraa', 'Dukkana irraa', 'Callisa irraa', 'Deebiin: Raafama irraa'],
+ ['Maagineetiin poolii meeqa qaba?', 'Lama', 'Tokko', 'Sadii', 'Afur', 'Deebiin: Lama'],
+ ['Elektirikiin marsaa cufaa keessatti maal ta\'a?', 'Ni yaa\'a', 'Ni dhaabata', 'Ni bada', 'Bishaan ta\'a', 'Deebiin: Ni yaa\'a']]);
+
+ESI.unit(7, 'science', 'Boqonnaa 4: Lubbu-qabeeyyii fi seelii',
+`- Seeliin kutaa xiqqaa jireenyaa ti.
+- Biqiltuun footosinteesisiidhaan nyaata qopheeffatti.
+- Seeliiwwan → tishuu → orgaanii → sirna.`,
+[['Kanneen keessaa lubbu-qabeessa kan ta\'e kami?', 'Muka', 'Dhagaa', 'Sibiila', 'Bishaan', 'Deebiin: Muka'],
+ ['Amalli lubbu-qabeeyyii hundaa kami?', 'Wal horuu', 'Barreessuu', 'Dubbachuu', 'Balali\'uu', 'Deebiin: Wal horuu'],
+ ['Kutaan xiqqaan jireenyaa maali?', 'Seelii', 'Atoomii', 'Harka', 'Tishuu', 'Deebiin: Seelii'],
+ ['Biqiltuun nyaata akkamitti qopheeffatti?', 'Footosinteesisiidhaan', 'Nyaachuudhaan', 'Rafuudhaan', 'Fiiguudhaan', 'Deebiin: Footosinteesisiidhaan'],
+ ['Footosinteesisiin gaasii kam baasa?', 'Oksijiinii', 'Kaarboon daayoksaayidii', 'Naayitiroojiinii', 'Haayidiroojiinii', 'Deebiin: Oksijiinii'],
+ ['Hiddi biqiltuu maal godha?', 'Bishaan xuuxa', 'Nyaata qopheessa', 'Abaaboo baasa', 'Sanyii uuma', 'Deebiin: Bishaan xuuxa'],
+ ['Baalli baay\'inaan maal godha?', 'Nyaata qopheessa', 'Bishaan lafaa xuuxa', 'Biqiltuu dhaaba', 'Sanyii kuusa', 'Deebiin: Nyaata qopheessa'],
+ ['Bineensi lafee dugdaa qabu maal jedhama?', 'Verteebireetii', 'Inverteebireetii', 'Baakteeriyaa', 'Fangasii', 'Deebiin: Verteebireetii'],
+ ['Ilbiisni miila meeqa qaba?', 'Ja\'a', 'Afur', 'Saddeet', 'Lama', 'Deebiin: Ja\'a'],
+ ['Maashiruumiin garee kamitti ramadama?', 'Fangasii', 'Biqiltuu', 'Bineensa', 'Baakteeriyaa', 'Deebiin: Fangasii']]);
+
+ESI.unit(7, 'science', 'Boqonnaa 5: Fayyaa fi naannoo',
+`- Nyaanni madaalawaan soorata hunda qaba.
+- Qulqullinni dhukkuba ittisa.
+- Muka dhaabuu fi daagaan naannoo eegu.`,
+[['Nyaanni madaalawaan maali?', 'Soorata hunda hamma barbaachisu kan qabu', 'Daabboo qofa', 'Foon qofa', 'Mi\'aawaa qofa', 'Deebiin: Soorata hunda hamma barbaachisu kan qabu'],
+ ['Soorata baay\'inaan anniisaa kennu kami?', 'Kaarboohayidireetii', 'Bishaan', 'Viitaaminii', 'Faayibarii', 'Deebiin: Kaarboohayidireetii'],
+ ['Soorata qaama ijaaru kami?', 'Pirootiinii', 'Sukkaara', 'Soogidda', 'Bishaan', 'Deebiin: Pirootiinii'],
+ ['Busaan maaliin daddarba?', 'Bookee busaatiin', 'Tilmaamaan', 'Nyaata bilchaataadhaan', 'Ifa aduutiin', 'Deebiin: Bookee busaatiin'],
+ ['Harka dhiqachuun maaliif barbaachisa?', 'Jarmii balleessuuf', 'Harka diimessuuf', 'Nyaata hir\'isuuf', 'Hirriba fiduuf', 'Deebiin: Jarmii balleessuuf'],
+ ['Bishaan dhugnu maal ta\'uu qaba?', 'Qulqulluu', 'Dhoqqee', 'Soogidda kan qabu', 'Urgaa kan qabu', 'Deebiin: Qulqulluu'],
+ ['Faalamni naannoo maali?', 'Wanta miidhaa qabu naannootti gad dhiisuu', 'Muka dhaabuu', 'Bishaan qulqulleessuu', 'Bosona eeguu', 'Deebiin: Wanta miidhaa qabu naannootti gad dhiisuu'],
+ ['Muka dhaabuun maaliif gargaara?', 'Dhiqama biyyee ittisuuf', 'Biyyee balleessuuf', 'Rooba dhorkuuf', 'Qilleensa faaluuf', 'Deebiin: Dhiqama biyyee ittisuuf'],
+ ['Talaalliin maal godha?', 'Dhukkuba ittisa', 'Dhukkuba fida', 'Nyaata bakka bu\'a', 'Ulfaatina dabala', 'Deebiin: Dhukkuba ittisa'],
+ ['Dhukkuba daddarbu kan ta\'e kami?', 'Kooleeraa', 'Dhukkuba sukkaaraa', 'Cabuu lafee', 'Dhiibbaa dhiigaa', 'Deebiin: Kooleeraa']]);
+
+ESI.unit(7, 'english', 'Unit 1: Present simple',
+`- Use it for habits and facts.
+- he / she / it + verb + s
+- Negative: do not / does not.`,
+[['She ___ to school every day.', 'goes', 'go', 'going', 'gone', 'Answer: goes'],
+ ['They ___ football on Sundays.', 'play', 'plays', 'playing', 'is play', 'Answer: play'],
+ ['My father ___ a farmer.', 'is', 'are', 'am', 'be', 'Answer: is'],
+ ['I ___ like cold milk.', 'do not', 'does not', 'am not', 'not', 'Answer: do not'],
+ ['___ he speak Afaan Oromoo?', 'Does', 'Do', 'Is', 'Are', 'Answer: Does'],
+ ['The sun ___ in the east.', 'rises', 'rise', 'rising', 'is rise', 'Answer: rises'],
+ ['We ___ students.', 'are', 'is', 'am', 'be', 'Answer: are'],
+ ['Water ___ at 100 degrees.', 'boils', 'boil', 'boiling', 'is boil', 'Answer: boils'],
+ ['She ___ TV in the evening.', 'watches', 'watch', 'watchs', 'watching', 'Answer: watches'],
+ ['Birds ___ in the sky.', 'fly', 'flies', 'flys', 'is fly', 'Answer: fly']]);
+
+ESI.unit(7, 'english', 'Unit 2: Present continuous',
+`- Use it for what is happening now.
+= am / is / are + verb + ing`,
+[['Look! The baby ___.', 'is sleeping', 'sleeps', 'sleep', 'slept', 'Answer: is sleeping'],
+ ['I ___ a letter now.', 'am writing', 'write', 'writes', 'wrote', 'Answer: am writing'],
+ ['They ___ in the field at the moment.', 'are working', 'is working', 'works', 'work', 'Answer: are working'],
+ ['She ___ not listening.', 'is', 'are', 'does', 'do', 'Answer: is'],
+ ['___ you reading a book?', 'Are', 'Do', 'Is', 'Does', 'Answer: Are'],
+ ['We ___ lunch right now.', 'are having', 'have had', 'has', 'is having', 'Answer: are having'],
+ ['It ___ now; take an umbrella.', 'is raining', 'rains', 'rain', 'rained', 'Answer: is raining'],
+ ['What ___ he doing?', 'is', 'are', 'does', 'do', 'Answer: is'],
+ ['The boys ___ running.', 'are', 'is', 'am', 'be', 'Answer: are'],
+ ['Listen! Someone ___.', 'is singing', 'sings', 'sing', 'sang', 'Answer: is singing']]);
+
+ESI.unit(7, 'english', 'Unit 3: Past simple',
+`- Use it for finished actions.
+- Regular verbs add -ed; some verbs change.
+- Negative and question: did + the base verb.`,
+[['Yesterday I ___ to the market.', 'went', 'go', 'goes', 'going', 'Answer: went'],
+ ['She ___ a letter last week.', 'wrote', 'writes', 'write', 'written', 'Answer: wrote'],
+ ['They ___ football yesterday.', 'played', 'play', 'plays', 'playing', 'Answer: played'],
+ ['He ___ not come to class yesterday.', 'did', 'does', 'do', 'was', 'Answer: did'],
+ ['___ you see the film last night?', 'Did', 'Do', 'Does', 'Were', 'Answer: Did'],
+ ['We ___ at home last Sunday.', 'were', 'was', 'are', 'is', 'Answer: were'],
+ ['I ___ ill yesterday.', 'was', 'were', 'am', 'is', 'Answer: was'],
+ ['The rain ___ at noon yesterday.', 'stopped', 'stoped', 'stop', 'stops', 'Answer: stopped'],
+ ['My mother ___ injera this morning.', 'baked', 'bake', 'bakes', 'baking', 'Answer: baked'],
+ ['She ___ her homework before supper yesterday.', 'did', 'does', 'do', 'doing', 'Answer: did']]);
+
+ESI.unit(7, 'english', 'Unit 4: Comparing',
+`- Short words: -er than, the -est.
+- Long words: more ... than, the most ...
+- good → better → best.`,
+[['An elephant is ___ than a cow.', 'bigger', 'big', 'biggest', 'more big', 'Answer: bigger'],
+ ['This is the ___ tree in the village.', 'tallest', 'taller', 'tall', 'most tall', 'Answer: tallest'],
+ ['Gold is ___ expensive than iron.', 'more', 'most', 'much', 'very', 'Answer: more'],
+ ['Today is ___ than yesterday.', 'hotter', 'hot', 'hottest', 'more hot', 'Answer: hotter'],
+ ['She is the ___ girl in the class.', 'cleverest', 'cleverer', 'more clever', 'clever', 'Answer: cleverest'],
+ ['My bag is ___ than yours.', 'heavier', 'heavy', 'heaviest', 'more heavy', 'Answer: heavier'],
+ ['This road is as ___ as that one.', 'long', 'longer', 'longest', 'more long', 'Answer: long'],
+ ['The opposite of "fast" is', 'slow', 'quick', 'big', 'high', 'Answer: slow'],
+ ['The opposite of "early" is', 'late', 'soon', 'first', 'new', 'Answer: late'],
+ ['A tortoise is ___ than a hare.', 'slower', 'slow', 'slowest', 'more slow', 'Answer: slower']]);
+
+ESI.unit(7, 'english', 'Unit 5: Articles, prepositions and plurals',
+`- a before a consonant sound; an before a vowel sound.
+- on a day, at a time, in a month or year.
+- Some plurals are irregular: child → children.`,
+[['I have ___ orange.', 'an', 'a', 'the a', 'some a', 'Answer: an'],
+ ['He is ___ doctor.', 'a', 'an', 'some', 'many', 'Answer: a'],
+ ['The book is ___ the table.', 'on', 'into', 'at', 'of', 'Answer: on'],
+ ['The plural of "child" is', 'children', 'childs', 'childes', 'childrens', 'Answer: children'],
+ ['The plural of "box" is', 'boxes', 'boxs', 'boxies', 'box\'s', 'Answer: boxes'],
+ ['We have a test ___ Monday.', 'on', 'in', 'at', 'of', 'Answer: on'],
+ ['The class starts ___ 8 o\'clock.', 'at', 'on', 'in', 'of', 'Answer: at'],
+ ['___ sun rises in the east.', 'The', 'A', 'An', 'Some', 'Answer: The'],
+ ['The cat is hiding ___ the bed.', 'under', 'of', 'from', 'than', 'Answer: under'],
+ ['The plural of "man" is', 'men', 'mans', 'manes', 'mens', 'Answer: men']]);
 
 ESI.unit(8, 'maths', 'Boqonnaa 1: Lakkoofsota raashinaalii',
 `- Lakkoofsi raashinaalii bifa a/b (b ≠ 0) tiin barreeffama.
