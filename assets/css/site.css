@@ -358,6 +358,8 @@ path.line { stroke: var(--green); stroke-width: 4; fill: none; stroke-linecap: r
 .invite { background: var(--tone); color: #fff; border-radius: 22px; padding: clamp(1.75rem, 4vw, 3rem); }
 .invite .plain li { border-bottom: 1px solid rgba(255, 255, 255, .25); font: 500 1.25rem/1.4 var(--serif); padding: .9rem 0; }
 .profiles { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; font-weight: 600; font-size: .95rem; }
+.contact-grid .wide { grid-column: 1 / -1; }
+.contact-grid .wide .profiles { margin-top: 1.25rem; }
 .form-card { background: var(--card); border: 1px solid var(--rule); border-radius: 22px; padding: clamp(1.5rem, 4vw, 3rem); }
 .contact label { display: block; font-size: .9rem; font-weight: 600; margin: 0 0 .35rem; }
 .contact input, .contact select, .contact textarea { width: 100%; font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 10px; padding: .75rem .9rem; margin-bottom: 1.1rem; }

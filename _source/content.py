@@ -317,3 +317,14 @@ WELCOME = [
     "Software collaboration",
     "Mentorship and university opportunities",
 ]
+
+# The free tutoring website, shown on the Contact page. The same group links are in learn/js/config.js.
+TUTORING = {
+    "title": "Free tutoring for Grades 7-12",
+    "text": "Lessons and exam practice from the Ethiopian Scholars Initiative.",
+    "page": "/learn/",
+    "groups": [
+        ("Study group on Telegram", "https://t.me/+32ymt0FXAVE4OWFk"),
+        ("Programming group on Telegram", "https://t.me/wi4fPOHkHdUyNTA0"),
+    ],
+}

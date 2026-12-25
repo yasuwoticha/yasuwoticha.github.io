@@ -449,7 +449,16 @@ def contact():
     telegram = c.SITE["telegram"]
     send = ('<button type="button" class="button accent" data-telegram="%s" disabled>Send on Telegram</button>'
             % e(telegram)) if telegram else ""
+    t = c.TUTORING
+    groups = "".join('<a class="button glass" href="%s">%s</a>' % (e(link), e(label)) for label, link in t["groups"])
+    address = absolute(t["page"]).split("://")[-1]
+    tutoring = """<div class="invite tone-teal wide" id="tutoring"><h2>%s</h2><p>%s</p>
+    <p class="actions"><a class="button accent" href="%s">Open the tutoring website</a>%s</p>
+    <p class="profiles"><span>Website: <a href="%s">%s</a></span><span>Email: <a href="mailto:%s">%s</a></span></p></div>""" % (
+        e(t["title"]), e(t["text"]), url(t["page"]), groups, url(t["page"]), e(address),
+        e(c.SITE["email"]), e(c.SITE["email"]))
     body += """<section class="wrap block contact-grid">
+  %s
   <div class="invite tone-forest"><h2>I'd welcome</h2><ul class="plain">%s</ul><p class="profiles">%s</p></div>
   <div class="form-card">
     <form class="contact" data-email="%s" novalidate>
@@ -470,7 +479,7 @@ def contact():
     </form>
     <noscript><p>The form needs JavaScript. You can email me directly at %s.</p></noscript>
   </div>
-</section>""" % (welcome, links, e(c.SITE["email"]), topics, send,
+</section>""" % (tutoring, welcome, links, e(c.SITE["email"]), topics, send,
                   "your email app or Telegram" if telegram else "your email app", e(c.SITE["email"]))
     write("/contact/", "Contact", body)
 
