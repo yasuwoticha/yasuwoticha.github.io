@@ -227,10 +227,12 @@
           '</small><strong>' + esc(topic[n]) + '</strong></li>';
       }).join('') + '</ol>';
   }
-  function plans(g) {
+  function plans(g, stream) {
     return Object.keys(ESI.plans).map(function (k) {
       var part = k.split(':');
-      return !g || +part[0] === +g ? planList(+part[0], part[1]) : '';
+      if (g && +part[0] !== +g) return '';
+      if (g >= 11 && stream && ESI.subjectsFor(g, stream).indexOf(part[1]) < 0) return '';
+      return planList(+part[0], part[1]);
     }).join('');
   }
 
@@ -357,7 +359,7 @@
     return head(t('exams'), t('examRules')) + examBanner() +
       (stale ? '<p class="hint">' + t('offline') + '</p>' : '') +
       (links.length ? '<p class="hint">' + t('members') + '</p>' + newsList(links, t('openExam')) : '<p class="empty">' + t('noExam') + '</p>') + groups(studyLink()) +
-      plans(g) + examShelf(g, g >= 11 ? store('stream') : '') + '<h2>' + t('dates') + '</h2><ul class="dates">' + examDates(6).map(function (x) {
+      plans(g, g >= 11 ? store('stream') : '') + examShelf(g, g >= 11 ? store('stream') : '') + '<h2>' + t('dates') + '</h2><ul class="dates">' + examDates(6).map(function (x) {
         return '<li>' + fmt(x.date) + '</li>';
       }).join('') + '</ul>';
   }

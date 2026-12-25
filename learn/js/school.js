@@ -71,6 +71,22 @@
 
   // Exam plans: one exam every second Saturday from "start". Topics are [English, Afaan Oromo]; no questions here.
   ESI.plans = {
+    '12:physics': { start: '2027-01-02', topics: [
+      ['Physics in other fields', 'Fiiziksii dameewwan biroo keessatti'],
+      ['Projectile motion', 'Sochii darbatamaa'],
+      ['Rotational motion and torque', 'Sochii naannawaa fi torkii'],
+      ['Kepler and gravitation', 'Seerota Keeppilar fi harkisa'],
+      ['Revision of units 1 and 2', 'Irra-deebii boqonnaa 1-2'],
+      ['Density and pressure', 'Densiitii fi dhiibbaa'],
+      ['Pascal and Archimedes', 'Paaskaal fi Arkimedis'],
+      ['Fluid flow and safety', 'Yaa\'insa dhangala\'oo fi of-eeggannoo'],
+      ['Magnetic fields and forces', 'Dirree fi humna maagneetii'],
+      ['Induction and transformers', 'Indaakshinii fi tiraansifoormarii'],
+      ['Semiconductors and diodes', 'Walakkaa dabarsituu fi daayoodii'],
+      ['Transistors and logic gates', 'Tiraanzistarii fi balbala loojikii'],
+      ['Revision of units 3 to 5', 'Irra-deebii boqonnaa 3-5'],
+      ['Model exam: all five units', 'Qormaata moodeelaa: boqonnaa 1-5']
+    ] },
     '8:maths': { start: '2027-01-02', topics: [
       ['Rational numbers: comparing and order', 'Lakkoofsota raashinaalii: walmadaalchisuu fi tartiibessuu'],
       ['The four operations with rational numbers', 'Qoyyaboota afran lakkoofsota raashinaalii irratti'],

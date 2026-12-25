@@ -108,15 +108,103 @@ A turning point (maximum or minimum) has f′(x) = 0.`,
  ['The derivative of 7 is', '0', '7', '1', '7x', 'A constant does not change.'],
  ['f(x) = x² − 4x is smallest when x =', '2', '4', '0', '−2', '2x − 4 = 0.']]);
 
-ESI.unit(12, 'physics', 'Electric circuits',
-`= V = I R
-- Series: R = R₁ + R₂ + …, same current.
-- Parallel: 1/R = 1/R₁ + 1/R₂ + …, same voltage.
-= Power P = V I`,
-[['12 V across 4 Ω gives a current of', '3 A', '48 A', '8 A', '0.33 A', 'I = V / R.'],
- ['Two 6 Ω resistors in parallel give', '3 Ω', '12 Ω', '6 Ω', '36 Ω', '1/6 + 1/6 = 1/3.'],
- ['2 Ω, 3 Ω and 5 Ω in series give', '10 Ω', '30 Ω', '5 Ω', '1 Ω', 'Add them.'],
- ['A 12 V device drawing 2 A uses', '24 W', '6 W', '14 W', '10 W', 'P = 12 × 2.']]);
+ESI.unit(12, 'physics', 'Unit 1: Physics in other fields',
+`- Physics supports chemistry, biology, geology, astronomy and engineering.
+- Medicine: X-ray, CT, MRI, ultrasound, PET and radiation therapy.
+- Defence: radar (radio waves), sonar (sound), night vision (infrared).
+- Communication: electromagnetic waves, optical fibres and satellites.`,
+[['Which part of physics explains how the eye forms an image?', 'Optics', 'Thermodynamics', 'Nuclear fission', 'Fluid statics', 'The eye bends light onto the retina.'],
+ ['Why do X-ray staff stand behind a lead screen?', 'To block ionising radiation', 'To keep warm', 'To block sound', 'To improve the picture colour', 'X-rays can damage cells.'],
+ ['Bones show clearly on an X-ray picture because they', 'absorb more X-rays than soft tissue', 'give out X-rays', 'reflect visible light', 'are magnetic', 'Less radiation passes through bone.'],
+ ['Which tool is used for very precise eye surgery?', 'A laser', 'A sonar', 'A radar', 'A transformer', 'A laser beam is narrow and exact.'],
+ ['Which field joins physics with the study of living things?', 'Biophysics', 'Astrophysics', 'Geophysics', 'Metallurgy', 'Bio means life.'],
+ ['Earthquake waves are recorded with a', 'seismograph', 'barometer', 'spectroscope', 'voltmeter', 'It records ground motion.'],
+ ['Which instrument splits light into its wavelengths?', 'Spectroscope', 'Periscope', 'Stethoscope', 'Manometer', 'It shows a spectrum.'],
+ ['A mobile phone talks to the nearest mast using', 'radio waves', 'sound waves', 'water waves', 'seismic waves', 'These are electromagnetic waves.'],
+ ['Which engineering field designs engines and machines?', 'Mechanical engineering', 'Astronomy', 'Medicine', 'Linguistics', 'It uses mechanics and thermodynamics.'],
+ ['Which power station depends on nuclear physics?', 'A nuclear power station', 'A hydroelectric dam', 'A wind farm', 'A solar cooker', 'It uses nuclear fission.']]);
+
+ESI.unit(12, 'physics', 'Unit 2: Two-dimensional motion',
+`- Projectile: horizontal velocity stays the same, vertical acceleration is g downward.
+= T = 2u sinθ / g
+= H = u² sin²θ / 2g
+= R = u² sin2θ / g
+- Rotation: the same equations as straight-line motion, with θ, ω and α.
+= v = rω
+= τ = rF sinθ
+= I = mr²
+= τ = Iα
+- Gravitation and Kepler:
+= F = Gm₁m₂ / r²
+= T² ∝ r³`,
+[['A stone is thrown horizontally at 4 m/s from a roof 20 m high (g = 10 m/s²). When does it land?', '2 s', '4 s', '1 s', '5 s', '20 = ½ × 10 × t².'],
+ ['That stone, thrown at 4 m/s and falling for 2 s, lands how far from the building?', '8 m', '4 m', '16 m', '20 m', 'x = vt = 4 × 2.'],
+ ['A ball is launched at 40 m/s, 30° above level ground (g = 10 m/s²). What is its time of flight?', '4 s', '2 s', '8 s', '6 s', 'T = 2 × 40 × 0.5 / 10.'],
+ ['What maximum height does that ball (40 m/s at 30°) reach?', '20 m', '40 m', '10 m', '80 m', 'Vertical speed 20 m/s, so H = 400/20.'],
+ ['At the highest point of a projectile launched at an angle, its velocity is', 'horizontal', 'zero', 'vertical', 'at 45°', 'Only the vertical part is zero.'],
+ ['A wheel turns at a steady 10 rad/s. Through what angle does it turn in 3 s?', '30 rad', '13 rad', '90 rad', '3 rad', 'θ = ωt.'],
+ ['A point 2 m from an axis turns at 3 rad/s. What is its linear speed?', '6 m/s', '1.5 m/s', '5 m/s', '18 m/s', 'v = rω.'],
+ ['A 10 N force acts at right angles, 3 m from a pivot. What is the torque?', '30 N·m', '13 N·m', '7 N·m', '0 N·m', 'τ = rF.'],
+ ['Compared with a low satellite, a satellite in a larger orbit has', 'a longer period and a lower speed', 'a shorter period and a higher speed', 'the same period and speed', 'a longer period and a higher speed', 'T² ∝ r³ and v = √(GM/r).'],
+ ['On the Moon, compared with on Earth, your', 'mass is the same and weight is less', 'mass is less and weight is the same', 'mass and weight are both less', 'mass and weight are unchanged', 'Weight depends on g.']]);
+
+ESI.unit(12, 'physics', 'Unit 3: Fluid mechanics',
+`= ρ = m/V      P = F/A      P = ρgh      P(absolute) = P(atm) + ρgh
+- Pascal: a pressure change in an enclosed fluid reaches every part.
+= F₂ = F₁ × A₂/A₁
+- Archimedes: buoyant force = weight of fluid displaced = ρVg.
+= A₁v₁ = A₂v₂
+= Q = Av
+- Faster flow means lower pressure (Bernoulli).`,
+[['A force of 500 N acts on 2 m². What is the pressure?', '250 Pa', '1000 Pa', '502 Pa', '0.004 Pa', 'P = F/A.'],
+ ['What is the gauge pressure 3 m under water (g = 10 m/s²)?', '30000 Pa', '3000 Pa', '130000 Pa', '300 Pa', '1000 × 10 × 3.'],
+ ['3 kg of a metal takes up 0.001 m³. What is its density?', '3000 kg/m³', '0.003 kg/m³', '300 kg/m³', '30 kg/m³', 'ρ = m/V.'],
+ ['A 0.003 m³ solid is fully under water. What is the buoyant force (g = 10 m/s²)?', '30 N', '3 N', '0.03 N', '300 N', '1000 × 0.003 × 10.'],
+ ['Wood of density 500 kg/m³ floats in water. How much of it is under water?', '50%', '20%', '100%', '5%', '500/1000.'],
+ ['A press has a large piston 4 times the area of the small one. 30 N on the small one gives', '120 N', '7.5 N', '34 N', '480 N', 'F₂ = 30 × 4.'],
+ ['Water at 6 m/s enters a section with half the area. Its new speed is', '12 m/s', '3 m/s', '6 m/s', '24 m/s', 'A₁v₁ = A₂v₂.'],
+ ['3 m³ of water leaves a pipe in 6 s. What is the flow rate?', '0.5 m³/s', '2 m³/s', '18 m³/s', '9 m³/s', 'Q = V/t.'],
+ ['Which of these has the greatest viscosity?', 'Honey', 'Water', 'Air', 'Petrol', 'It resists flowing most.'],
+ ['A strong wind can lift a roof off because', 'fast air above lowers the pressure there', 'the air inside turns cold', 'gravity becomes weaker', 'the roof starts to float in water', 'Bernoulli\'s principle.']]);
+
+ESI.unit(12, 'physics', 'Unit 4: Electromagnetism',
+`- Like poles repel, unlike poles attract. Field lines form closed loops.
+= B = μ₀I / 2πr
+= F = BIL sinθ
+= F = qvB sinθ
+- A changing magnetic flux induces an emf. Lenz: it opposes the change.
+= Φ = BA cosθ
+= emf = N ΔΦ/Δt
+- Transformer (AC only):
+= Vs/Vp = Ns/Np`,
+[['Two like magnetic poles', 'repel', 'attract', 'feel no force', 'disappear', 'Unlike poles attract.'],
+ ['A compass needle settles pointing roughly', 'north–south', 'east–west', 'straight up', 'in any direction', 'It lines up with the Earth\'s field.'],
+ ['The current in a long straight wire is doubled. The field at a fixed point', 'doubles', 'halves', 'stays the same', 'becomes four times', 'B ∝ I.'],
+ ['The distance from a long straight wire is doubled. The field is then', 'half', 'double', 'a quarter', 'unchanged', 'B ∝ 1/r.'],
+ ['A 1 m wire carrying 2 A is at right angles to a 3 T field. What force acts on it?', '6 N', '1.5 N', '5 N', '0.6 N', 'F = BIL.'],
+ ['A current-carrying wire lying parallel to a magnetic field feels', 'no force', 'the greatest force', 'half the greatest force', 'a force along the wire', 'sin 0° = 0.'],
+ ['Which device turns electrical energy into motion?', 'An electric motor', 'A generator', 'A transformer', 'A rectifier', 'A generator does the reverse.'],
+ ['The flux through a 20-turn coil changes by 0.5 Wb in 2 s. What is the emf?', '5 V', '0.25 V', '20 V', '2 V', '20 × 0.5 / 2.'],
+ ['A transformer has 100 primary and 300 secondary turns. 12 V AC in gives', '36 V', '4 V', '12 V', '212 V', 'Vs = 12 × 3.'],
+ ['A transformer does not work from a battery because the battery gives', 'a steady current, so the flux does not change', 'too high a voltage', 'no resistance', 'alternating current', 'Induction needs a changing flux.']]);
+
+ESI.unit(12, 'physics', 'Unit 5: Basics of electronics',
+`- Semiconductors (silicon, germanium) conduct better as temperature rises.
+- Doping: five-electron atoms give n-type; three-electron atoms give p-type.
+- A diode conducts when forward biased; used to rectify AC into DC.
+- Transistor: emitter, base, collector. Used to amplify or to switch.
+= IE = IB + IC
+- Gates: AND, OR, NOT, NAND, NOR (NAND and NOR are universal).`,
+[['Which of these is a semiconductor?', 'Germanium', 'Copper', 'Glass', 'Rubber', 'It is between a conductor and an insulator.'],
+ ['Doping silicon with a trivalent element gives', 'p-type material', 'n-type material', 'a perfect insulator', 'a metal', 'It leaves holes.'],
+ ['A forward-biased diode', 'lets current pass', 'blocks all current', 'stores charge like a battery', 'makes AC from DC', 'Its resistance is low.'],
+ ['The arrow of a diode symbol points the way of', 'conventional current when it conducts', 'electron flow when it conducts', 'the magnetic field', 'reverse current', 'From anode to cathode.'],
+ ['How many p-n junctions does a bipolar transistor have?', '2', '1', '3', '4', 'Emitter-base and base-collector.'],
+ ['The output of an AND gate with A = 1 and B = 0 is', '0', '1', 'both 0 and 1', '2', 'Both inputs must be 1.'],
+ ['The output of an OR gate with A = 1 and B = 0 is', '1', '0', 'both 0 and 1', '2', 'One input at 1 is enough.'],
+ ['The output of a NAND gate with A = 1 and B = 1 is', '0', '1', 'both 0 and 1', '2', 'NOT of AND.'],
+ ['The output of a NOR gate with A = 0 and B = 0 is', '1', '0', 'both 0 and 1', '2', 'NOT of OR.'],
+ ['Which device changes AC into DC?', 'A rectifier', 'A transformer', 'An amplifier', 'A switch', 'It uses diodes.']]);
 
 ESI.unit(12, 'chemistry', 'Acids, bases and pH',
 `- An acid gives H⁺ in water; a base gives OH⁻.
