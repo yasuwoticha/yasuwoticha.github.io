@@ -106,3 +106,10 @@ if average >= 50:
  ['What is len([4, 5, 6])?', '3', '6', '15', '4', 'The number of items.'],
  ['What is 7 // 2?', '3', '3.5', '4', '1', 'Floor division.'],
  ['What groups code into a block?', 'Indentation', 'Braces', 'Brackets', 'Semicolons', 'Spaces at the line start.']]);
+
+/* Videos posted in our Telegram group, as [message number, title]. The files stay in Telegram. */
+ESI.videoBase = 'https://t.me/wi4fPOHkHdUyNTA0/';
+ESI.videos = {
+  html: [[67, '1. Introduction to HTML'], [68, '2. What is HTML?'], [69, '3. Tags and elements'],
+    [70, '4. Setting up the system'], [106, '5. Basic structure']]
+};

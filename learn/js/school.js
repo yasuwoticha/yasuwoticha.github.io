@@ -52,7 +52,7 @@
   assign[12] = assign[11];
   ESI.teacherOf = function (g, subject) { return ESI.teachers[assign[g][subject]]; };
 
-  ESI.codeTeacher = { html: 'rahmato', css: 'rahmato', js: 'yasin', php: 'yasin', java: 'tulu', python: 'tulu' };
+  ESI.codeTeacher = { html: 'rahmato', css: 'rahmato', js: 'tulu', php: 'tulu', java: 'yasin', python: 'yasin' };
 
   // Our story, as [English, Afaan Oromo].
   ESI.story = [
