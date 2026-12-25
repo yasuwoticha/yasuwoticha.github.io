@@ -11,7 +11,7 @@ SITE = {
     "email": "yasin.w.nure@gmail.com",
     "telegram": "Yaasssee",  # the username without @; a Telegram link appears when filled in
     "github": "",
-    "portrait": "portrait.svg",  # put a photo in assets/img/ and write its name here
+    "portrait": "yasin.webp",  # a square picture in assets/img/
     "role": "AI and software learner \u00b7 Founder, Ethiopian Scholars Initiative \u00b7 Oromia, Ethiopia",
     "tagline": "Learning to build, and helping rural students learn.",
     "description": (
