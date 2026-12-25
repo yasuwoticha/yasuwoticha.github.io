@@ -71,6 +71,54 @@
 
   // Exam plans: one exam every second Saturday from "start". Topics are [English, Afaan Oromo]; no questions here.
   ESI.plans = {
+    '12:maths': { start: '2027-01-02', topics: [
+      ['Unit 1: sequences and their terms', 'Boqonnaa 1: sequences and their terms'],
+      ['Unit 1: series and sums', 'Boqonnaa 1: series and sums'],
+      ['Unit 2: derivatives', 'Boqonnaa 2: derivatives'],
+      ['Unit 2: applications of derivatives', 'Boqonnaa 2: applications of derivatives'],
+      ['Unit 2: integrals and area', 'Boqonnaa 2: integrals and area'],
+      ['Revision of Units 1 and 2', 'Irra-deebii boqonnaa 1 and 2'],
+      ['Unit 3: averages and dispersion', 'Boqonnaa 3: averages and dispersion'],
+      ['Unit 3: variance, standard deviation and skewness', 'Boqonnaa 3: variance, standard deviation and skewness'],
+      ['Unit 4: linear programming', 'Boqonnaa 4: linear programming'],
+      ['Unit 5: ratio, percentage and simple interest', 'Boqonnaa 5: ratio, percentage and simple interest'],
+      ['Unit 5: compound interest, depreciation and annuities', 'Boqonnaa 5: compound interest, depreciation and annuities'],
+      ['Unit 5: taxation and money', 'Boqonnaa 5: taxation and money'],
+      ['Revision of Units 3 to 5', 'Irra-deebii boqonnaa 3 to 5'],
+      ['Model exam: all five units', 'Qormaata moodeelaa: all five units']
+    ] },
+    '12:chemistry': { start: '2027-01-02', topics: [
+      ['Unit 1: acid-base concepts', 'Boqonnaa 1: acid-base concepts'],
+      ['Unit 1: pH and weak acids', 'Boqonnaa 1: pH and weak acids'],
+      ['Unit 1: buffers, salts and titrations', 'Boqonnaa 1: buffers, salts and titrations'],
+      ['Unit 2: redox reactions and oxidation numbers', 'Boqonnaa 2: redox reactions and oxidation numbers'],
+      ['Unit 2: electrolysis and Faraday', 'Boqonnaa 2: electrolysis and Faraday'],
+      ['Unit 2: voltaic cells', 'Boqonnaa 2: voltaic cells'],
+      ['Revision of Units 1 and 2', 'Irra-deebii boqonnaa 1 and 2'],
+      ['Unit 3: industrial chemistry, the big processes', 'Boqonnaa 3: industrial chemistry, the big processes'],
+      ['Unit 3: fertilisers and manufacturing industries', 'Boqonnaa 3: fertilisers and manufacturing industries'],
+      ['Unit 4: polymers', 'Boqonnaa 4: polymers'],
+      ['Unit 5: the environment and pollution', 'Boqonnaa 5: the environment and pollution'],
+      ['Unit 5: climate change and green chemistry', 'Boqonnaa 5: climate change and green chemistry'],
+      ['Revision of Units 3 to 5', 'Irra-deebii boqonnaa 3 to 5'],
+      ['Model exam: all five units', 'Qormaata moodeelaa: all five units']
+    ] },
+    '12:biology': { start: '2027-01-02', topics: [
+      ['Unit 1: applications of biology', 'Boqonnaa 1: applications of biology'],
+      ['Unit 2: kinds of microorganisms', 'Boqonnaa 2: kinds of microorganisms'],
+      ['Unit 2: viruses, disease and uses of microbes', 'Boqonnaa 2: viruses, disease and uses of microbes'],
+      ['Unit 3: carbohydrates, lipids and metabolism', 'Boqonnaa 3: carbohydrates, lipids and metabolism'],
+      ['Unit 3: photosynthesis', 'Boqonnaa 3: photosynthesis'],
+      ['Revision of Units 1 to 3', 'Irra-deebii boqonnaa 1 to 3'],
+      ['Unit 3: respiration and fermentation', 'Boqonnaa 3: respiration and fermentation'],
+      ['Unit 4: evolution', 'Boqonnaa 4: evolution'],
+      ['Revision: energy and evolution', 'Revision: energy and evolution'],
+      ['Unit 5: nervous system, drugs and sense organs', 'Boqonnaa 5: nervous system, drugs and sense organs'],
+      ['Unit 5: hormones and homeostasis', 'Boqonnaa 5: hormones and homeostasis'],
+      ['Unit 6: climate change', 'Boqonnaa 6: climate change'],
+      ['Revision of Units 4 to 6', 'Irra-deebii boqonnaa 4 to 6'],
+      ['Model exam: all six units', 'Qormaata moodeelaa: all six units']
+    ] },
     '8:english': { start: '2027-01-02', topics: [
       ['Economic activities in rural areas', 'Sochii dinagdee baadiyyaa'],
       ['Types of calendars', 'Gosoota kaalaandarii'],

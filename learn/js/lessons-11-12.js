@@ -98,15 +98,84 @@ ESI.unit(11, 'economics', 'Demand and supply',
  ['A price above equilibrium causes a', 'surplus', 'shortage', 'higher demand', 'tax', 'Sellers offer more than buyers want.'],
  ['The supply curve normally slopes', 'upward', 'downward', 'not at all', 'backward only', 'Higher price, more supplied.']]);
 
-ESI.unit(12, 'maths', 'Derivatives',
-`The derivative is the rate of change, the slope of the tangent.
-= d/dx (xⁿ) = n xⁿ⁻¹
-= d/dx (constant) = 0
-A turning point (maximum or minimum) has f′(x) = 0.`,
-[['The derivative of 3x² is', '6x', '3x', 'x³', '6', '2 × 3x.'],
- ['The slope of y = x² at x = 2 is', '4', '2', '8', '1', 'y′ = 2x.'],
- ['The derivative of 7 is', '0', '7', '1', '7x', 'A constant does not change.'],
- ['f(x) = x² − 4x is smallest when x =', '2', '4', '0', '−2', '2x − 4 = 0.']]);
+ESI.unit(12, 'maths', 'Unit 1: Sequences and series',
+`- Arithmetic: add the same difference d.
+= aₙ = a₁ + (n − 1)d
+= Sₙ = n/2 (2a₁ + (n − 1)d)
+- Geometric: multiply by the same ratio r.
+= aₙ = a₁rⁿ⁻¹
+= S∞ = a₁/(1 − r), when |r| < 1`,
+[['In an arithmetic sequence, term 4 is 19 and term 9 is 44. What is the common difference?', '5', '10', '6', '25', 'd = (aₙ − aₘ) / (n − m).'],
+ ['Find the 8th term of the arithmetic sequence 8, 13, 18, 23, …', '43', '48', '38', '40', 'aₙ = a₁ + (n − 1)d with d = 5.'],
+ ['Find the sum of the first 4 terms of a geometric sequence with a₁ = 1 and r = 3.', '40', '27', '80', '81', 'Sₙ = a₁(rⁿ − 1)/(r − 1).'],
+ ['What is the limit of aₙ = (2n + 4)/(n + 5) as n grows without bound?', '2', '0.8', '1', '0', 'Compare the leading coefficients.'],
+ ['Find the sum of the first 20 terms of the arithmetic sequence with first term 8 and common difference 2.', '540', '460', '1080', '46', 'Sₙ = n/2 (2a₁ + (n − 1)d).'],
+ ['Find the sum of the infinite geometric series 8 − 4 + 2 + …', '16/3', '16', '−8/3', '12', 'S = a₁/(1 − r), since |r| < 1.'],
+ ['What is the common ratio of the geometric sequence 108, 72, 48, …?', '2/3', '1.5', '−2/3', '−36', 'r = a₂ / a₁.'],
+ ['Evaluate the sum of (4k + 2) for k = 1 to 6.', '96', '86', '36', '26', 'Sum = p·n(n + 1)/2 + qn.'],
+ ['In an arithmetic sequence, term 3 is 9 and term 12 is 45. What is the common difference?', '4', '44/3', '5', '36', 'd = (aₙ − aₘ) / (n − m).'],
+ ['Find the 20th term of the arithmetic sequence 8, 11, 14, 17, …', '65', '68', '62', '60', 'aₙ = a₁ + (n − 1)d with d = 3.']]);
+
+ESI.unit(12, 'maths', 'Unit 2: Introduction to calculus',
+`= d/dx (xⁿ) = nxⁿ⁻¹
+- A turning point is where f′(x) = 0.
+= ∫ xⁿ dx = xⁿ⁺¹/(n + 1) + C`,
+[['The cost of making x items is C(x) = 2x² + 15x + 100 birr. What is the marginal cost at x = 20?', '95', '1200', '55', '60', 'Marginal cost = C′(x).'],
+ ['f(x) = 3x³ + 6x. Find f′(3).', '87', '99', '249', '81', 'f′(x) = 9x² + 6.'],
+ ['What is the minimum value of f(x) = x² − 6x + 7?', '−2', '7', '3', '2', 'Substitute x = −b/(2a).'],
+ ['What is the derivative of e^(7x)?', '7e^(7x)', 'e^(7x)', '7xe^(7x)', 'e^(7x)/7', 'Chain rule.'],
+ ['What is the gradient of the tangent to y = x² − 4x + 4 at x = 4?', '4', '8', '0', '5', 'Gradient = dy/dx at that x.'],
+ ['What is the derivative of 2x⁴ + 5x?', '8x³ + 5', '8x⁴ + 5', '2x³ + 5', '8x³ + 5x', 'Use the power rule term by term.'],
+ ['Find the area under y = 3x² from x = 0 to x = 4.', '64', '48', '192', '24', 'Area = ∫ from 0 to k = ak³/3.'],
+ ['A body moves so that s(t) = 2t³ + 6t² metres. What is its acceleration at t = 4 s?', '60 m/s²', '144 m/s²', '48 m/s²', '14 m/s²', 'a = d²s/dt².'],
+ ['Evaluate the integral of (4x + 5) from 0 to 5.', '75', '25', '20', '76', 'The antiderivative is 2x² + 5x.'],
+ ['Integrate: ∫ 6x⁵ dx', 'x⁶ + C', '30x⁴ + C', '6x⁶ + C', 'x⁵ + C', '∫xⁿ dx = xⁿ⁺¹/(n + 1) + C.']]);
+
+ESI.unit(12, 'maths', 'Unit 3: Statistics',
+`- Range = largest − smallest.
+= QD = (Q3 − Q1)/2
+= variance = average of (x − mean)²
+= CV = σ / mean × 100%`,
+[['For the data 19, 13, 22, 20, 17, 2, 23, what is the quartile deviation?', '4.5', '9', '17.5', '19', 'QD = (Q3 − Q1)/2.'],
+ ['The variance of a data set is 16. What is its standard deviation?', '4', '16', '8', '5', 'σ = √variance.'],
+ ['Find the coefficient of range of 21, 17, 27, 29, 20.', '6/23', '12', '17/29', '23/6', '(L − S)/(L + S).'],
+ ['Find the mean deviation about the mean of 21, 15, 20, 22, 27.', '2.8', '0', '14.8', '12', 'Average of the absolute deviations.'],
+ ['Find the mean of 4, 11, 16, 25, 24.', '16', '21', '20', '17', 'Mean = sum ÷ number of values.'],
+ ['Find the variance of the population 44, 46, 42, 42, 46.', '3.2', '16', '4', '44', 'Variance = average of (x − mean)², mean = 44.'],
+ ['Find the median of 15, 16, 11, 19, 10, 28.', '15.5', '16.5', '15', '16', 'Order the data; average the two middle values.'],
+ ['For the data 22, 20, 25, 24, 12, 23, 4, what is the quartile deviation?', '6', '12', '18', '22', 'QD = (Q3 − Q1)/2.'],
+ ['A distribution has mean 18 and median 24. It is most likely', 'negatively skewed', 'positively skewed', 'symmetrical', 'uniform', 'A mean above the median points to a long right tail.'],
+ ['Find the coefficient of range of 24, 9, 17, 25, 16.', '8/17', '16', '0.36', '2.125', '(L − S)/(L + S).']]);
+
+ESI.unit(12, 'maths', 'Unit 4: Linear programming',
+`- Draw each inequality and find the region that satisfies all of them.
+- The best value of z is at a corner of that region.`,
+[['The lines x + y = 12 and 2x + y = 18 meet at which corner point?', '(6, 6)', '(7, 6)', '(12, 0)', '(0, 18)', 'Subtract the equations to get x.'],
+ ['Minimise z = 3x + 4y subject to x + y ≥ 12, x ≥ 0, y ≥ 0. What is the minimum?', '36', '48', '0', '84', 'The corners are (12,0) and (0,12).'],
+ ['Maximise z = 3x + 3y subject to x + y ≤ 12, x ≤ 3, x ≥ 0, y ≥ 0. What is the maximum?', '36', '45', '9', '37', 'Check the corner points (0,0), (3,0), (3,9), (0,12).'],
+ ['Which point satisfies x + y ≤ 6, x ≥ 3 and y ≥ 0?', '(3, 3)', '(4, 3)', '(2, 0)', '(6, 1)', 'Test each inequality.'],
+ ['The lines x + y = 9 and 2x + y = 14 meet at which corner point?', '(5, 4)', '(4, 5)', '(9, 0)', '(0, 14)', 'Subtract the equations to get x.'],
+ ['Minimise z = 7x + 8y subject to x + y ≥ 8, x ≥ 0, y ≥ 0. What is the minimum?', '56', '64', '0', '120', 'The corners are (8,0) and (0,8).'],
+ ['Maximise z = 4x + 6y subject to x + y ≤ 6, x ≤ 5, x ≥ 0, y ≥ 0. What is the maximum?', '36', '56', '24', '26', 'Check the corner points (0,0), (5,0), (5,1), (0,6).'],
+ ['Which point satisfies x + y ≤ 7, x ≥ 4 and y ≥ 0?', '(4, 3)', '(5, 3)', '(3, 0)', '(7, 1)', 'Test each inequality.'],
+ ['The lines x + y = 8 and 2x + y = 11 meet at which corner point?', '(3, 5)', '(5, 3)', '(8, 0)', '(0, 11)', 'Subtract the equations to get x.'],
+ ['Minimise z = 5x + 4y subject to x + y ≥ 6, x ≥ 0, y ≥ 0. What is the minimum?', '24', '30', '0', '54', 'The corners are (6,0) and (0,6).']]);
+
+ESI.unit(12, 'maths', 'Unit 5: Mathematics in business',
+`= I = PRT
+= A = P(1 + r)ᵗ
+= FV = R((1 + i)ⁿ − 1)/i
+- VAT in these questions is 15%.`,
+[['500 birr is deposited at the end of each year at 10% compound interest. What is the total after 2 deposits?', '1050 birr', '1000 birr', '605 birr', '1155 birr', 'FV = R((1 + i)ⁿ − 1)/i.'],
+ ['A price goes from 200 birr to 280 birr. What is the percentage increase?', '40%', '200/7%', '80%', '140%', 'Change ÷ old × 100.'],
+ ['4000 birr is saved at 6% simple interest a year. What is the total amount after 4 years?', '4960 birr', '960 birr', '4240 birr', '4494.4 birr', 'A = P(1 + rt).'],
+ ['A worker earns 5000 birr. The first 600 birr is tax-free and the rest is taxed at 10%. How much tax is paid?', '440 birr', '500 birr', '4400 birr', '4560 birr', 'Tax only the part above the free amount.'],
+ ['5000 birr earns 10% a year, compounded yearly. What is it worth after 3 years?', '6655 birr', '6500 birr', '1655 birr', '6050 birr', 'A = P(1 + r)ᵗ.'],
+ ['1200 birr is shared between A and B in the ratio 5 : 7. How much does A get?', '500 birr', '700 birr', '600 birr', '100 birr', 'One part = total ÷ sum of the ratio.'],
+ ['A machine costs 120000 birr, lasts 10 years and is then worth 20000 birr. What is the straight-line depreciation each year?', '10000 birr', '12000 birr', '14000 birr', '100000 birr', '(Cost − salvage) ÷ life.'],
+ ['VAT is 15%. A radio is priced at 1500 birr before VAT. What does the buyer pay?', '1725 birr', '225 birr', '1515 birr', '1275 birr', 'Price × 1.15.'],
+ ['1000 birr is deposited at the end of each year at 20% compound interest. What is the total after 2 deposits?', '2200 birr', '2000 birr', '1440 birr', '2640 birr', 'FV = R((1 + i)ⁿ − 1)/i.'],
+ ['A price goes from 400 birr to 560 birr. What is the percentage increase?', '40%', '200/7%', '160%', '140%', 'Change ÷ old × 100.']]);
 
 ESI.unit(12, 'physics', 'Unit 1: Physics in other fields',
 `- Physics supports chemistry, biology, geology, astronomy and engineering.
@@ -206,25 +275,176 @@ ESI.unit(12, 'physics', 'Unit 5: Basics of electronics',
  ['The output of a NOR gate with A = 0 and B = 0 is', '1', '0', 'both 0 and 1', '2', 'NOT of OR.'],
  ['Which device changes AC into DC?', 'A rectifier', 'A transformer', 'An amplifier', 'A switch', 'It uses diodes.']]);
 
-ESI.unit(12, 'chemistry', 'Acids, bases and pH',
-`- An acid gives H⁺ in water; a base gives OH⁻.
-= pH = −log₁₀[H⁺]
-At 25 °C, pH 7 is neutral, below 7 acidic, above 7 basic.
-= HCl + NaOH → NaCl + H₂O`,
-[['If [H⁺] = 1 × 10⁻³ mol/L, the pH is', '3', '−3', '11', '10', '−log 10⁻³ = 3.'],
- ['A neutral solution at 25 °C has pH', '7', '0', '14', '1', 'Equal H⁺ and OH⁻.'],
- ['HCl + NaOH gives', 'NaCl and water', 'NaH and chlorine', 'only water', 'oxygen', 'Neutralisation.'],
- ['A solution of pH 10 is', 'basic', 'acidic', 'neutral', 'pure water', 'Above 7.']]);
+ESI.unit(12, 'chemistry', 'Unit 1: Acid-base equilibria',
+`- Brønsted: acids donate protons, bases accept them.
+= pH = −log[H⁺]
+= [H⁺][OH⁻] = 10⁻¹⁴
+= pH = pKa + log([salt]/[acid])`,
+[['A species that donates a proton is a Brønsted–Lowry', 'acid', 'base', 'salt', 'catalyst', 'Proton donor.'],
+ ['The conjugate base of HNO₃ is', 'NO₃⁻', 'H₂NO₃⁺', 'NO₂', 'OH⁻', 'Remove H⁺.'],
+ ['Which mixture is a buffer?', 'ethanoic acid and sodium ethanoate', 'hydrochloric acid and sodium chloride', 'sodium hydroxide and water', 'two salts of strong acids', 'Weak acid with its salt.'],
+ ['A solution of potassium nitrate is', 'neutral', 'acidic', 'basic', 'a buffer', 'Strong acid, strong base.'],
+ ['What is the pH of 1.0 × 10⁻¹ M NaOH at 25 °C?', '13', '1', '8', '15', 'pOH = 1, pH = 14 − pOH.'],
+ ['What is [H⁺] in a solution of pH 5?', '1.0 × 10⁻⁵ M', '1.0 × 10⁻⁹ M', '5.0 M', '1.0 × 10⁻⁶ M', '[H⁺] = 10⁻ᵖᴴ.'],
+ ['What volume of 0.1 M NaOH neutralises 50 cm³ of 0.1 M HCl?', '50 cm³', '100 cm³', '51 cm³', '49 cm³', 'M₁V₁ = M₂V₂.'],
+ ['What volume of 0.5 M NaOH neutralises 20 cm³ of 0.25 M HCl?', '10 cm³', '40 cm³', '20 cm³', '11 cm³', 'M₁V₁ = M₂V₂.'],
+ ['A solution has [H⁺] = 1.0 × 10⁻⁵ M at 25 °C. What is [OH⁻]?', '1.0 × 10⁻⁹ M', '1.0 × 10⁻⁵ M', '1.0 × 10⁻¹⁰ M', '1.0 × 10⁻⁸ M', '[H⁺][OH⁻] = 10⁻¹⁴.'],
+ ['What volume of 0.5 M NaOH neutralises 25 cm³ of 0.25 M HCl?', '12.5 cm³', '50 cm³', '25 cm³', '13.5 cm³', 'M₁V₁ = M₂V₂.']]);
 
-ESI.unit(12, 'biology', 'Mendelian genetics',
-`- Gene: a unit of inheritance. Alleles: its forms.
-- Genotype: the alleles. Phenotype: what we see.
-- A dominant allele shows even with one copy.
-= Tt × Tt → 1 TT : 2 Tt : 1 tt  (3 tall : 1 short)`,
-[['The phenotype ratio of Tt × Tt is', '3 : 1', '1 : 1', '4 : 0', '2 : 2', 'Three show the dominant trait.'],
- ['TT × tt gives offspring that are', 'all Tt', 'all TT', 'half tt', 'all tt', 'One allele from each parent.'],
- ['The alleles an organism carries are its', 'genotype', 'phenotype', 'species', 'tissue', 'Phenotype is what shows.'],
- ['The father of genetics is', 'Gregor Mendel', 'Charles Darwin', 'Louis Pasteur', 'Robert Hooke', 'He studied pea plants.']]);
+ESI.unit(12, 'chemistry', 'Unit 2: Electrochemistry',
+`- Oxidation is loss of electrons, reduction is gain.
+- Oxidation at the anode, reduction at the cathode.
+= Q = It
+= E°cell = E°cathode − E°anode`,
+[['When Fe²⁺ becomes Fe³⁺ it is', 'oxidised', 'reduced', 'unchanged', 'precipitated', 'It loses an electron.'],
+ ['In a voltaic cell the cathode is where', 'reduction happens', 'oxidation happens', 'no reaction happens', 'the salt bridge is made', 'Reduction.'],
+ ['Electrolysis uses electricity to', 'force a non-spontaneous reaction', 'make heat only', 'stop all reactions', 'weigh ions', 'It drives the reaction.'],
+ ['The charge on one mole of electrons is about', '96500 C', '965 C', '6.02 × 10²³ C', '1.6 × 10⁻¹⁹ C', 'One faraday.'],
+ ['What is the oxidation number of Mn in MnO₂?', '+4', '−4', '+6', '+3', 'The oxidation numbers add to the total charge.'],
+ ['E°(Fe²⁺/Fe) = −0.44 V and E°(Ni²⁺/Ni) = −0.25 V. Which metal is the anode of the voltaic cell?', 'Fe', 'Ni', 'Pt', 'both', 'The half cell with the lower E° is oxidised.'],
+ ['What mass of calcium is deposited by a current of 4.825 A in 2000 s? (Ca = 40 g/mol, Ca²⁺ ion, F = 96500 C/mol)', '2 g', '4 g', '8 g', '1 g', 'n(e⁻) = It/F, then divide by the charge and multiply by molar mass.'],
+ ['What is the oxidation number of S in SO₂?', '+4', '−4', '+6', '+3', 'The oxidation numbers add to the total charge.'],
+ ['E°(Fe²⁺/Fe) = −0.44 V and E°(Pb²⁺/Pb) = −0.13 V. What is E°cell of the voltaic cell built from them?', '0.31 V', '−0.57 V', '−0.31 V', '−0.13 V', 'E°cell = E°cathode − E°anode.'],
+ ['What mass of aluminium is deposited by a current of 19.3 A in 500 s? (Al = 27 g/mol, Al³⁺ ion, F = 96500 C/mol)', '0.9 g', '2.7 g', '8.1 g', '0.45 g', 'n(e⁻) = It/F, then divide by the charge and multiply by molar mass.']]);
+
+ESI.unit(12, 'chemistry', 'Unit 3: Industrial chemistry',
+`- Haber: N₂ + 3H₂ ⇌ 2NH₃, iron catalyst.
+- Contact process: sulphuric acid, V₂O₅.
+- Ostwald: nitric acid, Pt–Rh.
+- Fertilisers supply N, P and K.`,
+[['The product of the Haber process is', 'ammonia', 'ozone', 'methane', 'sulphur', 'NH₃.'],
+ ['The contact process turns SO₂ into', 'SO₃', 'S', 'H₂S', 'CO₂', 'Then sulphuric acid.'],
+ ['Urea is used as a', 'nitrogen fertiliser', 'herbicide', 'detergent', 'refrigerant only', 'It supplies nitrogen.'],
+ ['Cement is made by heating limestone with', 'clay', 'salt', 'sugar', 'wood pulp', 'In a kiln.'],
+ ['Glass is mainly made from', 'silica', 'cellulose', 'alumina only', 'gypsum', 'Sand.'],
+ ['Soap is made by heating fat with', 'sodium hydroxide', 'hydrochloric acid', 'ethanol', 'chlorine', 'Saponification.'],
+ ['Yeast changes sugar into ethanol and', 'carbon dioxide', 'oxygen', 'hydrogen', 'nitrogen', 'Fermentation.'],
+ ['Leather is made from hide by', 'tanning', 'cracking', 'electrolysis', 'distillation', 'Tanning.'],
+ ['A catalyst changes the', 'rate of reaction', 'position of equilibrium', 'value of K', 'masses of products', 'It speeds both directions.'],
+ ['Limestone is mainly', 'calcium carbonate', 'calcium chloride', 'sodium carbonate', 'silicon dioxide', 'CaCO₃.']]);
+
+ESI.unit(12, 'chemistry', 'Unit 4: Polymers',
+`- Polymers are long chains of monomers.
+- Addition: no other product. Condensation: a small molecule is released.
+- Thermoplastics soften on heating; thermosetting plastics do not.`,
+[['The repeating small unit of a polymer comes from a', 'monomer', 'proton', 'catalyst', 'solvent', 'Monomers join.'],
+ ['Polythene is made by', 'addition polymerisation', 'condensation polymerisation', 'electrolysis', 'neutralisation', 'Ethene adds to itself.'],
+ ['Cellulose is built from', 'glucose', 'amino acids', 'ethene', 'glycerol', 'A natural polymer.'],
+ ['Which is synthetic?', 'Nylon', 'Wool', 'Silk', 'Cotton', 'Made in industry.'],
+ ['The link in a protein is the', 'peptide bond', 'ionic bond', 'metallic bond', 'ether only', 'Amide link.'],
+ ['PVC is commonly used for', 'pipes and cable insulation', 'food for animals', 'fuel', 'fertiliser', 'It is tough and insulating.'],
+ ['Natural rubber is made stronger by', 'vulcanisation', 'fermentation', 'distillation', 'filtration', 'Sulphur cross-links.'],
+ ['A biodegradable plastic can be', 'broken down by microorganisms', 'never broken down', 'melted into metal', 'eaten as food', 'Microbes decompose it.'],
+ ['Teflon (PTFE) is used for', 'non-stick pans', 'glass windows', 'cement', 'soap', 'It is very unreactive.'],
+ ['Recycling plastics mainly', 'reduces waste and saves raw materials', 'adds pollution', 'destroys ozone', 'has no use', 'Reuse of material.']]);
+
+ESI.unit(12, 'chemistry', 'Unit 5: Environmental chemistry',
+`- Spheres: atmosphere, hydrosphere, lithosphere, biosphere.
+- Greenhouse gases trap heat.
+- Green chemistry prevents waste and hazards.`,
+[['Ozone high in the stratosphere protects us from', 'ultraviolet radiation', 'radio waves', 'sound', 'gravity', 'It absorbs UV.'],
+ ['The gas that makes up about 21% of dry air is', 'oxygen', 'nitrogen', 'argon', 'methane', 'Oxygen.'],
+ ['Sulphur dioxide in moist air leads to', 'acid rain', 'ozone repair', 'soil building', 'snow only', 'It forms acids.'],
+ ['CFCs were once used in', 'refrigerators', 'fertilisers', 'cement', 'bread', 'As coolants.'],
+ ['A greenhouse gas among these is', 'water vapour', 'argon', 'helium', 'nitrogen', 'It absorbs infrared.'],
+ ['Untreated sewage in a river mainly lowers the water\'s', 'dissolved oxygen', 'temperature to zero', 'salt to zero', 'colour', 'Microbes use it up.'],
+ ['Green chemistry prefers reactions with', 'high atom economy', 'toxic solvents', 'large waste', 'very high energy use', 'Less waste.'],
+ ['Recycling and reuse help the', 'lithosphere', 'only the Moon', 'Sun', 'ionosphere only', 'Less land waste.'],
+ ['A heavy metal pollutant is', 'lead', 'nitrogen', 'oxygen', 'neon', 'Toxic and persistent.'],
+ ['The carbon cycle moves carbon between', 'air, living things, oceans and rocks', 'only rocks', 'only the Sun and Moon', 'two metals', 'Natural cycle.']]);
+
+ESI.unit(12, 'biology', 'Unit 1: Applications of biology',
+`- Food security: better crops and livestock.
+- Conservation: use resources wisely.
+- Biotechnology and medicine improve lives.`,
+[['Improved seed varieties mainly aim to', 'raise yield and resist disease', 'reduce rainfall', 'remove soil', 'stop pollination', 'Better harvests.'],
+ ['Yeast is used to make', 'bread', 'glass', 'steel', 'cement', 'Fermentation.'],
+ ['A vaccine is given to', 'prevent a disease', 'cure a broken bone', 'lower rainfall', 'feed plants', 'Immunity.'],
+ ['Composting turns plant waste into', 'organic fertiliser', 'plastic', 'petrol', 'metal', 'Decomposition.'],
+ ['Overfishing is a failure of', 'conservation', 'photosynthesis', 'digestion', 'respiration', 'Resources not renewed.'],
+ ['Genetically modified organisms have', 'genes changed by technology', 'no genes', 'only one cell always', 'no proteins', 'Genetic engineering.'],
+ ['A doctor studies biology to work in', 'medicine', 'masonry', 'accounting', 'carpentry', 'Health.'],
+ ['Protecting a forest mainly conserves', 'biodiversity', 'iron ore', 'electricity', 'salt', 'Many species.'],
+ ['Food can be kept longer by', 'refrigeration', 'leaving it in the sun uncovered', 'adding soil', 'wetting it', 'Cold slows microbes.'],
+ ['Sewage treatment ponds rely on', 'bacteria', 'magnets', 'lasers', 'sand alone', 'Microbes digest waste.']]);
+
+ESI.unit(12, 'biology', 'Unit 2: Microorganisms',
+`- Bacteria and archaea are prokaryotes; fungi and protozoa are eukaryotes.
+- Viruses reproduce only inside cells.
+- Many microbes are useful; some cause disease.`,
+[['Which has a true nucleus?', 'A yeast cell', 'A bacterium', 'An archaeon', 'A bacteriophage', 'Fungi are eukaryotes.'],
+ ['The protein coat of a virus is the', 'capsid', 'cell wall', 'membrane of mitochondria', 'plasmid', 'Capsid.'],
+ ['AIDS is caused by', 'HIV', 'a mosquito', 'a fungus', 'a tapeworm', 'Human immunodeficiency virus.'],
+ ['Washing hands with soap mainly', 'reduces the spread of microbes', 'increases bacteria', 'cures HIV', 'makes vaccines', 'Hygiene.'],
+ ['Which disease is spread through the air by coughing?', 'Tuberculosis', 'Malaria', 'Rickets', 'Goitre', 'Droplets.'],
+ ['Bed nets help prevent', 'malaria', 'scurvy', 'diabetes', 'anaemia from diet', 'They stop mosquito bites.'],
+ ['Bacteria usually divide by', 'binary fission', 'mitosis of a nucleus', 'spores only', 'pollination', 'One becomes two.'],
+ ['The fungus used in brewing is', 'yeast', 'Penicillium only', 'ringworm', 'mushroom only', 'Saccharomyces.'],
+ ['Which organisms are the main decomposers?', 'Bacteria and fungi', 'Viruses and mammals', 'Birds and fish', 'Grasses', 'They break down dead matter.'],
+ ['A plasmid is useful in genetic engineering because it can', 'carry genes into bacteria', 'digest food', 'move the cell', 'make a cell wall', 'A vector.']]);
+
+ESI.unit(12, 'biology', 'Unit 3: Energy transformation',
+`= 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂ (light)
+= C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + ATP
+- Light reactions: thylakoids. Calvin cycle: stroma.
+- Glycolysis: cytoplasm. Krebs cycle: matrix.`,
+[['Plants make their food by', 'photosynthesis', 'fermentation', 'digestion', 'transpiration', 'Using light.'],
+ ['Which molecule stores energy for immediate use?', 'ATP', 'cellulose', 'water', 'oxygen', 'Energy currency.'],
+ ['The green pigment of leaves is', 'chlorophyll', 'keratin', 'insulin', 'pepsin', 'Chlorophyll.'],
+ ['Oxygen released by plants is used by organisms for', 'respiration', 'photosynthesis only', 'cell walls', 'digestion only', 'Aerobic respiration.'],
+ ['The cell part where most ATP is made is the', 'mitochondrion', 'ribosome', 'nucleus', 'vacuole', 'Powerhouse.'],
+ ['Which sugar is transported in human blood?', 'glucose', 'sucrose', 'cellulose', 'starch', 'Glucose.'],
+ ['Without oxygen, yeast makes', 'ethanol and carbon dioxide', 'lactic acid and oxygen', 'water only', 'glycogen', 'Alcoholic fermentation.'],
+ ['Muscle cramp after hard exercise is linked with', 'lactate build-up', 'oxygen excess', 'too much chlorophyll', 'starch', 'Anaerobic work.'],
+ ['Proteins are built from', 'amino acids', 'fatty acids', 'monosaccharides', 'nucleotides', 'Amino acids.'],
+ ['An enzyme\'s active site binds its', 'substrate', 'chromosome', 'cell wall', 'membrane lipid only', 'Specific fit.']]);
+
+ESI.unit(12, 'biology', 'Unit 4: Evolution',
+`- Theories of origin of life, including biochemical origin.
+- Natural selection: variation, survival, reproduction.
+- Evidence: fossils, anatomy, embryos, DNA.
+- Mutation, drift and gene flow change allele frequencies.`,
+[['The author of On the Origin of Species is', 'Charles Darwin', 'Louis Pasteur', 'Gregor Mendel', 'Isaac Newton', '1859.'],
+ ['The preserved remains of ancient organisms are', 'fossils', 'gametes', 'hormones', 'pathogens', 'Fossils.'],
+ ['Variation in a population is important because', 'natural selection needs it', 'it stops evolution', 'it removes genes', 'it causes extinction always', 'Selection acts on differences.'],
+ ['A giraffe stretching its neck and passing it on is an idea of', 'Lamarck', 'Darwin', 'Pasteur', 'Miller', 'Acquired characteristics.'],
+ ['Human arms and whale flippers are', 'homologous', 'analogous', 'unrelated', 'vestigial', 'Same basic bones.'],
+ ['Antibiotic resistance in bacteria is an example of', 'natural selection', 'special creation', 'use and disuse', 'spontaneous generation', 'Resistant ones survive.'],
+ ['The founder effect is a kind of', 'genetic drift', 'photosynthesis', 'digestion', 'respiration', 'Few founders.'],
+ ['Comparing DNA sequences shows', 'how closely species are related', 'the weather', 'soil type', 'blood pressure', 'Molecular evidence.'],
+ ['Early Earth\'s atmosphere is thought to have had very little', 'free oxygen', 'nitrogen', 'water vapour', 'hydrogen compounds', 'Oxygen came later.'],
+ ['An organism best suited to its environment tends to', 'leave more offspring', 'die first always', 'stop reproducing', 'lose all genes', 'Fitness.']]);
+
+ESI.unit(12, 'biology', 'Unit 5: Human body systems',
+`- Nervous system: fast electrical signals.
+- Endocrine system: hormones in the blood.
+- Sense organs: skin, tongue, nose, eye, ear.
+- Homeostasis: negative feedback keeps conditions steady.`,
+[['The spinal cord is protected by the', 'backbone', 'skull only', 'ribs only', 'pelvis only', 'Vertebral column.'],
+ ['Messages between glands and organs are carried by', 'hormones in the blood', 'air in the lungs', 'bile', 'lymph nodes only', 'Hormones.'],
+ ['Which part of the eye controls the amount of light entering?', 'iris', 'retina', 'optic nerve', 'sclera', 'It changes the pupil size.'],
+ ['Taste buds are found mainly on the', 'tongue', 'skin of the hand', 'eardrum', 'cornea', 'Tongue.'],
+ ['Diabetes mellitus is linked with poor control of', 'blood glucose', 'body height', 'hair growth', 'eye colour', 'Insulin.'],
+ ['The kidneys make', 'urine', 'bile', 'insulin', 'saliva', 'Excretion.'],
+ ['Sweating mainly helps to', 'cool the body', 'digest food', 'make hormones', 'carry oxygen', 'Evaporation.'],
+ ['The nose detects', 'smells', 'sounds', 'light', 'balance', 'Olfaction.'],
+ ['A reflex is fast because', 'the signal takes a short path through the spinal cord', 'it needs long thought', 'hormones carry it', 'it uses the stomach', 'Reflex arc.'],
+ ['Which habit protects the nervous system?', 'avoiding drug abuse', 'heavy drinking', 'smoking daily', 'chewing khat often', 'Health.']]);
+
+ESI.unit(12, 'biology', 'Unit 6: Climate change',
+`- Greenhouse gases: CO₂, methane, nitrous oxide, water vapour.
+- Effects: heat, drought, floods, rising seas.
+- Mitigation reduces causes; adaptation adjusts to effects.`,
+[['Burning charcoal releases', 'carbon dioxide', 'oxygen', 'neon', 'helium', 'Combustion.'],
+ ['A way to mitigate climate change is', 'planting trees', 'cutting forests', 'burning waste', 'wasting fuel', 'Carbon sink.'],
+ ['Growing drought-resistant crops is', 'adaptation', 'mitigation of CO₂ only', 'pollution', 'erosion', 'Adjusting to effects.'],
+ ['Global warming causes ice to', 'melt', 'thicken', 'turn to sand', 'disappear into space', 'Heat.'],
+ ['Which gas is released from rice paddies?', 'methane', 'argon', 'ozone only', 'fluorine', 'Anaerobic bacteria.'],
+ ['The Kyoto Protocol is about', 'greenhouse gas emissions', 'vaccines', 'road traffic', 'school exams', 'Emission targets.'],
+ ['Weather differs from climate because weather is', 'short-term', 'the average of 30 years', 'only about oceans', 'only about rocks', 'Days, not decades.'],
+ ['Farmers are affected by climate change mainly through', 'changes in rainfall', 'the number of months', 'gravity', 'the speed of light', 'Crops need rain.'],
+ ['Which saves energy at home?', 'switching off unused lights', 'leaving lamps on', 'open fires all day', 'burning tyres', 'Less fuel.'],
+ ['Loss of habitat from warming can lead to', 'loss of species', 'more fossils at once', 'new continents', 'longer years', 'Biodiversity.']]);
 
 ESI.unit(12, 'english', 'Reading: main idea and inference',
 `Read the passage, then answer.
