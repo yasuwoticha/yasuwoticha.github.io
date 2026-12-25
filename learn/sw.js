@@ -1,5 +1,5 @@
 // Keeps the lessons available without internet. Change the version after editing files.
-var VERSION = 'esi-15';
+var VERSION = 'esi-16';
 var FILES = ['./', 'index.html', 'run.html', 'css/app.css', 'js/config.js', 'js/school.js', 'js/i18n.js',
   'js/lessons-7-8.js', 'js/lessons-9-10.js', 'js/lessons-11-12.js', 'js/lessons-code.js', 'js/materials.js', 'js/library.js', 'js/programme.js', 'js/app.js',
   'icons/logo.svg', 'icons/icon-192.png', 'manifest.webmanifest'];

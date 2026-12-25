@@ -276,6 +276,21 @@
       '<h2>' + t('aWeek') + '</h2>' + week + '<h2>' + t('satDay') + '</h2>' + saturday + '<h2>' + t('phasesTitle') + '</h2>' + phases;
   }
 
+  /* ---------- registration and attendance (Google Forms feeding a private sheet) ---------- */
+  function formCard(url, title, text) {
+    var u = safeUrl(url);
+    return '<li class="card"><strong>' + t(title) + '</strong><p class="hint">' + t(text) + '</p>' +
+      (u ? ext(u, t('openForm')) : '<small>' + t('soon') + '</small>') + '</li>';
+  }
+  function joinPage() {
+    return head(t('joinTitle'), t('joinSub')) + '<ul class="stack">' + formCard(C.registerStudentUrl, 'asStudent', 'asStudentText') +
+      formCard(C.registerTutorUrl, 'asTutor', 'asTutorText') + '</ul><p class="hint">' + t('privacy') + '</p>';
+  }
+  function attendancePage() {
+    return head(t('attendance'), t('attSub')) + '<ul class="stack">' + formCard(C.studentAttendanceUrl, 'attStudent', 'attStudentText') +
+      formCard(C.teacherAttendanceUrl, 'attTeacher', 'attTeacherText') + '</ul><p class="hint">' + t('privacy') + '</p>';
+  }
+
   /* ---------- pages ---------- */
   function gradeGrid() {
     return '<div class="grades">' + ESI.grades.map(function (g) {
@@ -287,6 +302,7 @@
     return '<section class="hero"><p class="eyebrow">' + t('founded') + '</p><h1>' + t('heroTitle') + '</h1><p>' + t('heroText') + '</p>' +
       '<a class="btn sun" href="' + (mine ? '#/grade/' + mine : '#/learn') + '">' +
       (mine ? t('myGrade') + ' ' + mine : t('start')) + '</a><a class="btn outline" href="#/about">' + t('story') + '</a></section>' +
+      '<p class="groups"><a class="btn sun" href="#/register">' + t('register') + '</a><a class="btn ghost" href="#/attendance">' + t('attendance') + '</a></p>' +
       groups(studyLink() + codeLink()) + '<p><a class="btn" href="#/programme">' + t('progTitle') + '</a> <a class="btn ghost" href="#/library">' + t('byTeacher') + '</a></p>' + examBanner() +
       (notes.length ? '<h2>' + t('notices') + '</h2>' + newsList(notes, '→') : '') +
       '<h2>' + t('chooseGrade') + '</h2>' + gradeGrid() +
@@ -475,6 +491,8 @@
         if (!quiz || quiz.key !== key) startQuiz(key, u.title, '#/subject/' + g + '/' + p[2], u.questions);
         return quizView();
       case 'programme': return programme(p[1]);
+      case 'register': return joinPage();
+      case 'attendance': return attendancePage();
       case 'exams': return exams();
       case 'live': return live();
       case 'code': return lesson(p[1]) ? codeLesson(p[1]) : codeHome();
