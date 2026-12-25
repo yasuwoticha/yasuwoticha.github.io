@@ -85,7 +85,7 @@
       .catch(function () { stale = true; });
   }
   function news(type, grade, stream, subject) {
-    return updates.filter(function (u) {
+    return (ESI.materials || []).concat(updates).filter(function (u) {
       var g = (u.grade || '').toLowerCase(), s = (u.stream || '').toLowerCase(), j = (u.subject || '').toLowerCase();
       return u.type.toLowerCase() === type &&
         (!grade || !g || g === 'all' || g.split(/[ ;\/]+/).indexOf(String(grade)) >= 0) &&
@@ -99,10 +99,10 @@
   }
   function newsCard(u, label) {
     var url = safeUrl(u.link);
-    var meta = [u.grade && u.grade !== 'all' ? t('grade') + ' ' + u.grade : '', u.stream, u.subject, u.date, u.time]
+    var meta = [u.grade && u.grade !== 'all' ? t('grade') + ' ' + u.grade : '', u.stream, ESI.subjects[u.subject] ? sname(u.subject) : u.subject, u.date, u.time]
       .filter(Boolean).join(' · ');
     return '<li class="card news"><div><strong>' + esc(u.title) + '</strong><small>' + esc(meta) + '</small></div>' +
-      (url ? ext(url, label, 'small') : '') + '</li>';
+      (url ? ext(url, /^https:\/\/t\.me\/c\//.test(url) ? t('openTg') : label, 'small') : '') + '</li>';
   }
   function newsList(items, label) {
     return '<ul class="stack">' + items.map(function (u) { return newsCard(u, label); }).join('') + '</ul>';
@@ -195,7 +195,7 @@
         return '<li class="card unit"><strong>' + esc(u.title) + '</strong><span><a class="btn small ghost" href="#/unit/' +
           path + '">' + t('note') + '</a><a class="btn small" href="#/practice/' + path + '">' + t('practice') + '</a></span></li>';
       }).join('') + '</ul><p class="hint">' + t('starter') + '</p><h2>' + t('files') + '</h2>' +
-      (files.length ? newsList(files, '↓') : '<p class="hint">' + t('noFiles') + '</p>');
+      (files.length ? '<p class="hint">' + t('members') + '</p>' + newsList(files, '↓') : '<p class="hint">' + t('noFiles') + '</p>');
   }
 
   function unitPage(g, id, i) {
@@ -250,7 +250,7 @@
     var g = store('grade'), links = news('exam', g, g >= 11 ? store('stream') : '');
     return head(t('exams'), t('examRules')) + examBanner() +
       (stale ? '<p class="hint">' + t('offline') + '</p>' : '') +
-      (links.length ? newsList(links, t('openExam')) : '<p class="empty">' + t('noExam') + '</p>') + telegramButton() +
+      (links.length ? '<p class="hint">' + t('members') + '</p>' + newsList(links, t('openExam')) : '<p class="empty">' + t('noExam') + '</p>') + telegramButton() +
       '<h2>' + t('dates') + '</h2><ul class="dates">' + examDates(6).map(function (x) {
         return '<li>' + fmt(x.date) + '</li>';
       }).join('') + '</ul>';

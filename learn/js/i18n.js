@@ -60,5 +60,7 @@ ESI.words = {
   founded: ['Founded in July 2025 · Free, taught by volunteers', 'Adoolessa 2025 hundeeffame · Bilisa, tola ooltotaan'],
   pdfs: ['PDF notes', 'Yaadannoo PDF'], openTg: ['Open in Telegram', 'Telegram irratti bani'],
   videos: ['Videos', 'Viidiyoo'], watch: ['Watch in Telegram', 'Telegram irratti daawwadhu'],
+  members: ['These files are in our "Towards Brighter Future" Telegram group. Only members can open them.',
+    'Faayiloonni kun garee Telegram keenya "Towards Brighter Future" keessa jiru. Miseensota qofatu banuu danda\'a.'],
   telegram: ['Join our Telegram group', 'Garee Telegram keenyaatti makami']
 };
