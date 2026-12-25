@@ -69,6 +69,26 @@
      ['Adoolessa 2025', 'Initiative hundeeffame', 'Gareen tola ooltotaa makame. Barnoonni hundi bilisa.']]
   ];
 
+  // Exam plans: one exam every second Saturday from "start". Topics are [English, Afaan Oromo]; no questions here.
+  ESI.plans = {
+    '8:maths': { start: '2027-01-02', topics: [
+      ['Rational numbers: comparing and order', 'Lakkoofsota raashinaalii: walmadaalchisuu fi tartiibessuu'],
+      ['The four operations with rational numbers', 'Qoyyaboota afran lakkoofsota raashinaalii irratti'],
+      ['Squares and square roots', 'Iskuweerii fi ruutii iskuweerii'],
+      ['Cubes and cube roots', 'Kiyuubii fi ruutii kiyuubii'],
+      ['Linear equations', 'Himoota walqixaa sararaawaa'],
+      ['Inequalities and graphs', 'Walcaalmaa fi giraafii'],
+      ['Revision of units 1 to 3', 'Irra-deebii boqonnaa 1-3'],
+      ['Similar figures', 'Walfakkaatina danaalee'],
+      ['Angles of a triangle', 'Kofoota rogsadee'],
+      ['Pythagoras\' theorem', 'Tiiramii Paayitaagoras'],
+      ['Circles', 'Geengoo'],
+      ['Solids: area and volume', 'Danaalee jaboo: bal\'ina fi qabee'],
+      ['Probability', 'Carraa ta\'uumsaa'],
+      ['Model exam: all eight units', 'Qormaata moodeelaa: boqonnaa 1-8']
+    ] }
+  };
+
   ESI.classesOf = function (id) {
     var found = {};
     ESI.grades.forEach(function (g) {

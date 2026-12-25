@@ -214,6 +214,26 @@
     return folds ? '<h2>' + t('examPapers') + ' · ' + t('grade') + ' ' + g + '</h2>' + folds : '';
   }
 
+  /* ---------- exam plans ---------- */
+  function planList(g, id) {
+    var plan = ESI.plans[g + ':' + id];
+    if (!plan) return '';
+    var n = lang === 'om' ? 1 : 0, p = plan.start.split('-'), today = new Date();
+    today.setHours(0, 0, 0, 0);
+    return '<h2>' + t('plan') + ' · ' + esc(sname(id)) + ' · ' + t('grade') + ' ' + g + '</h2><p class="hint">' + t('planNote') +
+      '</p><ol class="timeline">' + plan.topics.map(function (topic, i) {
+        var d = new Date(+p[0], p[1] - 1, +p[2] + 14 * i);
+        return '<li' + (d < today ? ' class="past"' : '') + '><small>' + t('examWord') + ' ' + (i + 1) + ' · ' + fmt(d) +
+          '</small><strong>' + esc(topic[n]) + '</strong></li>';
+      }).join('') + '</ol>';
+  }
+  function plans(g) {
+    return Object.keys(ESI.plans).map(function (k) {
+      var part = k.split(':');
+      return !g || +part[0] === +g ? planList(+part[0], part[1]) : '';
+    }).join('');
+  }
+
   /* ---------- pages ---------- */
   function gradeGrid() {
     return '<div class="grades">' + ESI.grades.map(function (g) {
@@ -278,7 +298,7 @@
         var path = g + '/' + id + '/' + i;
         return '<li class="card unit"><strong>' + esc(u.title) + '</strong><span><a class="btn small ghost" href="#/unit/' +
           path + '">' + t('note') + '</a><a class="btn small" href="#/practice/' + path + '">' + t('practice') + '</a></span></li>';
-      }).join('') + '</ul><p class="hint">' + t('starter') + '</p><h2>' + t('files') + '</h2>' +
+      }).join('') + '</ul><p class="hint">' + t('starter') + '</p>' + planList(g, id) + '<h2>' + t('files') + '</h2>' +
       (files.length || lib(id, g).length ? '<p class="hint">' + t('members') + '</p>' + (files.length ? newsList(files, '↓') : '') +
         fold(t('examPapers'), lib(id, g, true)) + byUnit(lib(id, g, false)) + groups(studyLink()) :
         '<p class="hint">' + t('noFiles') + '</p>');
@@ -337,7 +357,7 @@
     return head(t('exams'), t('examRules')) + examBanner() +
       (stale ? '<p class="hint">' + t('offline') + '</p>' : '') +
       (links.length ? '<p class="hint">' + t('members') + '</p>' + newsList(links, t('openExam')) : '<p class="empty">' + t('noExam') + '</p>') + groups(studyLink()) +
-      examShelf(g, g >= 11 ? store('stream') : '') + '<h2>' + t('dates') + '</h2><ul class="dates">' + examDates(6).map(function (x) {
+      plans(g) + examShelf(g, g >= 11 ? store('stream') : '') + '<h2>' + t('dates') + '</h2><ul class="dates">' + examDates(6).map(function (x) {
         return '<li>' + fmt(x.date) + '</li>';
       }).join('') + '</ul>';
   }

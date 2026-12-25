@@ -67,6 +67,8 @@ ESI.words = {
   noGrade: ['Grade not stated', 'Kutaan hin caqasamne'], open: ['Open', 'Bani'],
   entranceAll: ['Past entrance exams, all subjects', 'Qormaata seensaa darbe, gosa hunda'],
   boarding: ['Boarding school entrance', 'Seensa mana barumsaa bultii'],
+  plan: ['Exam plan', 'Karoora qormaataa'], examWord: ['Exam', 'Qormaata'],
+  planNote: ['Dates and topics. Teachers may change them.', 'Guyyaa fi mata dureewwan. Barsiisonni jijjiiruu danda\'u.'],
   unit: ['Unit', 'Boqonnaa'], severalUnits: ['Several units', 'Boqonnaalee hedduu'], noUnit: ['Unit not stated', 'Boqonnaan hin caqasamne'],
   otherSubjects: ['Other subjects', 'Gosa barnootaa biroo'], unsorted: ['Not yet sorted', 'Kan hin qoodamne'],
   chooseForExams: ['Choose your grade under Lessons to see its exam papers.', 'Waraqaa qormaataa arguuf Barnoota jalatti kutaa kee filadhu.'],
