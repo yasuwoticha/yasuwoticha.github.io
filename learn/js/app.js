@@ -92,6 +92,11 @@
         (!stream || !s || s === stream) && (!subject || j === subject);
     });
   }
+  function telegramButton() {
+    var row = news('telegram').filter(function (u) { return safeUrl(u.link); })[0];
+    var url = safeUrl(row ? row.link : C.telegramUrl);
+    return url ? '<p>' + ext(url, t('telegram'), 'ghost') + '</p>' : '';
+  }
   function newsCard(u, label) {
     var url = safeUrl(u.link);
     var meta = [u.grade && u.grade !== 'all' ? t('grade') + ' ' + u.grade : '', u.stream, u.subject, u.date, u.time]
@@ -133,11 +138,10 @@
   }
   function home() {
     var mine = store('grade'), notes = news('notice').slice(-4).reverse();
-    var group = news('telegram').filter(function (u) { return safeUrl(u.link); })[0];
     return '<section class="hero"><p class="eyebrow">' + t('founded') + '</p><h1>' + t('heroTitle') + '</h1><p>' + t('heroText') + '</p>' +
       '<a class="btn sun" href="' + (mine ? '#/grade/' + mine : '#/learn') + '">' +
       (mine ? t('myGrade') + ' ' + mine : t('start')) + '</a><a class="btn outline" href="#/about">' + t('story') + '</a></section>' +
-      (group ? '<p>' + ext(safeUrl(group.link), t('telegram'), 'ghost') + '</p>' : '') + examBanner() +
+      telegramButton() + examBanner() +
       (notes.length ? '<h2>' + t('notices') + '</h2>' + newsList(notes, '→') : '') +
       '<h2>' + t('chooseGrade') + '</h2>' + gradeGrid() +
       '<h2>' + t('how') + '</h2><ol class="steps"><li>' + t('how1') + '</li><li>' + t('how2') + '</li><li>' +
@@ -246,7 +250,7 @@
     var g = store('grade'), links = news('exam', g, g >= 11 ? store('stream') : '');
     return head(t('exams'), t('examRules')) + examBanner() +
       (stale ? '<p class="hint">' + t('offline') + '</p>' : '') +
-      (links.length ? newsList(links, t('openExam')) : '<p class="empty">' + t('noExam') + '</p>') +
+      (links.length ? newsList(links, t('openExam')) : '<p class="empty">' + t('noExam') + '</p>') + telegramButton() +
       '<h2>' + t('dates') + '</h2><ul class="dates">' + examDates(6).map(function (x) {
         return '<li>' + fmt(x.date) + '</li>';
       }).join('') + '</ul>';
@@ -254,7 +258,7 @@
   function live() {
     var classes = news('class');
     return head(t('live'), t('liveText')) + (stale ? '<p class="hint">' + t('offline') + '</p>' : '') +
-      (classes.length ? newsList(classes, t('join')) : '<p class="empty">' + t('noLive') + '</p>');
+      (classes.length ? newsList(classes, t('join')) : '<p class="empty">' + t('noLive') + '</p>') + telegramButton();
   }
   function codeHome() {
     return head(t('programming'), t('codeText')) + '<p><a class="btn sun" href="#/try">' + t('tryIt') + '</a></p><div class="grid">' +
