@@ -112,7 +112,7 @@ ESI.exam = function (app) {
     var s = load();
     if (!s || s.done) return '';
     return '<a class="exam-banner" href="#/mock/now"><span><small>' + t('resume') + '</small><strong>' + esc(title(s)) +
-      '</strong></span><span class="count"><b>▶</b></span></a>';
+      '</strong></span><span class="count">' + t('open') + '</span></a>';
   }
   function gradeButtons(path) {
     return '<div class="grades">' + ESI.grades.map(function (n) {
@@ -170,11 +170,11 @@ ESI.exam = function (app) {
         '</strong> ' + esc(q.why) + explain(s, q) + '</div>';
     }
     html += '<div class="examnav"><button class="btn ghost small" data-x="go" data-i="' + (s.pos - 1) + '"' + (s.pos ? '' : ' disabled') + '>‹ ' +
-      t('prevQ') + '</button><button class="btn ghost small" data-x="flag">⚑ ' + t(s.flags[s.pos] ? 'unflag' : 'flag') + '</button>' +
+      t('prevQ') + '</button><button class="btn ghost small" data-x="flag">' + t(s.flags[s.pos] ? 'unflag' : 'flag') + '</button>' +
       '<button class="btn small" data-x="go" data-i="' + (s.pos + 1) + '"' + (s.pos < last ? '' : ' disabled') + '>' + t('next') + ' ›</button></div>' +
       '<div class="qgrid">' + s.list.map(function (x, i) {
         var cls = (s.picked[i] !== null ? 'done ' : '') + (s.flags[i] ? 'flag ' : '') + (i === s.pos ? 'now' : '');
-        return '<button class="' + cls + '" data-x="go" data-i="' + i + '">' + (i + 1) + (s.flags[i] ? '⚑' : '') + '</button>';
+        return '<button class="' + cls + '" data-x="go" data-i="' + i + '">' + (i + 1) + (s.flags[i] ? '*' : '') + '</button>';
       }).join('') + '</div><p class="center"><button class="btn sun" data-x="submit">' +
       (sure ? t('submitSure') + (answered < s.list.length ? ' (' + (s.list.length - answered) + ' ' + t('unanswered') + ')' : '') : t('submit')) +
       '</button></p>';

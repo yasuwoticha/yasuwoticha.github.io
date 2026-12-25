@@ -6,8 +6,8 @@
   /* ---------- small helpers ---------- */
   function store(key, value) {
     try {
-      if (value === undefined) return JSON.parse(localStorage.getItem('esi.' + key));
-      localStorage.setItem('esi.' + key, JSON.stringify(value));
+      if (value === undefined) return JSON.parse(localStorage.getItem(ESI.auth.key(key)));
+      localStorage.setItem(ESI.auth.key(key), JSON.stringify(value));
     } catch (e) { return null; }
   }
   var lang = store('lang') === 'om' ? 'om' : 'en';
@@ -338,15 +338,22 @@
       }).join('') + '</ul>' : '<p class="empty">' + t('noFiles') + '</p>');
   }
 
-  /* ---------- the changing line at the top of the home page ---------- */
-  var spin = 0;
-  function spinText() { var list = t('spin').split('|'); return list[spin % list.length]; }
-  setInterval(function () {
-    var el = document.getElementById('spin');
-    if (el) { spin++; el.textContent = spinText(); }
-  }, 3000);
-  function offlineNote() {
-    return IN_APP || (navigator.serviceWorker && navigator.serviceWorker.controller) ? '<p class="center hint">✓ ' + t('offlineReady') + '</p>' : '';
+  /* ---------- sign up and sign in ---------- */
+  function gate(page) {
+    var up = page === 'signup' || (page !== 'signin' && !ESI.auth.any());
+    function field(name, label, type, auto) {
+      return '<label>' + t(label) + '<input name="' + name + '" type="' + type + '" autocomplete="' + auto + '" autocapitalize="off" spellcheck="false" maxlength="60"></label>';
+    }
+    return '<section class="signin"><h1>' + t(up ? 'signUp' : 'signIn') + '</h1><p>' + t('gateText') + '</p>' +
+      '<form id="authform" data-mode="' + (up ? 'signup' : 'signin') + '" novalidate>' + field('username', 'username', 'text', 'username') +
+      field('password', 'password', 'password', up ? 'new-password' : 'current-password') + (up ? field('again', 'password2', 'password', 'new-password') : '') +
+      '<p class="error" id="autherror" role="alert"></p><button class="btn" type="submit">' + t(up ? 'signUp' : 'signIn') + '</button></form>' +
+      '<p><a href="#/' + (up ? 'signin' : 'signup') + '">' + t(up ? 'haveAccount' : 'noAccount') + '</a></p><p class="hint">' + t('deviceAccount') + '</p></section>';
+  }
+  function footer() {
+    var mail = C.contactEmail || '';
+    return '<p>Ethiopian Scholars Initiative, Dodola, Ethiopia. ' + t('since') + '</p>' +
+      (ESI.auth.current() ? '<p><a href="#/team">' + t('team') + '</a>' + (mail ? ' | <a href="mailto:' + esc(mail) + '">' + esc(mail) + '</a>' : '') + '</p>' : '');
   }
 
   /* ---------- pages ---------- */
@@ -357,20 +364,20 @@
   }
   function home() {
     var mine = store('grade'), notes = news('notice').slice(-4).reverse();
-    return '<section class="hero"><p class="eyebrow">' + t('founded') + '</p><h1>' + t('heroTitle') + '</h1><p class="spin" id="spin">' + esc(spinText()) + '</p><p>' + t('heroText') + '</p>' +
-      '<a class="btn sun" href="' + (mine ? '#/grade/' + mine : '#/learn') + '">' +
-      (mine ? t('myGrade') + ' ' + mine : t('start')) + '</a><a class="btn outline" href="#/about">' + t('story') + '</a></section>' +
-      '<h2>' + t('chooseGrade') + '</h2>' + gradeGrid() +
-      '<a class="exam-banner" href="#/check5' + (mine ? '/' + mine : '') + '"><span><small>' + t('check5Text') + '</small><strong>' + t('check5') +
-      '</strong></span><span class="count"><b>▶</b></span></a>' + mock.resumeCard() + mock.weakCard() + mock.stats() +
-      '<p class="groups"><a class="btn" href="#/mock">' + t('mock') + '</a> <a class="btn ghost" href="#/progress">' + t('progress') + '</a></p>' + examBanner() +
-      '<p class="groups"><a class="btn sun" href="#/register">' + t('register') + '</a><a class="btn ghost" href="#/attendance">' + t('attendance') + '</a></p>' +
-      groups(studyLink() + codeLink()) + '<p class="groups"><a class="btn" href="#/programme">' + t('progTitle') + '</a> <a class="btn ghost" href="#/library">' + t('byTeacher') + '</a> <a class="btn ghost" href="#/papers">' + t('papers') + '</a> <a class="btn ghost" href="#/tutors">' + t('tutors') + '</a></p>' +
+    function link(href, label) { return '<li><a href="' + href + '">' + label + '</a></li>'; }
+    var group = safeUrl(C.studyGroupUrl), code = safeUrl(C.codeGroupUrl);
+    return '<section class="intro"><p>' + t('hello') + ' <strong>' + esc(ESI.auth.name()) + '</strong>.</p><h1>Ethiopian Scholars Initiative</h1><p>' + t('introText') + '</p></section>' +
+      mock.resumeCard() + '<h2>' + t('chooseGrade') + '</h2>' + gradeGrid() +
+      (mine ? '<p><a class="btn" href="#/grade/' + mine + '">' + t('myGrade') + ' ' + mine + '</a></p>' : '') +
+      examBanner() + mock.weakCard() +
       (notes.length ? '<h2>' + t('notices') + '</h2>' + newsList(notes, '→') : '') +
-      '<h2>' + t('how') + '</h2><ol class="steps"><li>' + t('how1') + '</li><li>' + t('how2') + '</li><li>' +
-      t('how3') + '</li><li>' + t('how4') + '</li></ol>' +
-      '<div class="more"><a class="btn ghost" href="#/about">' + t('about') + '</a><a class="btn ghost" href="#/team">' + t('team') + '</a></div>' +
-      (IN_APP ? '' : '<p class="center"><a class="btn ghost" href="download/esi-learn.apk" download>' + t('install') + '</a></p>') + offlineNote();
+      '<h2>' + t('study') + '</h2><ul class="links">' + link('#/mock', t('mock')) + link('#/check5' + (mine ? '/' + mine : ''), t('check5')) +
+      link('#/progress', t('progress')) + link('#/programme', t('progTitle')) + link('#/papers', t('papers')) + link('#/library', t('byTeacher')) + '</ul>' +
+      '<h2>' + t('school') + '</h2><ul class="links">' + link('#/about', t('story')) + link('#/tutors', t('tutors')) + link('#/register', t('register')) + link('#/attendance', t('attendance')) +
+      (group ? '<li><a href="' + esc(group) + '" target="_blank" rel="noopener">' + t('studyGroup') + '</a></li>' : '') +
+      (code ? '<li><a href="' + esc(code) + '" target="_blank" rel="noopener">' + t('codeGroup') + '</a></li>' : '') +
+      (IN_APP ? '' : '<li><a href="download/esi-learn.apk" download>' + t('install') + '</a></li>') + '</ul>' +
+      '<h2>' + t('how') + '</h2><ol class="steps"><li>' + t('how1') + '</li><li>' + t('how2') + '</li><li>' + t('how3') + '</li><li>' + t('how4') + '</li></ol>';
   }
   function about() {
     var n = lang === 'om' ? 1 : 0;
@@ -428,7 +435,7 @@
     return head(u.title, sname(id) + ' · ' + t('grade') + ' ' + g, '#/subject/' + g + '/' + id) +
       '<article class="note">' + rich(u.note) + '</article><p class="groups"><a class="btn" href="#/practice/' + g + '/' + id + '/' + i + '">' +
       t('practice') + '</a> <a class="btn ghost" href="#/quick/' + g + '/' + id + '/' + i + '">' + t('quickCheck') + '</a> <button class="btn ghost" data-x="mark" data-v="' +
-      g + '/' + id + '/' + i + '" aria-pressed="' + mock.marked(g + '/' + id + '/' + i) + '">' + (mock.marked(g + '/' + id + '/' + i) ? '★ ' + t('savedOne') : '☆ ' + t('saveNote')) + '</button></p>';
+      g + '/' + id + '/' + i + '" aria-pressed="' + mock.marked(g + '/' + id + '/' + i) + '">' + (mock.marked(g + '/' + id + '/' + i) ? t('savedOne') : t('saveNote')) + '</button></p>';
   }
 
   /* ---------- practice ---------- */
@@ -506,13 +513,13 @@
     return head(l.title, t('programming') + ' · ' + codeTeacher(id), '#/code') + '<article class="note">' + rich(l.note) + '<h3>' + t('sample') +
       '</h3><pre><code>' + esc(l.sample) + '</code></pre></article>' +
       (web ? '<a class="btn sun" href="#/try/' + id + '">' + t('tryIt') + '</a> ' : '') +
-      '<a class="btn" href="#/codequiz/' + id + '">' + t('practice') + '</a>' + postList(ESI.videos[id], t('videos'), '▶ ' + t('watch'), 'videos') +
+      '<a class="btn" href="#/codequiz/' + id + '">' + t('practice') + '</a>' + postList(ESI.videos[id], t('videos'), t('watch'), 'videos') +
       postList(ESI.pdfs[id], t('pdfs'), t('openTg'), 'pdfs');
   }
   function tryPage(id) {
     var l = lesson(id || 'html');
     return head(t('tryIt'), '', id ? '#/code/' + id : '#/code') + '<textarea id="src" spellcheck="false" rows="12">' +
-      esc(l.sample) + '</textarea><button class="btn" data-act="run">▶ ' + t('run') +
+      esc(l.sample) + '</textarea><button class="btn" data-act="run">' + t('run') +
       '</button><iframe id="out" sandbox="allow-scripts allow-modals" title="Result"></iframe>';
   }
   function initials(name) { return name.split(' ').slice(0, 2).map(function (w) { return w[0]; }).join(''); }
@@ -577,7 +584,13 @@
   function render(keepPlace) {
     var p = location.hash.replace(/^#\/?/, '').split('/');
     if (p[0] !== 'practice' && p[0] !== 'codequiz' && p[0] !== 'quick') quiz = null;
-    view.innerHTML = route(p);
+    var signed = !!ESI.auth.current();
+    document.body.classList.toggle('locked', !signed);
+    view.innerHTML = signed ? route(p) : gate(p[0]);
+    document.getElementById('foot').innerHTML = footer();
+    var out = document.getElementById('signout');
+    out.hidden = !signed;
+    out.textContent = t('signOut');
     var tab = { grade: 'learn', subject: 'learn', unit: 'learn', practice: 'learn', quick: 'learn', mock: 'exams', check5: 'home', codequiz: 'code', 'try': 'code' }[p[0]] || p[0] || 'home';
     document.querySelectorAll('nav a').forEach(function (a) {
       a.textContent = t(a.dataset.tab);
@@ -609,6 +622,23 @@
       frame.onload = function () { frame.onload = null; frame.contentWindow.postMessage(code, '*'); };
       frame.src = 'run.html?' + Date.now();
     }
+  });
+  view.addEventListener('submit', function (e) {
+    if (e.target.id !== 'authform') return;
+    e.preventDefault();
+    var f = e.target, button = f.querySelector('button'), message = document.getElementById('autherror');
+    button.disabled = true;
+    message.textContent = '';
+    (f.dataset.mode === 'signup' ? ESI.auth.signUp(f.username.value, f.password.value, f.again.value) : ESI.auth.signIn(f.username.value, f.password.value))
+      .then(function (problem) {
+        button.disabled = false;
+        if (problem) { message.textContent = t(problem); return; }
+        if (/^#\/sign/.test(location.hash)) location.hash = '#/'; else render();
+      }, function () { button.disabled = false; message.textContent = t('noCrypto'); });
+  });
+  document.getElementById('signout').addEventListener('click', function () {
+    ESI.auth.signOut(); quiz = null;
+    if (location.hash === '#/signin') render(); else location.hash = '#/signin';
   });
   view.addEventListener('change', function (e) {
     var key = e.target.dataset && e.target.dataset.paper;
