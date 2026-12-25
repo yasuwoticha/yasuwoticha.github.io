@@ -137,3 +137,11 @@ iframe { width: 100%; height: 260px; margin-top: .8rem; border: 1px solid var(--
 a.person { text-decoration: none; color: var(--ink); }
 a.person strong, a.person small { display: block; }
 .timeline li.past { opacity: .55; }
+table.week { width: 100%; border-collapse: collapse; background: var(--card); font-size: .82rem; }
+table.week th, table.week td { border: 1px solid var(--line); padding: .45rem .3rem; text-align: left; vertical-align: top; }
+details.phase { margin: .5rem 0; }
+details.phase > summary { cursor: pointer; font-weight: 700; padding: .7rem .2rem; border-bottom: 1px solid var(--line); }
+.block { margin-top: .6rem; }
+.block dl { display: grid; grid-template-columns: 7rem 1fr; grid-gap: .3rem .6rem; margin: .5rem 0 0; font-size: .9rem; }
+.block dt { color: var(--muted); }
+.block dd { margin: 0; }

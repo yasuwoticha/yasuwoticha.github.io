@@ -236,6 +236,46 @@
     }).join('');
   }
 
+  /* ---------- study programme ---------- */
+  function programme(key) {
+    var P = ESI.programme, g = +store('grade');
+    if (!P.tracks.hasOwnProperty(key)) key = g === 7 || g === 8 ? 'junior' : g >= 11 && store('stream') === 'social' ? 'social' : 'natural';
+    var T = P.tracks[key], n = lang === 'om' ? 1 : 0, now = new Date(), s = P.start.split('-');
+    function date(week, day) { return new Date(+s[0], s[1] - 1, +s[2] + 7 * (week - 1) + day); }
+    function span(a, b) {
+      var f = { day: 'numeric', month: 'short', year: 'numeric' };
+      return date(a, 0).toLocaleDateString('en-GB', f) + ' – ' + date(b, 6).toLocaleDateString('en-GB', f);
+    }
+    function names(ids) { return ids.split(' ').map(sname).join(' / '); }
+    var tabs = '<div class="tabs">' + Object.keys(P.tracks).map(function (k) {
+      return '<a href="#/programme/' + k + '"' + (k === key ? ' aria-current="page"' : '') + '>' + esc(P.tracks[k].name[n]) + '</a>';
+    }).join('') + '</div>';
+    var day = '<ul class="stack">' + T.day.map(function (x) {
+      return '<li class="card"><strong>' + x[1] + '</strong> <small>(' + x[0] + ' ' + t('ethTime') + ')</small><br>' + esc(x[2]) + '</li>';
+    }).join('') + '</ul>';
+    var week = '<table class="week"><tr><th></th><th>' + t('morning') + '</th><th>' + t('afternoon') + '</th><th>' + t('evening') +
+      '</th></tr>' + T.days.map(function (d, i) {
+        return '<tr><th>' + t('weekDays').split(',')[i] + '</th>' + d.map(function (id) { return '<td>' + names(id) + '</td>'; }).join('') + '</tr>';
+      }).join('') + '</table>';
+    var saturday = '<ul class="stack">' + T.saturday.map(function (x) {
+      return '<li class="card"><strong>' + x[0] + '</strong><br>' + esc(x[1]) + '</li>';
+    }).join('') + '</ul><p class="hint">' + t('sunRest') + '</p>';
+    var phases = T.phases.map(function (title, p) {
+      var first = p * 13 + 1, open = now >= date(first, 0) && now < date(first + 13, 0), blocks = '';
+      for (var j = 0; j < 4; j++) {
+        var a = first + j * 3, row = T.weeks[p * 4 + j];
+        blocks += '<div class="card block"><strong>' + t('weekRange') + ' ' + a + '–' + (a + 2) + '</strong> <small>' + span(a, a + 2) +
+          '</small><dl>' + T.cols.map(function (id, c) { return '<dt>' + sname(id) + '</dt><dd>' + esc(row[c]) + '</dd>'; }).join('') + '</dl></div>';
+      }
+      blocks += '<div class="card block"><strong>' + t('weeksWord') + ' ' + (first + 12) + '</strong> <small>' + span(first + 12, first + 12) +
+        '</small><br>' + t('catchUp') + '</div>';
+      return '<details class="phase"' + (open ? ' open' : '') + '><summary>' + (p + 1) + '. ' + esc(title) + '<br><small>' +
+        span(first, first + 12) + '</small></summary>' + blocks + '</details>';
+    }).join('');
+    return head(t('progTitle'), t('progSub')) + '<p>' + t('progIntro') + '</p>' + tabs + '<h2>' + t('aDay') + '</h2>' + day +
+      '<h2>' + t('aWeek') + '</h2>' + week + '<h2>' + t('satDay') + '</h2>' + saturday + '<h2>' + t('phasesTitle') + '</h2>' + phases;
+  }
+
   /* ---------- pages ---------- */
   function gradeGrid() {
     return '<div class="grades">' + ESI.grades.map(function (g) {
@@ -247,7 +287,7 @@
     return '<section class="hero"><p class="eyebrow">' + t('founded') + '</p><h1>' + t('heroTitle') + '</h1><p>' + t('heroText') + '</p>' +
       '<a class="btn sun" href="' + (mine ? '#/grade/' + mine : '#/learn') + '">' +
       (mine ? t('myGrade') + ' ' + mine : t('start')) + '</a><a class="btn outline" href="#/about">' + t('story') + '</a></section>' +
-      groups(studyLink() + codeLink()) + '<p><a class="btn" href="#/library">' + t('byTeacher') + '</a></p>' + examBanner() +
+      groups(studyLink() + codeLink()) + '<p><a class="btn" href="#/programme">' + t('progTitle') + '</a> <a class="btn ghost" href="#/library">' + t('byTeacher') + '</a></p>' + examBanner() +
       (notes.length ? '<h2>' + t('notices') + '</h2>' + newsList(notes, '→') : '') +
       '<h2>' + t('chooseGrade') + '</h2>' + gradeGrid() +
       '<h2>' + t('how') + '</h2><ol class="steps"><li>' + t('how1') + '</li><li>' + t('how2') + '</li><li>' +
@@ -434,6 +474,7 @@
         var key = p.slice(1).join('/');
         if (!quiz || quiz.key !== key) startQuiz(key, u.title, '#/subject/' + g + '/' + p[2], u.questions);
         return quizView();
+      case 'programme': return programme(p[1]);
       case 'exams': return exams();
       case 'live': return live();
       case 'code': return lesson(p[1]) ? codeLesson(p[1]) : codeHome();
