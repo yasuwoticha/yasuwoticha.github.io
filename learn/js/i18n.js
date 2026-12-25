@@ -60,8 +60,14 @@ ESI.words = {
   founded: ['Founded in July 2025 · Free, taught by volunteers', 'Adoolessa 2025 hundeeffame · Bilisa, tola ooltotaan'],
   pdfs: ['PDF notes', 'Yaadannoo PDF'], openTg: ['Open in Telegram', 'Telegram irratti bani'],
   videos: ['Videos', 'Viidiyoo'], watch: ['Watch in Telegram', 'Telegram irratti daawwadhu'],
-  members: ['These files are in our "Towards Brighter Future" Telegram group. Only members can open them.',
-    'Faayiloonni kun garee Telegram keenya "Towards Brighter Future" keessa jiru. Miseensota qofatu banuu danda\'a.'],
+  members: ['Files open in our Telegram groups, so you need to be a member of the group.',
+    'Faayiloonni garee Telegram keenya keessatti banamu; miseensa garee ta\'uu qabda.'],
+  files: ['Files by teacher', 'Faayiloota barsiisaan'], library: ['Files', 'Faayiloota'], fileWord: ['files', 'faayiloota'],
+  examPapers: ['Exam papers', 'Waraqaa qormaataa'], notesSheets: ['Notes and worksheets', 'Yaadannoo fi gilgaala'],
+  noGrade: ['Grade not stated', 'Kutaan hin caqasamne'], open: ['Open', 'Bani'],
+  entranceAll: ['Past entrance exams, all subjects', 'Qormaata seensaa darbe, gosa hunda'],
+  boarding: ['Boarding school entrance', 'Seensa mana barumsaa bultii'],
+  chooseForExams: ['Choose your grade under Lessons to see its exam papers.', 'Waraqaa qormaataa arguuf Barnoota jalatti kutaa kee filadhu.'],
   studyGroup: ['Join Towards Brighter Future', 'Towards Brighter Future-tti makami'],
   codeGroup: ['Join our programming group', 'Garee programming keenyaatti makami']
 };

@@ -135,6 +135,60 @@
       '</span></a>';
   }
 
+  /* ---------- the file library from our Telegram group ---------- */
+  function lib(subject, grade, exam) {
+    return (ESI.library || []).filter(function (r) {
+      var grades = r[3] ? r[3].split(' ') : [];
+      return r[2] === subject && (grade === null || (grade ? grades.indexOf(String(grade)) >= 0 : !grades.length)) &&
+        (exam === undefined || !!r[4] === exam);
+    });
+  }
+  function fold(title, rows) {
+    if (!rows.length) return '';
+    return '<details class="fold"><summary>' + esc(title) + ' (' + rows.length + ')</summary><ul>' + rows.map(function (r) {
+      return '<li><span>' + esc(r[1]) + (r[3] ? '<small>' + t('grade') + ' ' + esc(r[3].split(' ').join(', ')) + '</small>' : '') +
+        '</span>' + ext(ESI.libraryBase + r[0], t('open'), 'small ghost') + '</li>';
+    }).join('') + '</ul></details>';
+  }
+  function libName(id) { return id === 'entrance' ? t('entranceAll') : id === 'boarding' ? t('boarding') : sname(id); }
+  /* What each teacher looks after: [subject, grade] pairs; grade '' means the file name states no grade. */
+  function shelf(id) {
+    var classes = ESI.classesOf(id), out = [];
+    Object.keys(classes).forEach(function (s) {
+      if (s === 'programming') return;
+      classes[s].forEach(function (g) { out.push([s, g]); });
+      out.push([s, '']);
+    });
+    if (ESI.teachers[id].founder) out.push(['boarding', null], ['entrance', null]);
+    return out.filter(function (p) { return lib(p[0], p[1]).length; });
+  }
+  function shelfCount(id) {
+    var seen = {};
+    shelf(id).forEach(function (p) { lib(p[0], p[1]).forEach(function (r) { seen[r[0]] = 1; }); });
+    return Object.keys(seen).length;
+  }
+  function libraryHome() {
+    return head(t('files'), t('members')) + groups(studyLink()) + '<div class="grid">' + Object.keys(ESI.teachers).map(function (id) {
+      var p = ESI.teachers[id], subjects = Object.keys(ESI.classesOf(id)).filter(function (s) { return s !== 'programming'; });
+      return shelfCount(id) ? '<a class="card person" href="#/library/' + id + '"><span class="avatar">' + initials(p.name) +
+        '</span><span><strong>' + esc(p.name) + '</strong><small>' + esc(subjects.map(sname).join(', ')) + '</small><small>' +
+        shelfCount(id) + ' ' + t('fileWord') + '</small></span></a>' : '';
+    }).join('') + '</div>';
+  }
+  function libraryTeacher(id) {
+    return head(ESI.teachers[id].name, t('members'), '#/library') + shelf(id).map(function (p) {
+      var where = p[1] === null ? '' : ' · ' + (p[1] === '' ? t('noGrade') : t('grade') + ' ' + p[1]);
+      return '<h2>' + esc(libName(p[0]) + where) + '</h2>' + fold(t('examPapers'), lib(p[0], p[1], true)) +
+        fold(t('notesSheets'), lib(p[0], p[1], false));
+    }).join('');
+  }
+  function examShelf(g, stream) {
+    if (!g) return '<p class="hint">' + t('chooseForExams') + '</p>';
+    var ids = ESI.subjectsFor(g, stream || 'natural').concat(['boarding', 'entrance']);
+    var folds = ids.map(function (s) { return fold(libName(s), lib(s, g, true)); }).join('');
+    return folds ? '<h2>' + t('examPapers') + ' · ' + t('grade') + ' ' + g + '</h2>' + folds : '';
+  }
+
   /* ---------- pages ---------- */
   function gradeGrid() {
     return '<div class="grades">' + ESI.grades.map(function (g) {
@@ -146,7 +200,7 @@
     return '<section class="hero"><p class="eyebrow">' + t('founded') + '</p><h1>' + t('heroTitle') + '</h1><p>' + t('heroText') + '</p>' +
       '<a class="btn sun" href="' + (mine ? '#/grade/' + mine : '#/learn') + '">' +
       (mine ? t('myGrade') + ' ' + mine : t('start')) + '</a><a class="btn outline" href="#/about">' + t('story') + '</a></section>' +
-      groups(studyLink() + codeLink()) + examBanner() +
+      groups(studyLink() + codeLink()) + '<p><a class="btn" href="#/library">' + t('files') + '</a></p>' + examBanner() +
       (notes.length ? '<h2>' + t('notices') + '</h2>' + newsList(notes, '→') : '') +
       '<h2>' + t('chooseGrade') + '</h2>' + gradeGrid() +
       '<h2>' + t('how') + '</h2><ol class="steps"><li>' + t('how1') + '</li><li>' + t('how2') + '</li><li>' +
@@ -200,7 +254,9 @@
         return '<li class="card unit"><strong>' + esc(u.title) + '</strong><span><a class="btn small ghost" href="#/unit/' +
           path + '">' + t('note') + '</a><a class="btn small" href="#/practice/' + path + '">' + t('practice') + '</a></span></li>';
       }).join('') + '</ul><p class="hint">' + t('starter') + '</p><h2>' + t('files') + '</h2>' +
-      (files.length ? '<p class="hint">' + t('members') + '</p>' + newsList(files, '↓') + groups(studyLink()) : '<p class="hint">' + t('noFiles') + '</p>');
+      (files.length || lib(id, g).length ? '<p class="hint">' + t('members') + '</p>' + (files.length ? newsList(files, '↓') : '') +
+        fold(t('examPapers'), lib(id, g, true)) + fold(t('notesSheets'), lib(id, g, false)) + groups(studyLink()) :
+        '<p class="hint">' + t('noFiles') + '</p>');
   }
 
   function unitPage(g, id, i) {
@@ -256,7 +312,7 @@
     return head(t('exams'), t('examRules')) + examBanner() +
       (stale ? '<p class="hint">' + t('offline') + '</p>' : '') +
       (links.length ? '<p class="hint">' + t('members') + '</p>' + newsList(links, t('openExam')) : '<p class="empty">' + t('noExam') + '</p>') + groups(studyLink()) +
-      '<h2>' + t('dates') + '</h2><ul class="dates">' + examDates(6).map(function (x) {
+      examShelf(g, g >= 11 ? store('stream') : '') + '<h2>' + t('dates') + '</h2><ul class="dates">' + examDates(6).map(function (x) {
         return '<li>' + fmt(x.date) + '</li>';
       }).join('') + '</ul>';
   }
@@ -303,7 +359,8 @@
             return ESI.codeTeacher[l.id] === id;
           }).map(function (l) { return l.title.replace(' basics', ''); }).join(', ');
           return '<li>' + esc(what) + ' <small>' + t('grade') + ' ' + classes[s].join(', ') + '</small></li>';
-        }).join('') + '</ul></div></div>';
+        }).join('') + '</ul>' + (shelfCount(id) ? '<a href="#/library/' + id + '">' + t('files') + ' (' + shelfCount(id) + ')</a>' : '') +
+        '</div></div>';
     }).join('') + '</div><p class="center">' + t('contact') + ': <a href="mailto:' + esc(C.contactEmail) + '">' +
       esc(C.contactEmail) + '</a>' + (!IN_APP && C.portfolioUrl ? '<br><a href="' + esc(C.portfolioUrl) + '">' +
       t('portfolio') + '</a>' : '') + '</p>';
@@ -341,6 +398,7 @@
       case 'try': return tryPage(lesson(p[1]) ? p[1] : '');
       case 'team': return team();
       case 'about': return about();
+      case 'library': return ESI.teachers[p[1]] ? libraryTeacher(p[1]) : libraryHome();
       case 'progress': return progress();
       default: return home();
     }
