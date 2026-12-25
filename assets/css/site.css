@@ -322,6 +322,10 @@ path.line { stroke: var(--green); stroke-width: 4; fill: none; stroke-linecap: r
 .story .chapter h2 { counter-increment: chapter; }
 .story .chapter h2::before { content: "0" counter(chapter); display: block; font: 500 .95rem var(--mono); color: var(--amber); margin-bottom: .4rem; }
 .story-art { padding: 2rem 0; }
+.story-shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1rem; padding-top: 2rem; padding-bottom: 2rem; }
+.story-shots img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px; }
+.story-shots img.keep-top { object-position: 50% 22%; }
+.story-shots figcaption { font: 500 .74rem var(--mono); color: var(--muted); margin-top: .5rem; }
 .story-art img { display: block; width: 100%; border-radius: 20px; }
 .band { background: var(--navy); color: var(--cream); padding: 5rem 0; }
 .band .kicker { color: var(--sun); }

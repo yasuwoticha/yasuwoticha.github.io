@@ -335,7 +335,13 @@ def story():
         text = "".join("<p>%s</p>" % e(p) for p in paragraphs)
         chapters.append('<section class="wrap split chapter"><h2>%s</h2><div class="prose">%s</div></section>'
                         % (e(title), text))
-        if picture:
+        if isinstance(picture, list):
+            shots = "".join('<figure><a href="%s"><img class="keep-%s" src="%s" alt="%s" loading="lazy"></a>'
+                            '<figcaption>%s</figcaption></figure>'
+                            % (img(f), "top" if keep == "top" else "middle", img(f), e(a), e(cap))
+                            for f, a, cap, keep in picture)
+            chapters.append('<div class="wrap story-shots">%s</div>' % shots)
+        elif picture:
             chapters.append('<figure class="wrap story-art"><img src="%s" alt="%s" width="1600" height="900" '
                             'loading="lazy"></figure>' % (img(picture), e(alt)))
     tiles = "".join("<div><dt>%s</dt><dd>%s</dd></div>" % (e(k), e(v)) for k, v in c.BEYOND)

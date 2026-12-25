@@ -32,7 +32,7 @@ NAV = [
 # The four picture tiles on the first screen: title, small text, picture, page.
 GLANCE = [
     ("Builds software", "Python, Java and the web", "photo/code.webp", "/projects/java-applications/"),
-    ("Builds machines", "A model aircraft from recycled parts", "cover-aircraft.svg", "/projects/recycled-aircraft/"),
+    ("Builds machines", "Models made from scratch", "models/helicopter-cover.webp", "/projects/mechanical-prototypes/"),
     ("Founded an initiative", "300+ rural students", "photo/phone.webp", "/projects/scholars-initiative/"),
     ("Teaches", "Mathematics and aptitude", "photo/chalk.webp", "/experience/"),
 ]
@@ -223,7 +223,7 @@ PROJECTS = [
 <p>The game keeps track of its state from the deal to the result. It shuffles the cards, keeps score, switches the value of an Ace when needed, lets the player hit or stand, runs the dealer's decisions and checks unexpected input.</p>
 """},
     {"slug": "mechanical-prototypes", "title": "Mechanical engineering models", "group": "engineering",
-     "category": "Engineering", "cover": "cover-models.svg", "cover_alt": "Line drawing of a wind turbine and gears",
+     "category": "Engineering", "cover": "models/helicopter-cover.webp", "cover_alt": "A blue model helicopter on a workbench",
      "summary": "Working models of levitation, hydraulics, thrust and wind energy.",
      "why": "Building a principle by hand is the fastest way to find out whether you understand it.",
      "how": ["Magnetic levitation", "Hydraulic excavator arm", "Helicopter thrust", "Wind turbine"],
@@ -236,6 +236,11 @@ PROJECTS = [
 <li><strong>Helicopter:</strong> kinetic thrust.</li>
 <li><strong>Wind turbine:</strong> turning movement into energy.</li>
 </ul>
+<h2>Creativity from scratch</h2>
+<div class="story-shots">
+<figure><img src="/assets/img/models/helicopter.webp" alt="A blue model helicopter on a workbench" loading="lazy"><figcaption>A helicopter built from scratch</figcaption></figure>
+<figure><img src="/assets/img/models/aircraft.webp" alt="A small silver model aircraft with wheels on a table" loading="lazy"><figcaption>A model aircraft built from scratch</figcaption></figure>
+</div>
 """},
 ]
 
@@ -284,12 +289,19 @@ QUESTIONS = [
      "The recycled-material aircraft", "/projects/recycled-aircraft/"),
 ]
 
+# Photos of models Yasin built. Each one: file, description, caption, which part to keep when cropped.
+MODEL_PHOTOS = [
+    ("models/helicopter.webp", "A blue model helicopter on a workbench", "A helicopter built from scratch", "50% 50%"),
+    ("models/aircraft.webp", "A small silver model aircraft with wheels on a table",
+     "A model aircraft built from scratch", "50% 50%"),
+]
+
 STORY = [
     ("Dodola", "photo/desk.webp", "A study desk at night", [
         "In 2021 I entered Dodola Ifa Boru Special Boarding School on a full-ride merit scholarship.",
         "I looked after the computer lab as a student volunteer, and stayed in the top two of my class from Grade 9 to Grade 12. I graduated in 2025 with a 95.53% average.",
     ]),
-    ("Making things", "cover-aircraft.svg", "Line drawing of a small aircraft", [
+    ("Making things", MODEL_PHOTOS, "", [
         "I like to build the thing and see whether it works. I have made models of magnetic levitation, a hydraulic excavator, a helicopter and a wind turbine.",
         "My motorized aircraft made from repurposed materials earned a 30,000 ETB grant from the Regional President after it was demonstrated in flight.",
     ]),
