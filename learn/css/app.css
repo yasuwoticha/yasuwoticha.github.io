@@ -177,6 +177,8 @@ header button + button { margin-left: .4rem; }
 .signin { max-width: 360px; margin: 1.5rem auto; }
 .signin label { display: block; margin: .8rem 0; font-weight: 600; }
 .signin input { display: block; width: 100%; margin-top: .25rem; padding: .65rem .7rem; border: 1px solid var(--line); border-radius: 3px; background: var(--card); color: var(--ink); font: inherit; font-weight: 400; }
+.signin input[type=checkbox] { display: inline-block; width: auto; margin: 0 .4rem 0 0; vertical-align: middle; }
+.signin .check { font-weight: 400; margin-top: -.3rem; }
 .error { color: var(--bad); min-height: 1.4em; margin: .4rem 0; }
 body.locked nav { display: none; }
 body.locked { padding-bottom: 0; }

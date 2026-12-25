@@ -340,15 +340,16 @@
 
   /* ---------- sign up and sign in ---------- */
   function gate(page) {
-    var up = page === 'signup' || (page !== 'signin' && !ESI.auth.any());
+    var up = page === 'signup';  // Sign in comes first; new students choose Sign up
     function field(name, label, type, auto) {
       return '<label>' + t(label) + '<input name="' + name + '" type="' + type + '" autocomplete="' + auto + '" autocapitalize="off" spellcheck="false" maxlength="60"></label>';
     }
-    return '<section class="signin"><h1>' + t(up ? 'signUp' : 'signIn') + '</h1><p>' + t('gateText') + '</p>' +
+    return '<section class="signin"><h1>' + t(up ? 'signUp' : 'signIn') + '</h1><p>' + t(up ? 'signUpText' : 'signInText') + '</p>' +
       '<form id="authform" data-mode="' + (up ? 'signup' : 'signin') + '" novalidate>' + field('username', 'username', 'text', 'username') +
-      field('password', 'password', 'password', up ? 'new-password' : 'current-password') + (up ? field('again', 'password2', 'password', 'new-password') : '') +
+      field('password', 'password', 'password', up ? 'new-password' : 'current-password') +
+      '<label class="check"><input type="checkbox" id="showpw"> ' + t('showPassword') + '</label>' +
       '<p class="error" id="autherror" role="alert"></p><button class="btn" type="submit">' + t(up ? 'signUp' : 'signIn') + '</button></form>' +
-      '<p><a href="#/' + (up ? 'signin' : 'signup') + '">' + t(up ? 'haveAccount' : 'noAccount') + '</a></p><p class="hint">' + t('deviceAccount') + '</p></section>';
+      '<p><a class="btn ghost" href="#/' + (up ? 'signin' : 'signup') + '">' + t(up ? 'haveAccount' : 'noAccount') + '</a></p><p class="hint">' + t('deviceAccount') + '</p></section>';
   }
   function footer() {
     var mail = C.contactEmail || '';
@@ -629,10 +630,10 @@
     var f = e.target, button = f.querySelector('button'), message = document.getElementById('autherror');
     button.disabled = true;
     message.textContent = '';
-    (f.dataset.mode === 'signup' ? ESI.auth.signUp(f.username.value, f.password.value, f.again.value) : ESI.auth.signIn(f.username.value, f.password.value))
+    (f.dataset.mode === 'signup' ? ESI.auth.signUp(f.username.value, f.password.value) : ESI.auth.signIn(f.username.value, f.password.value))
       .then(function (problem) {
         button.disabled = false;
-        if (problem) { message.textContent = t(problem); return; }
+        if (problem) { message.textContent = t(problem); f.password.focus(); f.password.select(); return; }
         if (/^#\/sign/.test(location.hash)) location.hash = '#/'; else render();
       }, function () { button.disabled = false; message.textContent = t('noCrypto'); });
   });
@@ -641,6 +642,7 @@
     if (location.hash === '#/signin') render(); else location.hash = '#/signin';
   });
   view.addEventListener('change', function (e) {
+    if (e.target.id === 'showpw') { e.target.form.password.type = e.target.checked ? 'text' : 'password'; return; }
     var key = e.target.dataset && e.target.dataset.paper;
     if (!key) return;
     paperPick[key] = key === 'grade' ? +e.target.value : e.target.value;

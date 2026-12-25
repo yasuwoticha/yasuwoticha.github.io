@@ -26,12 +26,11 @@ ESI.auth = (function () {
     });
   }
   /* Each returns a promise of '' when it worked, or the name of the message to show. */
-  function signUp(name, password, again) {
+  function signUp(name, password) {
     name = name.trim().replace(/\s+/g, ' ');
     var id = name.toLowerCase();
     if (!/^[a-z0-9 ._'-]{3,30}$/.test(id)) return Promise.resolve('badName');
     if (password.length < 6) return Promise.resolve('shortPassword');
-    if (password !== again) return Promise.resolve('noMatch');
     if (accounts()[id]) return Promise.resolve('taken');
     var salt = crypto.getRandomValues(new Uint8Array(16));
     return hash(password, salt).then(function (h) {
@@ -45,7 +44,7 @@ ESI.auth = (function () {
   }
   function signIn(name, password) {
     var id = name.trim().replace(/\s+/g, ' ').toLowerCase(), account = accounts()[id];
-    if (!account) return Promise.resolve('wrongLogin');
+    if (!account) return Promise.resolve('noAccountHere');
     return hash(password, toBytes(account.salt)).then(function (h) {
       if (h !== account.hash) return 'wrongLogin';
       write('user', id);
