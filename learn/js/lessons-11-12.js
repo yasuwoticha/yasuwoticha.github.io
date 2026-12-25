@@ -446,45 +446,309 @@ ESI.unit(12, 'biology', 'Unit 6: Climate change',
  ['Which saves energy at home?', 'switching off unused lights', 'leaving lamps on', 'open fires all day', 'burning tyres', 'Less fuel.'],
  ['Loss of habitat from warming can lead to', 'loss of species', 'more fossils at once', 'new continents', 'longer years', 'Biodiversity.']]);
 
-ESI.unit(12, 'english', 'Reading: main idea and inference',
-`Read the passage, then answer.
-## Passage
-When the rains came late, Gemechu did not wait. He planted a short-season variety on part of his land and kept the rest for his usual seed. His neighbours said he was wasting effort. In the end the rains stopped early, and only the short-season plot gave a full harvest.
-## Tip
-The main idea covers the whole passage. An inference is supported by the text but not stated in it.`,
-[['What is the main idea?', 'Planning for uncertainty protected part of the harvest.', 'Neighbours are always wrong.', 'Farming is impossible without rain.', 'Gemechu sold his land.', 'It covers the whole story.'],
- ['We can infer that Gemechu', 'did not want to depend on one outcome', 'had no usual seed', 'never farmed before', 'planted only one kind', 'He split his land.'],
- ['His neighbours thought he was', 'wasting effort', 'very wise', 'too late', 'lucky', 'Stated in the passage.'],
- ['Which crop gave a full harvest?', 'The short-season one', 'The usual seed', 'Both', 'Neither', 'The rains stopped early.']]);
+ESI.unit(12, 'english', 'Tenses',
+`- Present perfect: have/has + past participle (since, for, so far).
+- Past perfect: had + past participle (the earlier past action).
+- Future perfect: will have + past participle (by next year).`,
+[['I ___ here since morning.', 'have been', 'was being', 'am', 'will be been', 'Answer: have been'],
+ ['They ___ football every Friday.', 'play', 'are play', 'playing', 'has play', 'Answer: play'],
+ ['When the bell rang, we ___ the test.', 'were writing', 'write', 'are writing', 'have write', 'Answer: were writing'],
+ ['By 2030, she ___ her degree.', 'will have finished', 'finished', 'has finished', 'had finish', 'Answer: will have finished'],
+ ['He ___ the letter before I came.', 'had written', 'has written', 'writes', 'is writing', 'Answer: had written'],
+ ['We ___ to Jimma last month.', 'went', 'have gone', 'go', 'had been going now', 'Answer: went'],
+ ['Listen! Somebody ___ at the door.', 'is knocking', 'knocks yesterday', 'knocked', 'has knock', 'Answer: is knocking'],
+ ['The earth ___ round the sun.', 'goes', 'is going yesterday', 'went', 'has gone', 'Answer: goes'],
+ ['I ___ him yet.', 'haven\'t met', 'didn\'t met', 'don\'t met', 'am not met', 'Answer: haven\'t met'],
+ ['She ___ for an hour before the bus arrived.', 'had been waiting', 'has waited', 'waits', 'is waiting', 'Answer: had been waiting']]);
 
-ESI.unit(12, 'aptitude', 'Logical reasoning',
-`- Read each statement as true, even if it sounds odd.
-- Draw a line or a diagram to order people or groups.
-- Choose only what must follow.`,
-[['Abebe is taller than Bekele, and Bekele is taller than Chaltu. Who is shortest?', 'Chaltu', 'Abebe', 'Bekele', 'Cannot be known', 'Abebe > Bekele > Chaltu.'],
- ['All roses are flowers. Some flowers are red. Which must be true?', 'Every rose is a flower', 'Some roses are red', 'All flowers are roses', 'No rose is red', 'Only this is certain.'],
- ['The angle between clock hands at 3:00 is', '90°', '30°', '120°', '180°', '3 × 30°.'],
- ['Which is the odd one out?', 'Carrot', 'Mango', 'Banana', 'Orange', 'The others are fruits.']]);
+ESI.unit(12, 'english', 'Conditionals, wishes and reported speech',
+`- If + present, will: If it rains, we will stay.
+- If + past, would: If I were you, I would study.
+- If + had done, would have done.
+- Reported speech moves the tense back.`,
+[['If you study, you ___ pass.', 'will', 'would have', 'had', 'were', 'Answer: will'],
+ ['If he had a map, he ___ the way.', 'would find', 'will found', 'finds', 'had find', 'Answer: would find'],
+ ['I wish it ___ a holiday today.', 'were', 'is', 'will be', 'has been', 'Answer: were'],
+ ['"I like maths," she said. → She said that she ___ maths.', 'liked', 'like', 'is liking', 'will liked', 'Answer: liked'],
+ ['"We have finished," they said. → They said they ___.', 'had finished', 'have finish', 'finishes', 'are finish', 'Answer: had finished'],
+ ['He asked me where I ___.', 'was going', 'am I going', 'did go I', 'going', 'Answer: was going'],
+ ['If they ___ earlier, they would have caught the train.', 'had left', 'leave', 'left yesterday would', 'have leave', 'Answer: had left'],
+ ['Unless it stops raining, we ___ go out.', 'won\'t', 'would', 'didn\'t', 'hadn\'t', 'Answer: won\'t'],
+ ['"Open your books," the teacher said. → The teacher told us ___ our books.', 'to open', 'open', 'opening', 'that open', 'Answer: to open'],
+ ['If only I ___ harder last year.', 'had worked', 'work', 'will work', 'am working', 'Answer: had worked']]);
 
-ESI.unit(12, 'history', 'The Cold War',
-`A rivalry between the USA and the Soviet Union, about 1947–1991, without direct war between them.
-- NATO was formed in 1949, the Warsaw Pact in 1955.
-- Proxy wars were fought, for example in Korea and Vietnam.
-- The Berlin Wall fell in 1989; the USSR dissolved in 1991.`,
-[['The two superpowers were the USA and the', 'Soviet Union', 'United Kingdom', 'China', 'Germany', 'East against West.'],
- ['NATO was formed in', '1949', '1945', '1955', '1991', 'The Warsaw Pact followed in 1955.'],
- ['The Berlin Wall fell in', '1989', '1961', '1975', '2001', 'November 1989.'],
- ['The Soviet Union dissolved in', '1991', '1989', '1980', '1995', 'This ended the Cold War.']]);
+ESI.unit(12, 'english', 'Passive voice and clauses',
+`- Passive: be + past participle.
+- who (people), which (things), whose (possession), where (place).
+- Having done ... shows an earlier action.`,
+[['The room ___ every day.', 'is cleaned', 'cleans', 'is cleaning', 'cleaned it', 'Answer: is cleaned'],
+ ['The window ___ by the boy yesterday.', 'was broken', 'broke', 'is break', 'has break', 'Answer: was broken'],
+ ['This bridge ___ next year.', 'will be repaired', 'will repair', 'repairs', 'is repair', 'Answer: will be repaired'],
+ ['The man ___ car was stolen called the police.', 'whose', 'who', 'which', 'where', 'Answer: whose'],
+ ['The hotel ___ we stayed was quiet.', 'where', 'who', 'whose', 'whom', 'Answer: where'],
+ ['The song ___ you like is on the radio.', 'which', 'who', 'whose', 'where', 'Answer: which'],
+ ['___ the work, they rested.', 'Having finished', 'Finished being', 'Finishing to', 'To have finish', 'Answer: Having finished'],
+ ['The girl ___ a red dress is my cousin.', 'wearing', 'wears', 'wore who', 'is wear', 'Answer: wearing'],
+ ['A cake ___ for the party.', 'is being made', 'is making', 'being makes', 'made is', 'Answer: is being made'],
+ ['The boy ___ won the prize is here.', 'who', 'which', 'whose', 'whom to', 'Answer: who']]);
+
+ESI.unit(12, 'english', 'Verb patterns and modals',
+`- enjoy, avoid, finish + -ing.   want, decide, hope + to.
+- make/let + person + verb.
+- must (duty, sure), mustn't (forbidden), needn't (not necessary).`,
+[['I avoid ___ late at night.', 'eating', 'to eat', 'eat', 'ate', 'Answer: eating'],
+ ['She hopes ___ a pilot.', 'to become', 'becoming', 'become', 'became', 'Answer: to become'],
+ ['My parents let me ___ late on Saturday.', 'stay', 'to stay', 'staying', 'stayed', 'Answer: stay'],
+ ['You ___ touch that wire. It is dangerous.', 'mustn\'t', 'needn\'t', 'may', 'could', 'Answer: mustn\'t'],
+ ['It\'s Sunday, so you ___ get up early.', 'don\'t have to', 'mustn\'t', 'must', 'ought', 'Answer: don\'t have to'],
+ ['He finished ___ the report.', 'writing', 'to write', 'write', 'wrote', 'Answer: writing'],
+ ['They agreed ___ us.', 'to help', 'helping', 'help', 'helped', 'Answer: to help'],
+ ['The lights are on. They ___ be home.', 'must', 'can\'t', 'mustn\'t', 'needn\'t', 'Answer: must'],
+ ['___ you swim when you were six?', 'Could', 'Must', 'Should to', 'Ought', 'Answer: Could'],
+ ['I\'m tired of ___ the same food.', 'eating', 'eat', 'to eat', 'ate', 'Answer: eating']]);
+
+ESI.unit(12, 'english', 'Comparison, articles and prepositions',
+`- -er than / more ... than / the -est.
+- The more ..., the more ....
+- a/an for one of many, the for a particular one.
+- good at, afraid of, interested in.`,
+[['A lion is ___ than a cat.', 'stronger', 'strong', 'strongest', 'more strong', 'Answer: stronger'],
+ ['It is the ___ day of my life.', 'happiest', 'happier', 'more happy', 'happy', 'Answer: happiest'],
+ ['The sooner, the ___.', 'better', 'best', 'good', 'well', 'Answer: better'],
+ ['She plays ___ guitar.', 'the', 'a', 'an', 'some', 'Answer: the'],
+ ['I saw ___ eagle.', 'an', 'a', 'the one of', 'some a', 'Answer: an'],
+ ['He is interested ___ history.', 'in', 'on', 'at', 'of', 'Answer: in'],
+ ['They arrived ___ Monday morning.', 'on', 'at', 'in', 'by of', 'Answer: on'],
+ ['We have ___ friends in the town.', 'a few', 'a little', 'much', 'less', 'Answer: a few'],
+ ['There isn\'t ___ milk left.', 'much', 'many', 'few', 'several', 'Answer: much'],
+ ['This book is different ___ that one.', 'from', 'than of', 'with', 'at', 'Answer: from']]);
+
+ESI.unit(12, 'english', 'Agreement, linkers and vocabulary',
+`- Each, everyone + singular verb.
+- although/despite, because/because of, so/therefore.
+- prefer A to B; would rather A than B.`,
+[['Everyone in the class ___ present.', 'is', 'are', 'were', 'have', 'Answer: is'],
+ ['My scissors ___ sharp.', 'are', 'is', 'was', 'has', 'Answer: are'],
+ ['___ he is young, he is wise.', 'Although', 'Despite', 'Because of', 'However of', 'Answer: Although'],
+ ['She stayed home ___ illness.', 'because of', 'because', 'although', 'so that', 'Answer: because of'],
+ ['The road was closed; ___, we walked.', 'therefore', 'although', 'whereas', 'unless', 'Answer: therefore'],
+ ['I would rather read ___ watch television.', 'than', 'to', 'from', 'over to', 'Answer: than'],
+ ['Choose the synonym of "assist".', 'help', 'stop', 'wait', 'leave', 'Answer: help'],
+ ['Choose the antonym of "cheap".', 'expensive', 'low', 'small', 'free', 'Answer: expensive'],
+ ['"To run out of fuel" means to', 'have no fuel left', 'buy fuel', 'waste time running', 'leave a car', 'Answer: have no fuel left'],
+ ['Choose the noun of "explain".', 'explanation', 'explaining one', 'explanatory', 'explain', 'Answer: explanation']]);
+
+ESI.unit(12, 'aptitude', 'Words: synonyms, antonyms and analogies',
+`- Read every option before choosing.
+- In an analogy, name the relationship in a sentence first.`,
+[['Synonym of "enhance":', 'improve', 'reduce', 'hide', 'copy', 'Answer: improve'],
+ ['Synonym of "scarce":', 'rare', 'plentiful', 'cheap', 'clear', 'Answer: rare'],
+ ['Antonym of "accept":', 'reject', 'receive', 'admit', 'agree', 'Answer: reject'],
+ ['Antonym of "ancient":', 'modern', 'old', 'historic', 'aged', 'Answer: modern'],
+ ['Cow : milk :: sheep : ___', 'wool', 'egg', 'honey', 'silk', 'Answer: wool'],
+ ['Clock : time :: compass : ___', 'direction', 'distance', 'weight', 'heat', 'Answer: direction'],
+ ['Which does not belong?', 'chair', 'apple', 'banana', 'guava', 'Answer: chair'],
+ ['Which does not belong?', 'Saturn', 'Sun', 'Mars', 'Venus', 'Answer: Saturn'],
+ ['Synonym of "rapid":', 'swift', 'slow', 'heavy', 'soft', 'Answer: swift'],
+ ['Antonym of "victory":', 'defeat', 'win', 'success', 'glory', 'Answer: defeat']]);
+
+ESI.unit(12, 'aptitude', 'Series and coding',
+`- Check the differences or ratios between terms.
+- In letter series and codes, count the steps in the alphabet.`,
+[['What comes next: 6, 12, 20, 30, 42, …?', '56', '54', '48', '57', 'The differences go up by 2.'],
+ ['In a code, CITY is written as EKVA. How is DOOR written?', 'FQQT', 'GRRU', 'BMMP', 'EPPS', 'Each letter moves 2 places.'],
+ ['What comes next: 18, 27, 38, 51, 66, …?', '83', '81', '84', '82', 'Squares of consecutive numbers, plus 2.'],
+ ['What letter comes next: A, D, G, J, …?', 'M', 'N', 'L', 'O', 'Skip 2 letters each time.'],
+ ['What comes next: 2, 7, 14, 23, 34, …?', '47', '45', '39', '48', 'The differences go up by 2.'],
+ ['In a code, ROAD is written as TQCF. How is RAIN written?', 'TCKP', 'UDLQ', 'PYGL', 'SBJO', 'Each letter moves 2 places.'],
+ ['What comes next: 26, 37, 50, 65, 82, …?', '101', '99', '100', '102', 'Squares of consecutive numbers, plus 1.'],
+ ['What comes next: 15, 22, 30, 39, 49, …?', '60', '59', '56', '61', 'The differences go up by 1.'],
+ ['In a code, MILK is written as LHKJ. How is HILL written?', 'GHKK', 'HILL', 'IJMM', 'FGJJ', 'Each letter moves -1 places.'],
+ ['What comes next: 10, 16, 24, 34, 46, …?', '60', '58', '52', '61', 'The differences go up by 2.']]);
+
+ESI.unit(12, 'aptitude', 'Quantitative reasoning',
+`= percentage = part ÷ whole × 100
+= average = sum ÷ count
+= speed = distance ÷ time
+- For work problems, add the rates.`,
+[['Boys and girls in a class are in the ratio 4 : 5. There are 40 boys. How many students are there altogether?', '90', '50', '45', '49', 'One part = 10.'],
+ ['What is 10% of 600?', '60', '610', '6000', '61', 'Multiply by the percentage over 100.'],
+ ['A bus travels at 45 km/h for 2.5 hours. How far does it go?', '112.5 km', '47.5 km', '18 km', '225 km', 'Distance = speed × time.'],
+ ['A father is 4 times as old as his son. Their ages add up to 50. How old is the son?', '10', '40', '12', '30', 'son × (1 + 4) = total.'],
+ ['The average of four marks is 58. Three of them are 86, 50, 40. What is the fourth?', '56', '58', '96', '57', 'Fourth = 4 × average − sum of the others.'],
+ ['Boys and girls in a class are in the ratio 5 : 8. There are 25 boys. How many students are there altogether?', '65', '40', '33', '38', 'One part = 5.'],
+ ['A can do a job in 12 days and B in 4 days. Working together, how many days do they need?', '3', '8', '16', '4', 'Add the rates: 1/a + 1/b.'],
+ ['60 is 10% of which number?', '600', '6', '70', '90', 'Divide by the percentage over 100.'],
+ ['How long does it take to travel 112.5 km at 45 km/h?', '2.5 hours', '0.4 hours', '5 hours', '67.5 hours', 'Time = distance ÷ speed.'],
+ ['A father is 4 times as old as his son. Their ages add up to 35. How old is the son?', '7', '28', '8', '21', 'son × (1 + 4) = total.']]);
+
+ESI.unit(12, 'aptitude', 'Logic and data',
+`- In syllogisms, use only what the statements say.
+- In data questions, read the labels before calculating.`,
+[['A school enrolled these students: 2021: 30, 2022: 24, 2023: 36, 2024: 60. How many were enrolled in all?', '150', '90', '60', '126', 'Add the four values.'],
+ ['A school enrolled these students: 2021: 45, 2022: 50, 2023: 72, 2024: 30. In which year was enrolment highest?', '2023', '2021', '2022', '2024', 'Compare the values.'],
+ ['A school enrolled these students: 2021: 30, 2022: 36, 2023: 24, 2024: 60. By how many did enrolment differ between 2021 and 2024?', '30', '90', '6', '24', 'Subtract.'],
+ ['A school enrolled these students: 2021: 24, 2022: 36, 2023: 30, 2024: 60. In which year was enrolment highest?', '2024', '2021', '2022', '2023', 'Compare the values.'],
+ ['A school enrolled these students: 2021: 24, 2022: 36, 2023: 60, 2024: 30. What was the average per year?', '37.5', '150', '50', '36', 'Total ÷ 4.'],
+ ['All oranges are fruits. No fruits are stones. Which must be true?', 'No oranges are stones.', 'Some oranges are stones.', 'All stones are oranges.', 'All fruits are oranges.', 'Oranges are inside a group that excludes stones.'],
+ ['A school enrolled these students: 2021: 72, 2022: 30, 2023: 40, 2024: 50. In which year was enrolment highest?', '2021', '2022', '2023', '2024', 'Compare the values.'],
+ ['A school enrolled these students: 2021: 36, 2022: 24, 2023: 60, 2024: 30. By how many did enrolment differ between 2021 and 2024?', '6', '66', '24', '7', 'Subtract.'],
+ ['A school enrolled these students: 2021: 72, 2022: 30, 2023: 20, 2024: 45. By how many did enrolment differ between 2021 and 2024?', '27', '117', '52', '15', 'Subtract.'],
+ ['A school enrolled these students: 2021: 24, 2022: 36, 2023: 30, 2024: 60. By how many did enrolment differ between 2021 and 2024?', '36', '84', '6', '24', 'Subtract.']]);
+
+ESI.unit(12, 'history', 'Human origins and the ancient world',
+`- History studies the human past using written, oral and material sources.
+- Early fossils such as Lucy were found in Ethiopia.
+- Farming led to settled life and the first civilizations.`,
+[['A person who studies and writes history is a', 'historian', 'geologist', 'biologist', 'surveyor', 'Answer: historian'],
+ ['Which is a material source?', 'a coin', 'a song only', 'a rumour', 'a modern opinion', 'Answer: a coin'],
+ ['Lucy was discovered in the year', '1974', '1896', '1941', '2001', 'Answer: 1974'],
+ ['The first civilizations grew mainly in', 'river valleys', 'polar regions', 'mountain tops only', 'open oceans', 'Answer: river valleys'],
+ ['Which river was central to ancient Egypt?', 'Nile', 'Danube', 'Amazon', 'Volga', 'Answer: Nile'],
+ ['The Sumerians lived in', 'Mesopotamia', 'Italy', 'Mexico', 'China', 'Answer: Mesopotamia'],
+ ['A polis was a', 'Greek city-state', 'Roman coin', 'Egyptian tomb', 'Chinese wall', 'Answer: Greek city-state'],
+ ['Rome was first ruled by an emperor under', 'Augustus', 'Romulus only', 'Hannibal', 'Pericles', 'Answer: Augustus'],
+ ['The Indus valley is mainly in present-day', 'Pakistan and India', 'Peru', 'Nigeria', 'France', 'Answer: Pakistan and India'],
+ ['Iron working in ancient Africa is linked with', 'Meroe', 'Sparta', 'Babylon', 'Tenochtitlan', 'Answer: Meroe']]);
+
+ESI.unit(12, 'history', 'Ethiopia and the Horn to the 16th century',
+`- Aksum traded through the port of Adulis and minted coins.
+- King Ezana adopted Christianity in the 4th century.
+- The Zagwe built the churches of Lalibela; Yekuno Amlak took power in 1270.
+- Muslim sultanates grew in the Horn.`,
+[['The port of Adulis lay on the', 'Red Sea', 'Atlantic', 'Mediterranean', 'Lake Tana', 'Answer: Red Sea'],
+ ['Aksum is famous for tall stone', 'stelae', 'pyramids of Giza', 'amphitheatres', 'pagodas', 'Answer: stelae'],
+ ['Christianity spread widely in Aksum in the', '4th century', '12th century', '16th century', '19th century', 'Answer: 4th century'],
+ ['The rock-hewn churches are at', 'Lalibela', 'Harar', 'Jimma', 'Awash', 'Answer: Lalibela'],
+ ['The first Hijra brought Muslims to', 'Aksum', 'Rome', 'Baghdad', 'Cordoba', 'Answer: Aksum'],
+ ['The year the Solomonic dynasty was restored is', '1270', '1855', '615', '1529', 'Answer: 1270'],
+ ['Harar became an important centre of', 'Islamic learning and trade', 'Greek theatre', 'steel industry', 'ocean shipping', 'Answer: Islamic learning and trade'],
+ ['The Gadaa system is organised around', 'age sets that take turns in leadership', 'a single king for life', 'a caste of priests only', 'foreign governors', 'Answer: age sets that take turns in leadership'],
+ ['Ge\'ez is today used mainly in', 'church liturgy', 'daily market speech', 'computer code', 'sports', 'Answer: church liturgy'],
+ ['The language family of Oromo is', 'Afro-Asiatic', 'Indo-European', 'Niger-Congo', 'Sino-Tibetan', 'Answer: Afro-Asiatic']]);
+
+ESI.unit(12, 'history', 'Renaissance to revolutions',
+`- The Renaissance and Reformation changed Europe.
+- Voyages of exploration linked the continents.
+- The American and French Revolutions; the unification of Italy and Germany.`,
+[['Leonardo da Vinci is a figure of the', 'Renaissance', 'Cold War', 'Stone Age', 'Zagwe period', 'Answer: Renaissance'],
+ ['The Reformation divided the Western', 'Church', 'Roman army', 'Silk Road', 'calendar only', 'Answer: Church'],
+ ['Exploration led Europeans to reach the Americas in the late', '15th century', '9th century', '19th century', '20th century', 'Answer: 15th century'],
+ ['The slogan "Liberty, Equality, Fraternity" belongs to the', 'French Revolution', 'Meiji Restoration', 'Russian Tsardom', 'Aksumite state', 'Answer: French Revolution'],
+ ['The thirteen colonies broke away from', 'Britain', 'France', 'Spain', 'Portugal', 'Answer: Britain'],
+ ['Germany was unified in', '1871', '1815', '1914', '1945', 'Answer: 1871'],
+ ['The Industrial Revolution moved work from homes to', 'factories', 'farms only', 'temples', 'ships', 'Answer: factories'],
+ ['A country\'s desire to rule other lands is', 'imperialism', 'federalism', 'pacifism', 'feudalism', 'Answer: imperialism'],
+ ['Napoleon was finally defeated at', 'Waterloo', 'Adwa', 'Metemma', 'Verdun', 'Answer: Waterloo'],
+ ['Mercantilism valued', 'gold, silver and a trade surplus', 'no trade at all', 'equal land shares', 'free serfs', 'Answer: gold, silver and a trade surplus']]);
+
+ESI.unit(12, 'history', 'Africa and Ethiopia in the colonial age',
+`- The Berlin Conference (1884–1885) guided the partition of Africa.
+- Africans resisted: Samori Toure, the Maji Maji, the Battle of Adwa.
+- Italy occupied Ethiopia from 1936 to 1941.`,
+[['Europeans divided most of Africa in the late', '19th century', '15th century', '18th century', '21st century', 'Answer: 19th century'],
+ ['The Victory of Adwa was won against', 'Italy', 'Britain', 'France', 'Egypt', 'Answer: Italy'],
+ ['Menelik II\'s wife who played a major role was Empress', 'Taytu', 'Zewditu', 'Menen', 'Seble Wongel', 'Answer: Taytu'],
+ ['The system of taking land and labour for a colonial power is', 'colonialism', 'democracy', 'neutrality', 'diplomacy', 'Answer: colonialism'],
+ ['Which country was never colonised apart from a short occupation?', 'Ethiopia', 'Ghana', 'Angola', 'Algeria', 'Answer: Ethiopia'],
+ ['The Congo Free State was notorious for', 'brutal forced labour', 'free elections', 'universal schooling', 'no taxes', 'Answer: brutal forced labour'],
+ ['The Treaty of Wuchale was signed with', 'Italy', 'Britain', 'Turkey', 'Portugal', 'Answer: Italy'],
+ ['Haile Selassie spoke to the League of Nations in', '1936', '1896', '1963', '1991', 'Answer: 1936'],
+ ['African soldiers and resistance fighters who opposed Italy in 1936–1941 are honoured as', 'Patriots', 'Crusaders', 'Conquistadors', 'Jacobins', 'Answer: Patriots'],
+ ['Colonial borders often', 'split peoples between states', 'followed language lines exactly', 'were set by Africans', 'changed every year', 'Answer: split peoples between states']]);
+
+ESI.unit(12, 'history', 'The 20th century and after',
+`- Two world wars, the League of Nations and the United Nations.
+- The Cold War and African independence.
+- Ethiopia: revolution of 1974, the Derg, and the 1995 federal constitution.`,
+[['The League of Nations was set up after the', 'First World War', 'Second World War', 'Cold War', 'Gulf War', 'Answer: First World War'],
+ ['The Second World War ended in', '1945', '1918', '1953', '1991', 'Answer: 1945'],
+ ['The two superpowers of the Cold War were the USA and the', 'USSR', 'UK', 'China only', 'Germany', 'Answer: USSR'],
+ ['The OAU was founded in the year', '1963', '1945', '1974', '2002', 'Answer: 1963'],
+ ['The Derg came to power after the fall of', 'Haile Selassie I', 'Menelik II', 'Tewodros II', 'Lij Iyasu', 'Answer: Haile Selassie I'],
+ ['"Land to the tiller" was a demand of', 'the Ethiopian student movement', 'the Italian army', 'the Berlin Conference', 'the Crusaders', 'Answer: the Ethiopian student movement'],
+ ['Ethiopia\'s present federal constitution dates from', '1995', '1931', '1955', '1987', 'Answer: 1995'],
+ ['South Africa\'s system of racial separation was', 'apartheid', 'gadaa', 'gult', 'federalism', 'Answer: apartheid'],
+ ['Decolonisation means', 'colonies becoming independent', 'colonies growing larger', 'ending all trade', 'joining one empire', 'Answer: colonies becoming independent'],
+ ['The headquarters of the African Union is in', 'Addis Ababa', 'Geneva', 'Pretoria', 'Dakar', 'Answer: Addis Ababa']]);
+
+ESI.unit(12, 'geography', 'Geography, maps and research',
+`- Contours join places of equal height; close contours mean a steep slope.
+= real distance = map distance × scale
+- Research: problem, hypothesis, data, analysis, conclusion.
+- GIS stores and analyses map data.`,
+[['Which shows direction on a map?', 'a north arrow', 'the title', 'the date of printing', 'the paper size', 'Answer: a north arrow'],
+ ['A map\'s scale tells', 'the ratio of map distance to real distance', 'who drew it', 'its price', 'the weather', 'Answer: the ratio of map distance to real distance'],
+ ['A questionnaire collects', 'primary data', 'contour lines', 'satellite orbits', 'rock samples', 'Answer: primary data'],
+ ['In GIS, a town is often shown as a', 'point', 'contour', 'raster of rainfall', 'legend', 'Answer: point'],
+ ['On a map of scale 1:25,000, two towns are 10 cm apart. What is the real distance?', '2.5 km', '25 km', '0.25 km', '3.5 km', 'Multiply by the scale, then convert cm to km.'],
+ ['On a map of scale 1:250,000, two towns are 5 cm apart. What is the real distance?', '12.5 km', '125 km', '1.25 km', '13.5 km', 'Multiply by the scale, then convert cm to km.'],
+ ['The real distance between two places is 10 km. How far apart are they on a 1:250,000 map?', '4 cm', '40 cm', '0.4 cm', '10 cm', 'Map distance = real distance ÷ scale.'],
+ ['On a map of scale 1:250,000, two towns are 8 cm apart. What is the real distance?', '20 km', '200 km', '2 km', '21 km', 'Multiply by the scale, then convert cm to km.'],
+ ['The real distance between two places is 1.25 km. How far apart are they on a 1:25,000 map?', '5 cm', '50 cm', '0.5 cm', '1.25 cm', 'Map distance = real distance ÷ scale.'],
+ ['On a map of scale 1:100,000, two towns are 10 cm apart. What is the real distance?', '10 km', '100 km', '1 km', '11 km', 'Multiply by the scale, then convert cm to km.']]);
+
+ESI.unit(12, 'geography', 'Physical geography of Africa and Ethiopia',
+`- Africa is mostly plateau; the Rift Valley crosses Ethiopia.
+- The Nile is the longest river.
+- Climate zones: Bereha, Kolla, Weyna Dega, Dega, Wurch.`,
+[['The Abbay is the Ethiopian name of the', 'Blue Nile', 'Awash', 'Omo', 'Baro', 'Answer: Blue Nile'],
+ ['Ethiopia\'s Rift Valley contains a chain of', 'lakes', 'glaciers', 'coral reefs', 'sand seas', 'Answer: lakes'],
+ ['The coolest of these zones is', 'Wurch', 'Kolla', 'Bereha', 'Weyna Dega', 'Answer: Wurch'],
+ ['The Omo River ends in', 'Lake Turkana', 'the Red Sea', 'Lake Tana', 'the Mediterranean', 'Answer: Lake Turkana'],
+ ['A volcano that is active in the Afar region is', 'Erta Ale', 'Kilimanjaro', 'Etna', 'Fuji', 'Answer: Erta Ale'],
+ ['The Equator crosses', 'central Africa', 'southern Europe', 'North America', 'Australia', 'Answer: central Africa'],
+ ['Contour ploughing helps to', 'reduce soil erosion', 'speed run-off', 'remove topsoil', 'dry out rivers', 'Answer: reduce soil erosion'],
+ ['A river\'s beginning is its', 'source', 'mouth', 'delta', 'estuary', 'Answer: source'],
+ ['The Sahel is', 'the semi-arid belt south of the Sahara', 'a mountain in Ethiopia', 'a lake in Kenya', 'a sea', 'Answer: the semi-arid belt south of the Sahara'],
+ ['Most Ethiopian rivers rise in the', 'highlands', 'Danakil', 'coast', 'lowland deserts', 'Answer: highlands']]);
 
 ESI.unit(12, 'geography', 'Population',
-`= Natural increase (%) = (birth rate − death rate) / 10
-(rates are per 1,000 people)
-= Density = population / area
-Migration: push factors drive people away; pull factors attract them.`,
-[['Birth rate 32, death rate 7 per 1,000. Natural increase is', '2.5%', '25%', '3.9%', '0.25%', '(32 − 7) / 10.'],
- ['500,000 people on 2,500 km² give a density of', '200 per km²', '20 per km²', '2,000 per km²', '5 per km²', '500,000 ÷ 2,500.'],
- ['Which is a pull factor?', 'Job opportunities', 'Drought', 'Conflict', 'Flooding', 'It attracts people.'],
- ['Natural increase does not include', 'migration', 'births', 'deaths', 'the death rate', 'Migration is counted separately.']]);
+`= CBR = births ÷ population × 1000
+= natural increase % = (CBR − CDR) ÷ 10
+= dependency ratio = (young + old) ÷ working age × 100
+= doubling time ≈ 70 ÷ growth rate`,
+[['The crude birth rate is 28 per 1000 and the crude death rate 6 per 1000. What is the rate of natural increase in per cent?', '2.2%', '22%', '3.4%', '0.22%', '(CBR − CDR) ÷ 10.'],
+ ['In a year there were 80,000 live births and 4,800 deaths of children under one. What is the infant mortality rate per 1000?', '60', '6', '50/3', '600', 'IMR = infant deaths ÷ live births × 1000.'],
+ ['A region has 50,000 people and a density of 50 per km². What is its area in km²?', '1000', '50000', '10000', '100', 'Area = population ÷ density.'],
+ ['48% of a population is under 15 and 3% is over 64. What is the age dependency ratio per 100 working-age people (1 decimal place)?', '104.1', '51', '49', '98', 'Dependants ÷ working-age × 100.'],
+ ['A population grows at 2.8% a year. Using the rule of 70, in about how many years will it double?', '25 years', '196 years', '250/7 years', '50 years', 'Doubling time ≈ 70 ÷ growth rate.'],
+ ['A town has 420,000 males and 400,000 females. What is the sex ratio (males per 100 females)?', '105', '95.2', '51.2', '20000', 'Males ÷ females × 100.'],
+ ['The crude birth rate is 20 per 1000 and the crude death rate 8 per 1000. What is the rate of natural increase in per cent?', '1.2%', '12%', '2.8%', '0.12%', '(CBR − CDR) ÷ 10.'],
+ ['A region has 80,000 people and a density of 80 per km². What is its area in km²?', '1000', '80000', '10000', '100', 'Area = population ÷ density.'],
+ ['42% of a population is under 15 and 2% is over 64. What is the age dependency ratio per 100 working-age people (1 decimal place)?', '78.6', '44', '56', '75', 'Dependants ÷ working-age × 100.'],
+ ['A population grows at 7% a year. Using the rule of 70, in about how many years will it double?', '10 years', '490 years', '100/7 years', '20 years', 'Doubling time ≈ 70 ÷ growth rate.']]);
+
+ESI.unit(12, 'geography', 'Economy, settlement and transport',
+`- Primary, secondary and tertiary activities.
+- Linear, nucleated and dispersed settlements.
+- Urbanisation is the growing share of people in towns.
+- Regional bodies: IGAD, ECOWAS, SADC, COMESA.`,
+[['Fishing is a', 'primary activity', 'secondary activity', 'tertiary activity', 'government office', 'Answer: primary activity'],
+ ['A textile factory belongs to', 'manufacturing', 'mining', 'farming', 'banking', 'Answer: manufacturing'],
+ ['A compact village with houses close together is', 'nucleated', 'dispersed', 'linear only', 'empty', 'Answer: nucleated'],
+ ['Coffee grown mainly for sale is a', 'cash crop', 'subsistence crop only', 'wild grass', 'fodder', 'Answer: cash crop'],
+ ['Which body includes Ethiopia?', 'IGAD', 'ECOWAS', 'the European Union', 'ASEAN', 'Answer: IGAD'],
+ ['Rail transport is good for', 'heavy goods over long distances', 'crossing oceans', 'door-to-door parcels in villages', 'carrying electricity', 'Answer: heavy goods over long distances'],
+ ['A service job is', 'nursing', 'mining', 'planting', 'weaving cloth', 'Answer: nursing'],
+ ['A pull factor of cities is', 'jobs and services', 'crop failure', 'drought', 'land shortage', 'Answer: jobs and services'],
+ ['Mining of potash or gold is', 'primary', 'secondary', 'tertiary', 'quaternary', 'Answer: primary'],
+ ['Trade between countries is', 'international trade', 'home cooking', 'subsistence', 'census taking', 'Answer: international trade']]);
+
+ESI.unit(12, 'geography', 'Environment and sustainability',
+`- Deforestation and overgrazing cause erosion and desertification.
+- Renewable energy and tree planting help.
+- Sustainable development meets today's needs without harming the future.`,
+[['Which restores forest cover?', 'planting and protecting trees', 'charcoal burning', 'free grazing everywhere', 'burning grassland', 'Answer: planting and protecting trees'],
+ ['Hydropower is energy from', 'moving water', 'coal', 'oil', 'wood', 'Answer: moving water'],
+ ['Desertification is worst where', 'dry land is overused', 'rain falls daily', 'there are dense forests', 'it is very cold', 'Answer: dry land is overused'],
+ ['Waste can be reduced by', 'reusing things', 'burning everything', 'dumping in rivers', 'buying single-use items', 'Answer: reusing things'],
+ ['Endemic species need protection because they', 'live nowhere else', 'are very common', 'harm all crops', 'cannot reproduce', 'Answer: live nowhere else'],
+ ['Climate change in Ethiopia is likely to bring more', 'droughts and floods', 'snow in the lowlands', 'ocean tides', 'earthquakes', 'Answer: droughts and floods'],
+ ['A biosphere reserve aims to', 'protect nature while people use it wisely', 'build factories', 'mine all minerals', 'drain wetlands', 'Answer: protect nature while people use it wisely'],
+ ['Using manure instead of burning it helps', 'keep soil fertile', 'pollute rivers', 'remove nitrogen', 'spread deserts', 'Answer: keep soil fertile'],
+ ['Which gas do trees absorb?', 'carbon dioxide', 'oxygen only', 'helium', 'argon', 'Answer: carbon dioxide'],
+ ['The main cause of highland soil erosion is', 'loss of vegetation on slopes', 'too many terraces', 'cold nights', 'high latitude', 'Answer: loss of vegetation on slopes']]);
 
 ESI.unit(12, 'economics', 'National income and inflation',
 `- GDP: the value of all final goods and services produced in a country in a year.
