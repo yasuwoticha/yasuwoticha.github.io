@@ -58,6 +58,7 @@ ESI.words = {
   contact: ['Contact', 'Nu quunnami'],
   about: ['About us', 'Waa\'ee keenya'], story: ['Our story', 'Seenaa keenya'], timeline: ['Timeline', 'Tartiiba yeroo'],
   founded: ['Founded in July 2025 · Free, taught by volunteers', 'Adoolessa 2025 hundeeffame · Bilisa, tola ooltotaan'],
+  pdfs: ['PDF notes', 'Yaadannoo PDF'], openTg: ['Open in Telegram', 'Telegram irratti bani'],
   videos: ['Videos', 'Viidiyoo'], watch: ['Watch in Telegram', 'Telegram irratti daawwadhu'],
   telegram: ['Join our Telegram group', 'Garee Telegram keenyaatti makami']
 };

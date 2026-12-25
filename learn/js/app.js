@@ -260,10 +260,9 @@
     return head(t('live'), t('liveText')) + (stale ? '<p class="hint">' + t('offline') + '</p>' : '') +
       (classes.length ? newsList(classes, t('join')) : '<p class="empty">' + t('noLive') + '</p>') + telegramButton();
   }
-  function videoList(id) {
-    var list = ESI.videos[id] || [];
-    return list.length ? '<h2>' + t('videos') + '</h2><ul class="stack videos">' + list.map(function (v) {
-      return '<li class="card news"><strong>' + esc(v[1]) + '</strong>' + ext(ESI.videoBase + v[0], '▶ ' + t('watch'), 'small') + '</li>';
+  function postList(list, heading, button, kind) {
+    return (list || []).length ? '<h2>' + heading + '</h2><ul class="stack ' + kind + '">' + list.map(function (v) {
+      return '<li class="card news"><strong>' + esc(v[1]) + '</strong>' + ext(ESI.videoBase + v[0], button, 'small') + '</li>';
     }).join('') + '</ul>' : '';
   }
   function codeHome() {
@@ -280,7 +279,8 @@
     return head(l.title, t('programming') + ' · ' + codeTeacher(id), '#/code') + '<article class="note">' + rich(l.note) + '<h3>' + t('sample') +
       '</h3><pre><code>' + esc(l.sample) + '</code></pre></article>' +
       (web ? '<a class="btn sun" href="#/try/' + id + '">' + t('tryIt') + '</a> ' : '') +
-      '<a class="btn" href="#/codequiz/' + id + '">' + t('practice') + '</a>' + videoList(id);
+      '<a class="btn" href="#/codequiz/' + id + '">' + t('practice') + '</a>' + postList(ESI.videos[id], t('videos'), '▶ ' + t('watch'), 'videos') +
+      postList(ESI.pdfs[id], t('pdfs'), t('openTg'), 'pdfs');
   }
   function tryPage(id) {
     var l = lesson(id || 'html');

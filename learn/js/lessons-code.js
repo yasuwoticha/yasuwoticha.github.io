@@ -113,3 +113,6 @@ ESI.videos = {
   html: [[67, '1. Introduction to HTML'], [68, '2. What is HTML?'], [69, '3. Tags and elements'],
     [70, '4. Setting up the system'], [106, '5. Basic structure']]
 };
+ESI.pdfs = {
+  html: [[104, '10.1 HTML tags'], [105, '11.1 HTML notes']]
+};
