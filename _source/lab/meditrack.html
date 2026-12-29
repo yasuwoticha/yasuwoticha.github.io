@@ -1,0 +1,98 @@
+<div class="purpose"><p><strong>Purpose:</strong> keep a clinic's doctors, patients, medical records and appointments together, for signed-in staff only.</p></div>
+<p>This is a demonstration made for this portfolio, with made-up people. It is not the live system, nothing is sent anywhere, and you should not type a real password.</p>
+<div class="med">
+  <p class="med-title">MediTrack</p>
+  <form id="m-login" class="app-card app-login" autocomplete="off" novalidate>
+    <h3>Staff Sign In</h3>
+    <label class="app-field"><span>Email</span><input type="text" id="m-email" autocomplete="off"></label>
+    <label class="app-field"><span>Password (type anything)</span><input type="password" id="m-pass" autocomplete="new-password"></label>
+    <label class="app-field"><span>One-time code (optional)</span><input type="text" id="m-code" inputmode="numeric" maxlength="6" autocomplete="off"></label>
+    <button type="submit" class="app-btn" id="m-signin">Sign In</button>
+    <p class="app-msg bad" id="m-login-msg" role="status"></p>
+  </form>
+  <div id="m-app" hidden>
+    <nav class="med-nav" aria-label="MediTrack demonstration"><button type="button" id="m-nav-dashboard">Dashboard</button><button type="button" id="m-nav-patients">Patients</button><button type="button" id="m-nav-doctors">Doctors</button><button type="button" id="m-nav-records">Medical Records</button><button type="button" id="m-nav-appointments">Appointments</button></nav>
+    <p class="med-user">System Administrator (ADMIN) <button type="button" id="m-logout">Logout</button></p>
+    <div id="m-page-records">
+<form id="m-doctor" class="app-card" autocomplete="off" novalidate>
+<h3>Register Doctor</h3>
+<label class="app-field"><span>Doctor ID (DOC-NNN)</span><input type="text" id="m-doc-id" autocomplete="off" placeholder="DOC-001"></label>
+<label class="app-field"><span>Full Name</span><input type="text" id="m-doc-name" autocomplete="off"></label>
+<label class="app-field"><span>Department</span><select id="m-doc-dept"><option>Internal Medicine</option><option>Cardiology</option><option>Pediatrics</option><option>Surgery</option></select></label>
+<label class="app-field"><span>Phone Number</span><input type="text" id="m-doc-phone" autocomplete="off"></label>
+<button type="submit" class="app-btn" id="m-doctor-save">Register Doctor</button>
+<p class="app-msg" id="m-doctor-msg" role="status"></p>
+</form>
+<form id="m-patient" class="app-card" autocomplete="off" novalidate>
+<h3>Register Patient</h3>
+<label class="app-field"><span>Patient ID (TG-YYYY-NNN)</span><input type="text" id="m-pat-id" autocomplete="off" placeholder="TG-2026-001"></label>
+<label class="app-field"><span>Full Name</span><input type="text" id="m-pat-name" autocomplete="off"></label>
+<label class="app-field"><span>Age</span><input type="text" id="m-pat-age" autocomplete="off"></label>
+<label class="app-field"><span>Gender</span><select id="m-pat-gender"><option>Male</option><option>Female</option></select></label>
+<label class="app-field"><span>Phone Number</span><input type="text" id="m-pat-phone" autocomplete="off"></label>
+<button type="submit" class="app-btn" id="m-patient-save">Register Patient</button>
+<p class="app-msg" id="m-patient-msg" role="status"></p>
+</form>
+<form id="m-record" class="app-card" autocomplete="off" novalidate>
+<h3>Create Medical Record</h3>
+<label class="app-field"><span>Record ID (MR-YYYY-DIAG-NNN)</span><input type="text" id="m-rec-id" autocomplete="off" placeholder="MR-2026-CAR-001"></label>
+<label class="app-field"><span>Date (YYYY-MM-DD)</span><input type="date" id="m-rec-date" autocomplete="off"></label>
+<label class="app-field"><span>Patient ID</span><input type="text" id="m-rec-patient" autocomplete="off" placeholder="TG-2026-001"></label>
+<label class="app-field"><span>Doctor ID</span><input type="text" id="m-rec-doctor" autocomplete="off" placeholder="DOC-001"></label>
+<label class="app-field"><span>Diagnosis</span><input type="text" id="m-rec-diag" autocomplete="off"></label>
+<label class="app-field"><span>Treatment</span><input type="text" id="m-rec-treat" autocomplete="off"></label>
+<button type="submit" class="app-btn" id="m-record-save">Save Record</button>
+<p class="app-msg" id="m-record-msg" role="status"></p>
+</form>
+<div class="app-card">
+<h3>Registered Doctors</h3>
+<div class="app-search"><input type="text" id="m-search" aria-label="Search Doctor ID" placeholder="Search Doctor ID (e.g., DOC-001)" autocomplete="off"><button type="button" class="app-btn" id="m-search-go">Search</button></div>
+<div class="app-table"><table><thead><tr><th>ID</th><th>Name</th><th>Department</th><th>Phone</th></tr></thead><tbody id="m-doctor-rows"></tbody></table></div>
+</div>
+<div class="app-card">
+<h3>Medical Records</h3>
+<div class="app-table"><table><thead><tr><th>ID</th><th>Date</th><th>Patient</th><th>Doctor</th><th>Diagnosis</th><th>Treatment</th></tr></thead><tbody id="m-record-rows"></tbody></table></div>
+</div>
+    </div>
+    <div id="m-page-dashboard" class="med-stats" hidden><div class="app-card stat"><strong id="m-n-patients">0</strong><span>Patients</span></div><div class="app-card stat"><strong id="m-n-doctors">0</strong><span>Doctors</span></div><div class="app-card stat"><strong id="m-n-records">0</strong><span>Medical records</span></div><div class="app-card stat"><strong id="m-n-appts">0</strong><span>Booked appointments</span></div></div>
+    <div id="m-page-patients" hidden>
+<div class="app-card">
+<h3>Registered Patients</h3>
+<div class="app-table"><table><thead><tr><th>ID</th><th>Name</th><th>Age</th><th>Gender</th><th>Phone</th></tr></thead><tbody id="m-patient-rows"></tbody></table></div>
+</div>
+    </div>
+    <div id="m-page-doctors" hidden>
+<div class="app-card">
+<h3>Doctors, sorted by name</h3>
+<div class="app-table"><table><thead><tr><th>ID</th><th>Name</th><th>Department</th><th>Phone</th></tr></thead><tbody id="m-doctor-sorted"></tbody></table></div>
+</div>
+    </div>
+    <div id="m-page-appointments" hidden>
+<form id="m-appt" class="app-card" autocomplete="off" novalidate>
+<h3>Book Appointment</h3>
+<label class="app-field"><span>Doctor ID</span><input type="text" id="m-appt-doctor" autocomplete="off" placeholder="DOC-001"></label>
+<label class="app-field"><span>Patient ID</span><input type="text" id="m-appt-patient" autocomplete="off" placeholder="TG-2026-001"></label>
+<label class="app-field"><span>Time</span><select id="m-appt-time"><option>Mon 09:00</option><option>Mon 10:00</option><option>Tue 09:00</option></select></label>
+<button type="submit" class="app-btn" id="m-appt-save">Book Appointment</button>
+<p class="app-msg" id="m-appt-msg" role="status"></p>
+</form>
+<div class="app-card">
+<h3>Appointments</h3>
+<div class="app-table"><table><thead><tr><th>Doctor</th><th>Patient</th><th>Time</th><th>Status</th><th></th></tr></thead><tbody id="m-appt-rows"></tbody></table></div>
+</div>
+    </div>
+  </div>
+</div>
+<p class="note">The Medical Records screen follows the real MediTrack app. The other screens are simplified from the team's design.</p>
+
+<h2>How the Java code is organised</h2>
+<ul>
+  <li><strong>PlatformApplication</strong> starts the web application; the code is split into domain, service and web packages.</li>
+  <li><strong>Doctor, Patient, Appointment and MedicalRecord</strong> hold the data in private fields.</li>
+  <li><strong>A manager class for each</strong> keeps a list and searches it; DoctorManager also sorts doctors by name.</li>
+  <li><strong>AppointmentManager</strong> throws an error if a doctor's time slot is already taken.</li>
+  <li><strong>HospitalSystem</strong> joins the managers, and <strong>PageController</strong> sends their results to the web pages.</li>
+</ul>
+<p>In the team's project, I wrote <code>MedicalRecord.java</code> and <code>MedicalRecordManager.java</code>, which create and retrieve records and check that they are valid.</p>
+<h2>What is simplified</h2>
+<p>This browser copy keeps everything in the page and forgets it when you leave. It has no database, encryption or real accounts, and its checks are an illustration.</p>

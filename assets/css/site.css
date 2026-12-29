@@ -497,3 +497,7 @@ code { font: 500 .9em var(--mono); background: var(--sand); border-radius: 5px; 
 .entries p { margin: 0; color: var(--ink-2); }
 .facts dd { font-size: 1.5rem; }
 .awards .mark { overflow-wrap: anywhere; }
+
+/* The aircraft scene: the whole model, above the caption. */
+.scene-poster .backdrop { filter: blur(22px) brightness(.55); transform: scale(1.15); }
+.scene-poster .picture { bottom: auto; top: 3%; height: 62%; object-fit: contain; }

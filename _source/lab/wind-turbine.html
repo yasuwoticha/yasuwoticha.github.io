@@ -1,0 +1,42 @@
+<div class="purpose"><p><strong>Purpose:</strong> decide whether a small turbine is worth building at a highland site 2,355 m up, using its monthly wind speeds and honest losses.</p></div>
+<div class="bench">
+  <div class="panel">
+    <label class="ctl"><span>Season</span><select id="month">
+      <option value="-1">Yearly average</option>
+      <option value="0">January</option><option value="1">February</option><option value="2">March</option>
+      <option value="3">April</option><option value="4">May</option><option value="5">June</option>
+      <option value="6">July</option><option value="7">August</option><option value="8">September</option>
+      <option value="9">October</option><option value="10">November</option><option value="11">December</option>
+    </select></label>
+    <label class="ctl"><span>Tower height <output id="height-out"></output></span><input type="range" id="height" min="5" max="24" step="0.1" value="7.2"></label>
+    <label class="ctl"><span>Blade radius <output id="radius-out"></output></span><input type="range" id="radius" min="1" max="5" step="0.1" value="3.6"></label>
+    <label class="ctl"><span>Rotor efficiency (Cp, at most 0.59) <output id="cp-out"></output></span><input type="range" id="cp" min="0.15" max="0.5" step="0.01" value="0.4"></label>
+    <label class="ctl"><span>Generator and wiring <output id="eff-out"></output></span><input type="range" id="eff" min="50" max="100" step="1" value="80"></label>
+    <label class="ctl"><span>Air density <output id="rho-out"></output></span><input type="range" id="rho" min="0.8" max="1.23" step="0.01" value="0.96"></label>
+    <label class="ctl"><span>Generator size <output id="rated-out"></output></span><input type="range" id="rated" min="0.3" max="5" step="0.1" value="1.5"></label>
+    <label class="ctl"><span>Starts turning at <output id="cutin-out"></output></span><input type="range" id="cutin" min="1.5" max="4" step="0.1" value="2.5"></label>
+    <label class="ctl"><span>One home uses <output id="home-out"></output></span><input type="range" id="home" min="0.5" max="10" step="0.5" value="2"></label>
+  </div>
+  <div class="screens">
+    <figure class="panel"><figcaption>Turbine drawn to scale</figcaption><canvas id="wind-view" class="tall" role="img" aria-label="Wind turbine drawn to scale"></canvas></figure>
+    <dl class="readouts">
+      <div><dt>Mean wind at hub</dt><dd id="r-wind">-</dd></div>
+      <div><dt>Energy per day</dt><dd id="r-energy">-</dd></div>
+      <div><dt>If the wind never varied</dt><dd id="r-steady">-</dd></div>
+      <div><dt>Power at mean wind</dt><dd id="r-power">-</dd></div>
+      <div><dt>Homes supplied</dt><dd id="r-homes">-</dd></div>
+    </dl>
+    <div class="pair">
+      <figure class="panel"><figcaption>Power curve and wind spread</figcaption><canvas id="wind-curve" role="img" aria-label="Power against wind speed"></canvas></figure>
+      <figure class="panel"><figcaption>kWh per day, month by month</figcaption><canvas id="wind-months" role="img" aria-label="Daily energy for each month"></canvas></figure>
+    </div>
+  </div>
+</div>
+
+<h2>How it works</h2>
+<p class="eq">Power P = ½ · ρ · πR² · v³ · Cp · η<br>Wind at height h: v = v(7.2 m) · (h / 7.2)^0.14<br>Daily energy = 24 h × Σ P(v) · f(v), f = Rayleigh (Weibull, shape 2)</p>
+<p>Power grows with the cube of wind speed, so gusty hours give much more than calm ones. Using only the mean speed can badly mislead, which is why both numbers are shown.</p>
+
+<h2>What is simplified</h2>
+<p>The wind spread around each monthly mean is assumed, not measured. Turbulence, nearby buildings, battery losses and cost are left out. A real project needs a year of measurements on the spot.</p>
+<p class="credit">The site figures come from a team project; the model on this page is rebuilt and extends it.</p>

@@ -5,18 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Computer simulations — Yasin Woticha Nure</title>
-<meta name="description" content="Python and browser models of waves, levitation, energy and water.">
+<title>Engineering Lab — Yasin Woticha Nure</title>
+<meta name="description" content="Interactive browser models of levitation, wind power, earthquakes and an assisted wheelbarrow.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Yasin Woticha Nure">
-<meta property="og:title" content="Computer simulations — Yasin Woticha Nure">
-<meta property="og:description" content="Python and browser models of waves, levitation, energy and water.">
+<meta property="og:title" content="Engineering Lab — Yasin Woticha Nure">
+<meta property="og:description" content="Interactive browser models of levitation, wind power, earthquakes and an assisted wheelbarrow.">
 <meta name="theme-color" content="#072a30">
 <link rel="icon" href="/assets/favicon.svg?v=75829f8a" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/touch-icon.png?v=aa02aa8f">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
-<link rel="stylesheet" href="/assets/css/site.css?v=8a4937f0">
+<link rel="stylesheet" href="/assets/css/site.css?v=a1bfb58c">
 <script src="/assets/js/theme.js?v=f49b8c5e"></script>
 <link rel="canonical" href="https://yasuwoticha.github.io/projects/simulations/">
 <meta property="og:url" content="https://yasuwoticha.github.io/projects/simulations/">
@@ -33,32 +33,37 @@
       <button type="button" class="tool theme-btn" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3.5 a8.5 8.5 0 0 1 0 17 Z" fill="currentColor"/></svg></button>
       <button type="button" class="tool menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
     </div>
-    <nav id="nav" aria-label="Main"><ul><li><a href="/">Home</a></li><li><a href="/story/">Story</a></li><li><a href="/projects/" aria-current="page">Projects</a></li><li><a href="/experience/">Experience</a></li><li><a href="/awards/">Awards</a></li><li><a href="/contact/">Contact</a></li></ul></nav>
+    <nav id="nav" aria-label="Main"><ul><li><a href="/">Home</a></li><li><a href="/story/">Story</a></li><li><a href="/projects/" aria-current="page">Projects</a></li><li><a href="/lab/">Lab</a></li><li><a href="/experience/">Experience</a></li><li><a href="/awards/">Awards</a></li><li><a href="/contact/">Contact</a></li></ul></nav>
   </div>
   <div class="progress" aria-hidden="true"></div>
 </header>
 <main id="main">
 <article>
   <header class="case-head"><div class="wrap">
-    <p class="kicker"><a href="/projects/">Projects</a> / Simulation</p><h1>Computer simulations</h1><p class="lede">Python and browser models of waves, levitation, energy and water.</p><ul class="chips"><li>Python</li><li>JavaScript</li><li>Numerical methods</li></ul>
+    <p class="kicker"><a href="/projects/">Projects</a> / Simulation</p><h1>Engineering Lab</h1><p class="lede">Interactive browser models of levitation, wind power, earthquakes and an assisted wheelbarrow.</p><ul class="chips"><li>Python</li><li>JavaScript</li><li>Control</li><li>Numerical methods</li></ul>
   </div></header>
-  <figure class="wrap case-cover"><img src="/assets/img/cover-simulations.svg?v=917b4237" alt="Waveforms on a dark grid" width="1600" height="1000"></figure>
+  <figure class="wrap case-cover"><img src="/assets/img/work/maglev.jpg?v=732f8291" alt="My magnetic levitation simulation" width="1600" height="1000"></figure>
   
   <div class="prose body">
-<h2>Waves and motion</h2>
+<p><a class="button accent" href="/lab/">Open the Engineering Lab</a></p>
+<h2>Why it exists</h2>
+<p>Many students meet levitation, wind power or earthquakes only as formulas on a page. Each model in the Lab states its purpose, shows its equations and says what it leaves out.</p>
+<h2>In the Lab</h2>
+<ul>
+<li><a href="/lab/maglev/">Magnetic levitation</a>: why a magnet needs feedback control to hold a steady gap.</li>
+<li><a href="/lab/wind-turbine/">Wind micro-turbine</a>: how much electricity a highland site can really give.</li>
+<li><a href="/lab/seismograph/">Find the earthquake</a>: how seismologists locate a source.</li>
+<li><a href="/lab/wheelbarrow/">Assisted wheelbarrow</a>: drive force, battery, tipping and unloading.</li>
+</ul>
+<h2>Other models</h2>
 <ul>
 <li><strong>Seismic activity:</strong> a Python model of how waves travel and how the shock spreads.</li>
-<li><strong>Magnetic levitation:</strong> an interactive simulation that runs in a web browser.</li>
 <li><strong>Differential equations:</strong> a fourth-order Runge-Kutta solver.</li>
-</ul>
-<h2>Energy and water</h2>
-<ul>
-<li>A scenario model of wind turbine output.</li>
 <li>A model of solar Stirling engine thermal efficiency.</li>
 <li>A model of irrigation using seasonal river flow.</li>
 </ul>
 </div>
-  <nav class="next" aria-label="Next project"><a class="wrap" href="/projects/web-applications/"><span class="kicker">Next project</span><span class="next-title">Database-driven web applications <span aria-hidden="true">&rarr;</span></span></a></nav>
+  <nav class="next" aria-label="Next project"><a class="wrap" href="/projects/electric-wheelbarrow/"><span class="kicker">Next project</span><span class="next-title">Assisted wheelbarrow <span aria-hidden="true">&rarr;</span></span></a></nav>
 </article>
 </main>
 <footer class="site-foot">

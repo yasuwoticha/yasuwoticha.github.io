@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Find the earthquake — Yasin Woticha Nure</title>
+<meta name="description" content="Two waves leave together and arrive apart. The gap between them tells you how far away the earthquake was.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Yasin Woticha Nure">
+<meta property="og:title" content="Find the earthquake — Yasin Woticha Nure">
+<meta property="og:description" content="Two waves leave together and arrive apart. The gap between them tells you how far away the earthquake was.">
+<meta name="theme-color" content="#072a30">
+<link rel="icon" href="/assets/favicon.svg?v=75829f8a" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/touch-icon.png?v=aa02aa8f">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="/assets/css/site.css?v=a1bfb58c">
+<script src="/assets/js/theme.js?v=f49b8c5e"></script>
+<link rel="canonical" href="https://yasuwoticha.github.io/lab/seismograph/">
+<meta property="og:url" content="https://yasuwoticha.github.io/lab/seismograph/">
+<meta property="og:image" content="https://yasuwoticha.github.io/assets/img/social-card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/css/lab.css?v=792a10d6">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="/"><span class="monogram" aria-hidden="true">YN</span><span>Yasin Woticha Nure</span></a>
+    <div class="head-tools">
+      <a class="resume-btn" href="/resume/">Résumé</a>
+      <button type="button" class="tool theme-btn" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3.5 a8.5 8.5 0 0 1 0 17 Z" fill="currentColor"/></svg></button>
+      <button type="button" class="tool menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    </div>
+    <nav id="nav" aria-label="Main"><ul><li><a href="/">Home</a></li><li><a href="/story/">Story</a></li><li><a href="/projects/">Projects</a></li><li><a href="/lab/" aria-current="page">Lab</a></li><li><a href="/experience/">Experience</a></li><li><a href="/awards/">Awards</a></li><li><a href="/contact/">Contact</a></li></ul></nav>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+</header>
+<main id="main">
+<header class="case-head lab-head"><div class="wrap"><p class="kicker"><a href="/lab/">Engineering Lab</a> / Earth science</p><h1>Find the earthquake</h1><p class="lede">Two waves leave together and arrive apart. The gap between them tells you how far away the earthquake was.</p></div></header>
+<div class="wrap lab">
+<div class="purpose"><p><strong>Purpose:</strong> practise how an earthquake is located. This matters in Ethiopia, where the Main Ethiopian Rift runs through much of the country, including Oromia.</p></div>
+<p>On each station, click where the first wave (P) begins, then where the stronger second wave (S) begins. Three distances give three circles, and they meet near the epicentre.</p>
+<div class="bench">
+  <div class="panel">
+    <label class="ctl"><span>Magnitude <output id="magnitude-out"></output></span><input type="range" id="magnitude" min="4" max="7" step="0.1" value="5.5"></label>
+    <label class="ctl"><span>Background noise <output id="noise-out"></output></span><input type="range" id="noise" min="0" max="0.6" step="0.02" value="0.08"></label>
+    <button type="button" class="button accent" id="new-quake">New earthquake</button>
+    <button type="button" class="button ghost" id="auto">Pick for me</button>
+    <button type="button" class="button ghost" id="answer">Show answer</button>
+    <dl class="readouts"><div><dt>Result</dt><dd id="r-answer">-</dd></div></dl>
+  </div>
+  <figure class="panel"><figcaption>Map: triangles are stations</figcaption><canvas id="seis-map" class="tall" role="img" aria-label="Map of three stations and distance circles"></canvas></figure>
+</div>
+<h2>Records</h2>
+<div class="station panel"><p><strong>Station A</strong><span id="d-A"></span></p><canvas id="trace-A" class="short" role="img" aria-label="Record at station A"></canvas></div>
+<div class="station panel"><p><strong>Station B</strong><span id="d-B"></span></p><canvas id="trace-B" class="short" role="img" aria-label="Record at station B"></canvas></div>
+<div class="station panel"><p><strong>Station C</strong><span id="d-C"></span></p><canvas id="trace-C" class="short" role="img" aria-label="Record at station C"></canvas></div>
+
+<h2>How it works</h2>
+<p class="eq">P wave 6.0 km/s, S wave 3.5 km/s, surface waves 3.0 km/s<br>Distance = (time of S − time of P) / (1/3.5 − 1/6.0) ≈ 8.4 km for each second</p>
+
+<h2>What is simplified</h2>
+<p>The records are generated, not measured. The earthquake is taken to be at the surface and the ground the same everywhere, so wave speeds are constant.</p>
+<p class="credit">Started from a team seismograph project; this version is rebuilt around locating the source.</p>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <h2>Want to learn, teach or build together?</h2>
+    <p><a class="button accent" href="/contact/">Get in touch</a></p>
+  </div>
+  <div class="wrap foot-row">
+    <p>Yasin Woticha Nure &middot; Oromia, Ethiopia</p>
+    <ul><li><a href="mailto:yasin.w.nure@gmail.com">yasin.w.nure@gmail.com</a></li><li><a href="https://t.me/Yaasssee">Telegram @Yaasssee</a></li><li><a href="/resume/">Résumé</a></li></ul>
+  </div>
+</footer>
+<script src="/assets/js/site.js?v=192cfe57" defer></script>
+<script src="/assets/js/lab/common.js?v=ebba88e0" defer></script>
+<script src="/assets/js/lab/seismo.js?v=d70371a4" defer></script>
+<script src="/assets/js/lab/tours.js?v=318e3221" defer></script>
+<script src="/assets/js/lab/tour.js?v=bec5a9bd" defer></script>
+</body>
+</html>

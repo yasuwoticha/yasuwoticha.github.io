@@ -15,6 +15,7 @@ Do not edit the `.html` files directly: the next build overwrites them.
 | Name, email, Telegram, tagline | `SITE` |
 | Your photo | copy it to `assets/img/`, then set `SITE["portrait"]` to its file name |
 | Projects | `PROJECTS` |
+| Engineering Lab | `LAB`, page text in `_source/lab/`, code in `assets/js/lab/` |
 | Awards and examinations | `RECOGNITION` |
 | Certificates | `CERTIFICATES` |
 | Experience | `EXPERIENCE` |
@@ -31,16 +32,9 @@ The form prepares a message in the visitor's own email app or Telegram. The site
 
 ## Pictures
 
-The photographs in `assets/img/photo/` are free-licence stock pictures from unsplash.com, not photographs of
-Yasin's own work. Replace them with real pictures when you have them.
-
-- code: Mohammad Rahmani
-- laptop: Caspar Camille Rubin
-- chalk: Vitaly Gariev
-- desk: Yen Vu
-- phone: freestocks
-- notes: Rishi
-- the network background (`hero-*.webp`): Alina Grubnyak
+Pictures in `assets/img/models/` are photos of Yasin's own models. Pictures in `assets/img/work/` are
+screenshots of this site's Lab pages and of the learning site, plus a widened copy of the aircraft photo.
+The one stock picture left is the abstract network background (`hero-*.webp`), by Alina Grubnyak on unsplash.com.
 
 ## The learning platform (`learn/`)
 

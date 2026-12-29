@@ -133,7 +133,7 @@ def footer(path):
 </footer>""" % (invite, e(c.SITE["name"]), e(c.SITE["location"]), "".join("<li>%s</li>" % x for x in links))
 
 
-def write(path, title, body, desc=None, file=None):
+def write(path, title, body, desc=None, file=None, styles=(), scripts=()):
     html = """<!doctype html>
 <html lang="en">
 <head>
@@ -149,7 +149,11 @@ def write(path, title, body, desc=None, file=None):
 <script src="%s" defer></script>
 </body>
 </html>
-""" % (head(path, title, desc or c.SITE["description"]), header(path), body, footer(path), asset("js/site.js"))
+""" % (head(path, title, desc or c.SITE["description"])
+       + "".join('\n<link rel="stylesheet" href="%s">' % asset(s) for s in styles),
+       header(path), body, footer(path), asset("js/site.js"))
+    for s in scripts:
+        html = html.replace("</body>", '<script src="%s" defer></script>\n</body>' % asset(s))
     target = ROOT / (file or (path.strip("/") + "/index.html").lstrip("/"))
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(html, encoding="utf-8", newline="\n")
@@ -193,12 +197,16 @@ def film():
             media = ('<img class="backdrop zoom" src="%s" alt="" loading="lazy">'
                      '<img class="face" src="%s" alt="%s" width="400" height="400" loading="lazy">'
                      % (img("hero-1920.webp"), portrait(), e(s["alt"])))
+        elif kind == "poster":
+            media = ('<img class="backdrop" src="%s" alt="" loading="lazy">'
+                     '<img class="picture" src="%s" alt="%s" width="576" height="432" loading="lazy">'
+                     % (img(s["back"]), img(s["image"]), e(s["alt"])))
         else:
             media = ('<img class="picture zoom" src="%s" alt="%s" width="1600" height="900" loading="lazy">'
                      % (img(s["image"]), e(s["alt"])))
         if kind == "signal":
             media += '<span class="rings" aria-hidden="true"><i></i><i></i><i></i></span>'
-        css = "photo" if kind == "poster" else kind
+        css = "photo scene-poster" if kind == "poster" else kind
         scenes.append('<div class="scene scene-%s">%s<div class="caption"><h2>%s</h2><p>%s</p></div></div>'
                       % (css, media, e(s["title"]), e(s["text"])))
     dots = "".join('<li><button type="button" aria-label="Scene %d"></button></li>' % (i + 1)
@@ -222,11 +230,11 @@ def path_section():
     <p class="kicker">How my projects start</p>
     <h2 id="path-title">From a problem to something that works</h2>
     <div class="path">
-      <figure class="source"><img src="%s" alt="Handwritten mathematics with a pencil" width="600" height="800" loading="lazy"><span class="ping" aria-hidden="true"></span><figcaption>It starts with a question</figcaption></figure>
+      <figure class="source"><img src="%s" alt="A blue model helicopter I built" width="600" height="800" loading="lazy"><span class="ping" aria-hidden="true"></span><figcaption>It starts with a question</figcaption></figure>
       <ol class="branches">%s</ol>
     </div>
   </div>
-</section>""" % (img("photo/notes.webp"), rows)
+</section>""" % (img("models/helicopter.webp"), rows)
 
 
 def experience():
@@ -359,7 +367,7 @@ def story():
 
 def projects():
     body = banner("Projects", "Things I have built", "Software, simulations, machines and a learning network.",
-                  "photo/laptop.webp")
+                  "work/maglev.jpg")
     body += '<section class="wrap block">%s</section>' % cases(filters=True)
     write("/projects/", "Projects", body, "Projects by %s: software, simulations, prototypes and community work."
           % c.SITE["name"])
@@ -389,14 +397,14 @@ def experience_page():
         '<li class="tone-%s"><p class="tag">%s</p><h3>%s</h3><p>%s</p></li>'
         % (mosaic_tones[i % len(mosaic_tones)], e(x["role"]), e(x["place"]), e(x["period"]))
         for i, x in enumerate(c.EXPERIENCE))
-    body = banner("Experience", "Experience and leadership", "Opening doors for other students.", "photo/chalk.webp")
+    body = banner("Experience", "Experience and leadership", "Opening doors for other students.", "work/esi-home.jpg")
     body += '<section class="wrap block">%s</section>' % experience()
     body += '<section class="wrap block"><h2>All roles</h2><ul class="mosaic wide">%s</ul></section>' % roles
     write("/experience/", "Experience", body)
 
 
 def awards_page():
-    body = banner("Awards", "Recognition", "Awards, examinations and certificates.", "photo/desk.webp")
+    body = banner("Awards", "Recognition", "Awards, examinations and certificates.", "work/aircraft-wide.jpg")
     for group, items in c.RECOGNITION:
         body += '<section class="wrap block tight"><h2>%s</h2>%s</section>' % (e(group), awards(items))
     rows = "".join('<li><span class="when">Certificate</span><div><h3>%s</h3><p>%s</p></div></li>'
@@ -451,7 +459,7 @@ def contact():
     links = "".join(contact_links())
     topics = "".join("<option>%s</option>" % e(x) for x in c.WELCOME)
     body = banner("Contact", "Let's talk", "Teaching, software or mentorship: I would like to hear from you.",
-                  "photo/phone.webp")
+                  "work/esi-home.jpg")
     telegram = c.SITE["telegram"]
     send = ('<button type="button" class="button accent" data-telegram="%s" disabled>Send on Telegram</button>'
             % e(telegram)) if telegram else ""
@@ -490,6 +498,16 @@ def contact():
     write("/contact/", "Contact", body)
 
 
+def lab():
+    for name, path, title, category, lede, script in c.LAB:
+        kicker = "Engineering Lab" if not category else '<a href="%s">Engineering Lab</a> / %s' % (url("/lab/"), e(category))
+        inner = (HERE / "lab" / (name + ".html")).read_text(encoding="utf-8")
+        body = ('<header class="case-head lab-head"><div class="wrap"><p class="kicker">%s</p><h1>%s</h1>'
+                '<p class="lede">%s</p></div></header>\n<div class="wrap lab">\n%s</div>') % (kicker, e(title), e(lede), inner)
+        write(path, title, body, lede, styles=["css/lab.css"],
+              scripts=["js/lab/common.js", "js/lab/%s.js" % script, "js/lab/tours.js", "js/lab/tour.js"] if script else [])
+
+
 def extras():
     body = ('<header class="page-head art-head"><div class="wrap"><p class="kicker">404</p>'
             '<h1>There is no page here.</h1><p class="lede">The address may have changed.</p></div></header>'
@@ -499,7 +517,7 @@ def extras():
     robots = "User-agent: *\nAllow: /\n"
     sitemap = ROOT / "sitemap.xml"
     if c.SITE["url"]:
-        pages = [t for _, t in c.NAV] + ["/resume/", "/learn/"] + [project_url(p) for p in c.PROJECTS]
+        pages = [t for _, t in c.NAV] + ["/resume/", "/learn/"] + [x[1] for x in c.LAB[1:]] + [project_url(p) for p in c.PROJECTS]
         sitemap.write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
                            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                            + "".join("  <url><loc>%s</loc></url>\n" % e(absolute(p)) for p in pages)
@@ -514,6 +532,7 @@ if __name__ == "__main__":
     home()
     story()
     projects()
+    lab()
     experience_page()
     awards_page()
     resume()

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="Diagram: browser, PHP server and MySQL database">
+<rect width="1600" height="900" fill="#072a30"/>
+<g fill="none" stroke="#6fd6c2" stroke-width="10" stroke-linejoin="round"><rect x="150" y="310" width="330" height="280" rx="24"/><path d="M150 390h330"/><rect x="635" y="310" width="330" height="280" rx="24"/><ellipse cx="1285" cy="340" rx="165" ry="55"/><path d="M1120 340v220c0 30 74 55 165 55s165-25 165-55V340M1120 450c0 30 74 55 165 55s165-25 165-55"/></g>
+<path d="M500 450h115M985 450h115" stroke="#f4c152" stroke-width="10" stroke-dasharray="22 14"/>
+<g font-family="Segoe UI, Arial, sans-serif" font-size="46" font-weight="600" fill="#ffffff" text-anchor="middle"><text x="315" y="710">Browser</text><text x="800" y="710">PHP server</text><text x="1285" y="710">MySQL</text></g>
+</svg>

@@ -1,0 +1,48 @@
+<div class="purpose"><p><strong>Purpose:</strong> let one person move 100 kg of soil up a 10 % slope with a light guiding push, turn in a tight space, and empty the tray without lifting the barrow.</p></div>
+<div class="bench">
+  <div class="panel">
+    <label class="ctl"><span>Load of soil <output id="load-out"></output></span><input type="range" id="load" min="0" max="100" step="10" value="100"></label>
+    <label class="ctl"><span>Uphill slope <output id="grade-out"></output></span><input type="range" id="grade" min="0" max="15" step="1" value="10"></label>
+    <label class="ctl"><span>Ground</span><select id="ground"><option value="0.015">Concrete</option><option value="0.05" selected>Compacted soil</option><option value="0.1">Rough ground</option></select></label>
+    <label class="ctl"><span>Your guiding push <output id="push-out"></output></span><input type="range" id="push" min="0" max="40" step="5" value="20"></label>
+    <label class="ctl check"><input type="checkbox" id="motors" checked><span>Motors on</span></label>
+    <label class="ctl"><span>Crank the tray <output id="tilt-out"></output></span><input type="range" id="tilt" min="0" max="56.6" step="0.2" value="0"></label>
+  </div>
+  <div class="screens">
+    <figure class="panel"><figcaption>Side view: watch the tray, the screw and the centre of gravity</figcaption><canvas id="barrow-view" class="tall" role="img" aria-label="Side view of the wheelbarrow on a slope"></canvas></figure>
+    <h3>Effort and drive</h3>
+    <dl class="readouts">
+      <div><dt>Your push</dt><dd id="r-operator">-</dd></div>
+      <div><dt>Weight in your hands</dt><dd id="r-hands">-</dd></div>
+      <div><dt>Force from the motors</dt><dd id="r-force">-</dd></div>
+      <div><dt>Speed</dt><dd id="r-speed">-</dd></div>
+      <div><dt>Battery power</dt><dd id="r-power">-</dd></div>
+      <div><dt>200 m round trips per charge</dt><dd id="r-trips">-</dd></div>
+      <div><dt>Ordinary barrow with 100 kg</dt><dd id="r-ordinary">-</dd></div>
+    </dl>
+    <h3>Unloading</h3>
+    <dl class="readouts">
+      <div><dt>Force on the crank</dt><dd id="r-crank">-</dd></div>
+      <div><dt>Cranking so far</dt><dd id="r-turns">-</dd></div>
+      <div><dt>Centre of gravity</dt><dd id="r-centre">-</dd></div>
+    </dl>
+    <h3>Design checks</h3>
+    <dl class="readouts">
+      <div><dt>Torque of each motor</dt><dd id="c-motor">-</dd></div>
+      <div><dt>Speed target</dt><dd id="c-speed">-</dd></div>
+      <div><dt>Tipping in a tight curve</dt><dd id="c-roll">-</dd></div>
+      <div><dt>Wheel grip</dt><dd id="c-grip">-</dd></div>
+    </dl>
+  </div>
+</div>
+
+<h2>The design</h2>
+<p>Two wheels of 400 mm, each with its own 250 W geared motor and chain; drum brakes that springs apply when the operator lets go; and a tray tipped by a hand crank and screw, which needs no electricity.</p>
+<h2>How it works</h2>
+<p class="eq">Lift at the grips F<sub>h</sub> = [mg cos θ (b + μr) + mgh sin θ − P·H] / (L + μr)<br>Force on the wheels N = mg cos θ − F<sub>h</sub><br>Motor force F<sub>d</sub> = μN + mg sin θ − P</p>
+<p>The page uses the equations and dimensions of the team's design report. It gives the report's 209 N drive force, 179 N on the hands and 2.13 km/h on a 10 % slope with 100 kg.</p>
+<h2>My part</h2>
+<p>I worked on the kinetics of rigid bodies: the mass centre and moments of inertia, the torque and power of the drive, the lifting torque and the stability. My teammates did the motion analysis, the Python simulation, the validation and the design comparison.</p>
+<h2>What is simplified</h2>
+<p>These are calculated results. No prototype has been built or tested. The 20 N guiding push is an assumption, and the crank forces for part loads are estimated between the report's values.</p>
+<p class="credit">A team design study, shown here as an interactive browser model.</p>

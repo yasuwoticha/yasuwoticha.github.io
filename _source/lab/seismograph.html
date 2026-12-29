@@ -1,0 +1,24 @@
+<div class="purpose"><p><strong>Purpose:</strong> practise how an earthquake is located. This matters in Ethiopia, where the Main Ethiopian Rift runs through much of the country, including Oromia.</p></div>
+<p>On each station, click where the first wave (P) begins, then where the stronger second wave (S) begins. Three distances give three circles, and they meet near the epicentre.</p>
+<div class="bench">
+  <div class="panel">
+    <label class="ctl"><span>Magnitude <output id="magnitude-out"></output></span><input type="range" id="magnitude" min="4" max="7" step="0.1" value="5.5"></label>
+    <label class="ctl"><span>Background noise <output id="noise-out"></output></span><input type="range" id="noise" min="0" max="0.6" step="0.02" value="0.08"></label>
+    <button type="button" class="button accent" id="new-quake">New earthquake</button>
+    <button type="button" class="button ghost" id="auto">Pick for me</button>
+    <button type="button" class="button ghost" id="answer">Show answer</button>
+    <dl class="readouts"><div><dt>Result</dt><dd id="r-answer">-</dd></div></dl>
+  </div>
+  <figure class="panel"><figcaption>Map: triangles are stations</figcaption><canvas id="seis-map" class="tall" role="img" aria-label="Map of three stations and distance circles"></canvas></figure>
+</div>
+<h2>Records</h2>
+<div class="station panel"><p><strong>Station A</strong><span id="d-A"></span></p><canvas id="trace-A" class="short" role="img" aria-label="Record at station A"></canvas></div>
+<div class="station panel"><p><strong>Station B</strong><span id="d-B"></span></p><canvas id="trace-B" class="short" role="img" aria-label="Record at station B"></canvas></div>
+<div class="station panel"><p><strong>Station C</strong><span id="d-C"></span></p><canvas id="trace-C" class="short" role="img" aria-label="Record at station C"></canvas></div>
+
+<h2>How it works</h2>
+<p class="eq">P wave 6.0 km/s, S wave 3.5 km/s, surface waves 3.0 km/s<br>Distance = (time of S − time of P) / (1/3.5 − 1/6.0) ≈ 8.4 km for each second</p>
+
+<h2>What is simplified</h2>
+<p>The records are generated, not measured. The earthquake is taken to be at the surface and the ground the same everywhere, so wave speeds are constant.</p>
+<p class="credit">Started from a team seismograph project; this version is rebuilt around locating the source.</p>

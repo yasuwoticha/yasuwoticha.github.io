@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Magnetic levitation — Yasin Woticha Nure</title>
+<meta name="description" content="An electromagnet pulls harder the closer it gets. Keeping a steady gap is a control problem.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Yasin Woticha Nure">
+<meta property="og:title" content="Magnetic levitation — Yasin Woticha Nure">
+<meta property="og:description" content="An electromagnet pulls harder the closer it gets. Keeping a steady gap is a control problem.">
+<meta name="theme-color" content="#072a30">
+<link rel="icon" href="/assets/favicon.svg?v=75829f8a" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/touch-icon.png?v=aa02aa8f">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="/assets/css/site.css?v=a1bfb58c">
+<script src="/assets/js/theme.js?v=f49b8c5e"></script>
+<link rel="canonical" href="https://yasuwoticha.github.io/lab/maglev/">
+<meta property="og:url" content="https://yasuwoticha.github.io/lab/maglev/">
+<meta property="og:image" content="https://yasuwoticha.github.io/assets/img/social-card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/css/lab.css?v=792a10d6">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="/"><span class="monogram" aria-hidden="true">YN</span><span>Yasin Woticha Nure</span></a>
+    <div class="head-tools">
+      <a class="resume-btn" href="/resume/">Résumé</a>
+      <button type="button" class="tool theme-btn" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3.5 a8.5 8.5 0 0 1 0 17 Z" fill="currentColor"/></svg></button>
+      <button type="button" class="tool menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    </div>
+    <nav id="nav" aria-label="Main"><ul><li><a href="/">Home</a></li><li><a href="/story/">Story</a></li><li><a href="/projects/">Projects</a></li><li><a href="/lab/" aria-current="page">Lab</a></li><li><a href="/experience/">Experience</a></li><li><a href="/awards/">Awards</a></li><li><a href="/contact/">Contact</a></li></ul></nav>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+</header>
+<main id="main">
+<header class="case-head lab-head"><div class="wrap"><p class="kicker"><a href="/lab/">Engineering Lab</a> / Control systems</p><h1>Magnetic levitation</h1><p class="lede">An electromagnet pulls harder the closer it gets. Keeping a steady gap is a control problem.</p></div></header>
+<div class="wrap lab">
+<div class="purpose"><p><strong>Purpose:</strong> see why magnetic levitation is unstable on its own, how a feedback controller holds it, and why some maglev trains must first roll on wheels.</p></div>
+<div class="bench">
+  <div class="panel">
+    <label class="ctl"><span>Gap to hold <output id="gap-out"></output></span><input type="range" id="gap" min="6" max="16" step="1" value="10"></label>
+    <label class="ctl"><span>Extra load <output id="load-out"></output></span><input type="range" id="load" min="0" max="800" step="50" value="0"></label>
+    <label class="ctl"><span>Proportional gain <output id="kp-out"></output></span><input type="range" id="kp" min="0" max="12000" step="250" value="6000"></label>
+    <label class="ctl"><span>Damping gain <output id="kd-out"></output></span><input type="range" id="kd" min="0" max="250" step="5" value="100"></label>
+    <label class="ctl"><span>Integral gain <output id="ki-out"></output></span><input type="range" id="ki" min="0" max="120000" step="5000" value="40000"></label>
+    <label class="check"><input type="checkbox" id="control" checked> Feedback control on</label>
+    <button type="button" class="button accent" id="push">Push it</button>
+    <button type="button" class="button ghost" id="reset">Reset</button>
+  </div>
+  <div class="screens">
+    <figure class="panel"><figcaption>Electromagnetic suspension (the gap is drawn much larger than life)</figcaption><canvas id="mag-view" class="tall" role="img" aria-label="Electromagnet hanging below a steel guideway"></canvas></figure>
+    <dl class="readouts">
+      <div><dt>Air gap</dt><dd id="r-gap">-</dd></div>
+      <div><dt>Coil current</dt><dd id="r-current">-</dd></div>
+      <div><dt>Magnet pull</dt><dd id="r-force">-</dd></div>
+      <div><dt>State</dt><dd id="r-state">-</dd></div>
+    </dl>
+    <figure class="panel"><figcaption>Last four seconds</figcaption><canvas id="mag-chart" role="img" aria-label="Air gap over time"></canvas></figure>
+  </div>
+</div>
+
+<h2>Try this</h2>
+<ul>
+  <li>Switch feedback off. The smallest error grows and the magnet clamps or drops.</li>
+  <li>Set the integral gain to zero, then add load. The gap settles in the wrong place.</li>
+  <li>Set the damping gain to zero and press <em>Push it</em>.</li>
+</ul>
+
+<h2>The other way: passive (EDS) levitation</h2>
+<p>A moving magnet induces currents in a conducting track, and they push back. It is stable without a controller, but gives little lift at low speed.</p>
+<div class="bench">
+  <div class="panel">
+    <label class="ctl"><span>Speed <output id="speed-out"></output></span><input type="range" id="speed" min="1" max="100" step="1" value="5"></label>
+    <label class="ctl"><span>Track transition speed <output id="knee-out"></output></span><input type="range" id="knee" min="4" max="30" step="1" value="10"></label>
+    <dl class="readouts">
+      <div><dt>Take-off speed</dt><dd id="r-takeoff">-</dd></div>
+      <div><dt>Lift ÷ drag</dt><dd id="r-ld">-</dd></div>
+      <div><dt>At this speed</dt><dd id="r-fly">-</dd></div>
+    </dl>
+  </div>
+  <figure class="panel"><figcaption>Lift and drag against speed, 1 t vehicle</figcaption><canvas id="eds-chart" class="tall" role="img" aria-label="Lift and drag against speed"></canvas></figure>
+</div>
+
+<h2>How it works</h2>
+<p class="eq">Magnet pull F = k (I / g)²<br>Motion m · g'' = m·9.81 − F<br>Current I = I₀ + Kp·e + Kd·g' + Ki·∫e dt, where e = g − g(set)<br>EDS lift L = Lmax · v² / (v² + vₖ²), drag D = L · vₖ / v</p>
+<p>Earnshaw's theorem says fixed magnets alone cannot hold an object in stable balance. Here the controller measures the gap and changes the current thousands of times a second.</p>
+
+<h2>What is simplified</h2>
+<p>One magnet moves only up and down, one tonne of vehicle per magnet. Iron saturation, guideway flexing and sensor noise are left out, and the constants are illustrative, not from a particular train.</p>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <h2>Want to learn, teach or build together?</h2>
+    <p><a class="button accent" href="/contact/">Get in touch</a></p>
+  </div>
+  <div class="wrap foot-row">
+    <p>Yasin Woticha Nure &middot; Oromia, Ethiopia</p>
+    <ul><li><a href="mailto:yasin.w.nure@gmail.com">yasin.w.nure@gmail.com</a></li><li><a href="https://t.me/Yaasssee">Telegram @Yaasssee</a></li><li><a href="/resume/">Résumé</a></li></ul>
+  </div>
+</footer>
+<script src="/assets/js/site.js?v=192cfe57" defer></script>
+<script src="/assets/js/lab/common.js?v=ebba88e0" defer></script>
+<script src="/assets/js/lab/maglev.js?v=d5642641" defer></script>
+<script src="/assets/js/lab/tours.js?v=318e3221" defer></script>
+<script src="/assets/js/lab/tour.js?v=bec5a9bd" defer></script>
+</body>
+</html>
