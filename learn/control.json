@@ -1,0 +1,12 @@
+{
+  "notice": "",
+  "noticeOm": "",
+  "practice": true,
+  "exams": true,
+  "showAnswers": true,
+  "downloads": true,
+  "examQuestions": 15,
+  "secondsPerQuestion": 60,
+  "maxLeaves": 3,
+  "closed": []
+}

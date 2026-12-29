@@ -237,3 +237,52 @@ body.touring .guide-dock.pointed { display: flex; }
 body.exam-lock { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 body.exam-lock .guide-dock, body.exam-lock nav { display: none; }
 @media print { body.exam-lock main { display: none; } }
+
+/* Weekly practice and exams: dark blue cards and gold buttons over a bookshelf. */
+body.wk { --paper: #0d1224; --card: rgba(19,27,50,.93); --ink: #eef1f8; --muted: #b4bbd0; --line: #38456b; --brand: #dca640; --brand-ink: #1c1505; --link: #f2c56b; --sun: #dca640; --good: #6fd58c; --bad: #ff8f83; color-scheme: dark;
+  background: linear-gradient(rgba(9,13,28,.66), rgba(9,13,28,.84)), url(../icons/shelves.svg) center / cover fixed, #0d1224; }
+body.wk header { background: #121a33; color: #eef1f8; border-bottom: 1px solid #38456b; }
+body.wk footer { border-top-color: #38456b; }
+body.wk .card { border-radius: 14px; }
+body.wk .btn { border-radius: 10px; }
+body.wk .btn.ghost { color: var(--link); }
+.wk-head { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: .8rem 1rem; text-align: center; margin: .3rem 0 .8rem; }
+.wk-head h1 { font-size: 1.25rem; margin: 0; }
+.wk-head p { margin: .25rem 0 0; color: var(--muted); font-size: .9rem; }
+.wk-tabs { display: flex; gap: .4rem; overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: .4rem; margin-bottom: .8rem; }
+.wk-tabs a { flex: 1 0 auto; text-align: center; padding: .55rem .5rem; text-decoration: none; color: var(--muted); font-size: .85rem; border-bottom: 3px solid transparent; }
+.wk-tabs a[aria-current] { color: var(--link); border-bottom-color: var(--sun); font-weight: 700; }
+.wk-subjects { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .7rem; }
+.wk-sub { display: flex; flex-direction: column; text-decoration: none; color: var(--ink); }
+.wk-sub small { margin-bottom: .9rem; }
+.wk-sub .btn { margin-top: auto; text-align: center; }
+.wk-unit { display: flex; align-items: center; width: 100%; text-align: left; font: inherit; color: var(--ink); cursor: pointer; }
+.wk-unit span { flex: 1; min-width: 0; }
+.wk-unit strong, .wk-unit small { display: block; }
+.wk-unit b { color: var(--link); font-size: 1.4rem; margin-left: .6rem; }
+.wk-unit:disabled { opacity: .6; cursor: default; }
+.wk-sheet { position: fixed; inset: 0; z-index: 8; background: rgba(4,7,16,.75); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.wk-sheet > .card { width: 100%; max-width: 420px; background: #151d38; }
+.wk-sheet h2 { margin: 0; color: var(--link); }
+.wk-mode { display: block; text-decoration: none; color: var(--ink); margin-bottom: .6rem; }
+.wk-mode strong, .wk-mode small { display: block; }
+.wk-mode[aria-disabled] { opacity: .55; }
+.wk-count { display: flex; justify-content: space-between; color: var(--link); font-size: .9rem; margin-bottom: .6rem; }
+.wk-q { margin-bottom: .8rem; }
+.wk-qtop { display: flex; justify-content: space-between; color: var(--link); font-size: .85rem; font-weight: 700; }
+.wk-q .question { font-size: 1.05rem; margin: .5rem 0 .7rem; }
+.wk-q .option { border-radius: 10px; border-width: 1px; background: transparent; }
+.wk-q .option[aria-pressed="true"] { border-color: var(--sun); box-shadow: inset 0 0 0 1px var(--sun); }
+.wk-q .option.right { border-color: var(--good); box-shadow: none; }
+.wk-q .option.wrong { border-color: var(--bad); box-shadow: none; }
+.wk-q .feedback { border: 1px solid var(--line); border-radius: 10px; padding: .6rem .8rem; margin: 0; }
+.wk-q .hint { margin: .5rem 0 0; }
+.wk-foot { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; background: #121a33; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: center; gap: 1rem; padding: .6rem 16px; }
+.wk-foot .btn { flex: 1; max-width: 420px; }
+.wk-foot .clock { font-size: 1.2rem; font-variant-numeric: tabular-nums; color: var(--link); }
+.wk-notice { background: var(--card); border: 1px solid var(--sun); border-radius: 8px; padding: .7rem .9rem; margin-bottom: .8rem; white-space: pre-line; }
+body.wk-run nav, body.wk-run .guide-dock, body.wk-run footer { display: none; }
+body.wk-run { padding-bottom: 84px; }
+/* teacher control page */
+input[type=number], textarea { font: inherit; background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: .5rem .7rem; }
+textarea { width: 100%; }

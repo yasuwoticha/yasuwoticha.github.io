@@ -614,7 +614,7 @@
     if (p[0] !== 'practice' && p[0] !== 'codequiz' && p[0] !== 'quick') quiz = null;
     var signed = !!ESI.auth.current();
     document.body.classList.toggle('locked', !signed);
-    view.innerHTML = signed ? route(p) : gate(p[0]);
+    view.innerHTML = signed ? ESI.weekly.notice() + route(p) : gate(p[0]);
     ESI.weekly.sync();
     document.getElementById('foot').innerHTML = footer();
     var out = document.getElementById('signout');
