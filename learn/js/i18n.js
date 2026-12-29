@@ -1,5 +1,12 @@
 /* Menu and button words: [English, Afaan Oromo]. */
 ESI.words = {
+  watchHow: ['Watch how it works (with voice)', 'Akkaataa inni hojjetu ilaali (sagaleedhaan)'],
+  download: ['Download', 'Buufadhu'],
+  membersOnly: ['Group members only', 'Miseensota garee qofaaf'],
+  sheet: ['Download as PDF', 'Akka PDF tti buufadhu'],
+  savePdf: ['Save as PDF or print', 'Akka PDF tti kuusi yookaan maxxansi'],
+  savePdfHow: ['In the window that opens, choose "Save as PDF".', 'Foddaa banamu keessaa "Save as PDF" filadhu.'],
+  answersWord: ['Answers', 'Deebiiwwan'],
   signInText: ['Type your username and password.', 'Maqaa fayyadamaa fi jecha darbii kee barreessi.'],
   signUpText: ['New student: choose a username and a password.', 'Barataa haaraa: maqaa fayyadamaa fi jecha darbii filadhu.'],
   showPassword: ['Show password', 'Jecha darbii agarsiisi'],
@@ -142,8 +149,7 @@ ESI.words = {
   founded: ['Founded in July 2025 · Free, taught by volunteers', 'Adoolessa 2025 hundeeffame · Bilisa, tola ooltotaan'],
   pdfs: ['PDF notes', 'Yaadannoo PDF'], openTg: ['Open in Telegram', 'Telegram irratti bani'],
   videos: ['Videos', 'Viidiyoo'], watch: ['Watch in Telegram', 'Telegram irratti daawwadhu'],
-  members: ['Files open in our Telegram groups, so you need to be a member of the group.',
-    'Faayiloonni garee Telegram keenya keessatti banamu; miseensa garee ta\'uu qabda.'],
+  members: ['Files with a Download button are open to everyone. The others are only in our Telegram group.', 'Faayiliin mallattoo "Buufadhu" qaban nama hundaaf banaadha. Kanneen biroo garee Telegraamii keenya qofa keessa jiru.'],
   byTeacher: ['Files by teacher', 'Faayiloota barsiisaan'], library: ['Files', 'Faayiloota'], fileWord: ['files', 'faayiloota'],
   examPapers: ['Exam papers', 'Waraqaa qormaataa'], notesSheets: ['Notes and worksheets', 'Yaadannoo fi gilgaala'],
   noGrade: ['Grade not stated', 'Kutaan hin caqasamne'], open: ['Open', 'Bani'],

@@ -183,3 +183,48 @@ header button + button { margin-left: .4rem; }
 body.locked nav { display: none; }
 body.locked { padding-bottom: 0; }
 footer { max-width: 920px; margin: auto; padding: .4rem 16px 1.4rem; border-top: 1px solid var(--line); font-size: .85rem; color: var(--muted); }
+
+/* Downloads, and printing a sheet */
+.btn.dl small { color: inherit; opacity: .8; font-weight: 400; }
+.tg { display: inline-flex; align-items: center; gap: .5rem; flex-wrap: wrap; justify-content: flex-end; }
+.sheet > li { margin-bottom: .7rem; }
+@media print {
+  header, nav, footer, .back, .noprint, .guide-ui { display: none !important; }
+  body { background: #fff; color: #000; padding: 0; }
+  small, .sub { color: #333; }
+}
+
+/* The guided tour and the helper */
+.guide-dock { position: fixed; right: 10px; bottom: 62px; z-index: 6; display: flex; gap: .4rem; }
+.guide-dock button { font: inherit; font-size: .82rem; font-weight: 700; cursor: pointer; border-radius: 99px; padding: .5rem .85rem; border: 1px solid var(--brand); background: var(--card); color: var(--ink); box-shadow: 0 2px 10px rgba(0,0,0,.18); }
+.guide-dock .guide-help { background: var(--brand); color: var(--brand-ink); }
+.tour-bar, .guide-card, .guide-chat { position: fixed; z-index: 8; background: var(--card); color: var(--ink); border: 2px solid var(--brand); border-radius: 12px; box-shadow: 0 14px 40px rgba(0,0,0,.28); }
+.tour-bar { left: 50%; transform: translateX(-50%); bottom: 62px; width: min(100% - 16px, 720px); padding: .7rem .9rem; }
+.guide-card { left: 50%; transform: translateX(-50%); bottom: 110px; width: min(100% - 20px, 520px); padding: 1rem; max-height: 70vh; overflow-y: auto; }
+.guide-chat { right: 8px; bottom: 110px; width: min(100% - 16px, 380px); height: min(560px, 72vh); display: flex; flex-direction: column; padding: .7rem; gap: .5rem; }
+.tour-bar[hidden], .guide-card[hidden], .guide-chat[hidden] { display: none; }
+.tour-count { margin: 0; font-size: .72rem; color: var(--muted); }
+.tour-say { margin: .25rem 0 .5rem; line-height: 1.45; }
+.tour-note { margin: 0 0 .4rem; font-size: .76rem; color: var(--muted); }
+.tour-note:empty { display: none; }
+.tour-controls { display: flex; flex-wrap: wrap; gap: .4rem; }
+.tour-arrow { position: fixed; left: 0; top: 0; width: 34px; height: 34px; z-index: 9; pointer-events: none; transition: transform .7s cubic-bezier(.3,.7,.3,1); filter: drop-shadow(0 2px 4px rgba(0,0,0,.55)); }
+.tour-arrow[hidden] { display: none; }
+.tour-arrow path { fill: #f4c152; stroke: #10241a; stroke-width: 1.5; stroke-linejoin: round; }
+.tour-press path { animation: tour-press .5s ease-out; }
+@keyframes tour-press { 50% { fill: #fff; } }
+.tour-mark { outline: 3px solid var(--sun); outline-offset: 3px; border-radius: 4px; }
+body.touring { padding-bottom: 300px; }
+body.touring .guide-dock { display: none; }
+body.touring .guide-dock.pointed { display: flex; }
+.guide-chat-head { display: flex; justify-content: space-between; align-items: center; }
+.guide-log { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: .4rem; min-height: 80px; }
+.guide-msg { align-self: flex-start; max-width: 92%; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: .45rem .65rem; font-size: .9rem; }
+.guide-msg.mine { align-self: flex-end; background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
+.guide-chips { display: flex; flex-wrap: wrap; gap: .3rem; flex: none; }
+.guide-chat > .guide-chips { max-height: 28%; overflow-y: auto; }
+.chip { font: inherit; font-size: .78rem; cursor: pointer; border: 1px solid var(--line); border-radius: 99px; padding: .3rem .65rem; background: var(--card); color: var(--ink); text-decoration: none; }
+.guide-form { display: flex; gap: .4rem; }
+.guide-form input { flex: 1; min-width: 0; font: inherit; padding: .4rem .6rem; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--ink); }
+.guide-card { padding-bottom: .8rem; }
+@media (prefers-reduced-motion: reduce) { .tour-arrow { transition: none; } }

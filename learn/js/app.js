@@ -145,11 +145,20 @@
         (exam === undefined || !!r[4] === exam);
     });
   }
+  /* A file kept on this site is downloaded; the others open in Telegram, for group members. */
+  function has(r) { return !!(ESI.files && ESI.files[r[0]]); }
+  function ready(rows) { return rows.filter(has).concat(rows.filter(function (r) { return !has(r); })); }
+  function fileLink(r) {
+    if (!has(r)) return '<span class="tg"><small>' + t('membersOnly') + '</small>' + ext(ESI.libraryBase + r[0], 'Telegram', 'small ghost') + '</span>';
+    var f = ESI.files[r[0]], type = f[0].split('.').pop(), name = String(r[1]).replace(/[^\w .()-]+/g, ' ').trim() + '.' + type;
+    var size = f[1] < 1000 ? f[1] + ' KB' : (f[1] / 1024).toFixed(1) + ' MB';
+    return '<a class="btn small dl" href="files/' + f[0] + '" download="' + esc(name) + '">' + t('download') + ' <small>' + type.toUpperCase() + ' ' + size + '</small></a>';
+  }
   function fold(title, rows) {
     if (!rows.length) return '';
-    return '<details class="fold"><summary>' + esc(title) + ' (' + rows.length + ')</summary><ul>' + rows.map(function (r) {
+    return '<details class="fold"><summary>' + esc(title) + ' (' + rows.length + ')</summary><ul>' + ready(rows).map(function (r) {
       return '<li><span>' + esc(r[1]) + (r[3] ? '<small>' + t('grade') + ' ' + esc(r[3].split(' ').join(', ')) + '</small>' : '') +
-        '</span>' + ext(ESI.libraryBase + r[0], t('open'), 'small ghost') + '</li>';
+        '</span>' + fileLink(r) + '</li>';
     }).join('') + '</ul></details>';
   }
   /* Notes and worksheets grouped by the unit named in the file. */
@@ -332,9 +341,9 @@
       select('grade', 'grade', ESI.grades.map(function (n) { return [n, n]; })) +
       select('subject', 'subjectWord', [['', t('all')]].concat(Object.keys(subjects).map(function (s) { return [s, label(s)]; }))) +
       select('year', 'year', [['', t('all')]].concat(Object.keys(years).sort().reverse().map(function (y) { return [y, y]; }))) +
-      '</div>' + groups(studyLink()) + (shown.length ? '<ul class="stack">' + shown.map(function (r) {
+      '</div>' + groups(studyLink()) + (shown.length ? '<ul class="stack">' + ready(shown).map(function (r) {
         return '<li class="card news"><div><strong>' + esc(r[1]) + '</strong><small>' + esc([label(r[2]), year(r), /old\s*curr/i.test(r[1]) ? t('oldCurr') : ''].filter(Boolean).join(' · ')) +
-          '</small></div>' + ext(ESI.libraryBase + r[0], t('open'), 'small ghost') + '</li>';
+          '</small></div>' + fileLink(r) + '</li>';
       }).join('') + '</ul>' : '<p class="empty">' + t('noFiles') + '</p>');
   }
 
@@ -345,6 +354,7 @@
       return '<label>' + t(label) + '<input name="' + name + '" type="' + type + '" autocomplete="' + auto + '" autocapitalize="off" spellcheck="false" maxlength="60"></label>';
     }
     return '<section class="signin"><h1>' + t(up ? 'signUp' : 'signIn') + '</h1><p>' + t(up ? 'signUpText' : 'signInText') + '</p>' +
+      '<p><button class="btn sun" type="button" data-guide="tour">▶ ' + t('watchHow') + '</button></p>' +
       '<form id="authform" data-mode="' + (up ? 'signup' : 'signin') + '" novalidate>' + field('username', 'username', 'text', 'username') +
       field('password', 'password', 'password', up ? 'new-password' : 'current-password') +
       '<label class="check"><input type="checkbox" id="showpw"> ' + t('showPassword') + '</label>' +
@@ -436,7 +446,22 @@
     return head(u.title, sname(id) + ' · ' + t('grade') + ' ' + g, '#/subject/' + g + '/' + id) +
       '<article class="note">' + rich(u.note) + '</article><p class="groups"><a class="btn" href="#/practice/' + g + '/' + id + '/' + i + '">' +
       t('practice') + '</a> <a class="btn ghost" href="#/quick/' + g + '/' + id + '/' + i + '">' + t('quickCheck') + '</a> <button class="btn ghost" data-x="mark" data-v="' +
-      g + '/' + id + '/' + i + '" aria-pressed="' + mock.marked(g + '/' + id + '/' + i) + '">' + (mock.marked(g + '/' + id + '/' + i) ? t('savedOne') : t('saveNote')) + '</button></p>';
+      g + '/' + id + '/' + i + '" aria-pressed="' + mock.marked(g + '/' + id + '/' + i) + '">' + (mock.marked(g + '/' + id + '/' + i) ? t('savedOne') : t('saveNote')) + '</button>' +
+      (IN_APP ? '' : ' <a class="btn ghost sheet-link" href="#/sheet/' + g + '/' + id + '/' + i + '">' + t('sheet') + '</a>') + '</p>';
+  }
+
+  /* The note and its questions on one page, to print or save as a PDF. Answers come last. */
+  function sheetPage(g, id, i) {
+    var u = ESI.units[g + ':' + id][i], answers = [];
+    var items = u.questions.map(function (q) {
+      var options = shuffled(q.slice(1, 5));
+      answers.push('<li>' + 'ABCD'[options.indexOf(q[1])] + '. ' + esc(q[1]) + (q[5] ? ' <small>' + esc(q[5]) + '</small>' : '') + '</li>');
+      return '<li>' + esc(q[0]) + '<ol type="A">' + options.map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('') + '</ol></li>';
+    });
+    return head(u.title, sname(id) + ' · ' + t('grade') + ' ' + g + ' · Ethiopian Scholars Initiative', '#/unit/' + g + '/' + id + '/' + i) +
+      '<p class="noprint"><button class="btn" data-act="print">' + t('savePdf') + '</button></p><p class="hint noprint">' + t('savePdfHow') + '</p>' +
+      '<article class="note">' + rich(u.note) + '</article><h2>' + t('questionsWord') + '</h2><ol class="sheet">' + items.join('') +
+      '</ol><h2>' + t('answersWord') + '</h2><ol class="sheet">' + answers.join('') + '</ol>';
   }
 
   /* ---------- practice ---------- */
@@ -548,6 +573,7 @@
       case 'grade': return ESI.grades.indexOf(g) < 0 ? learn() : gradePage(g, /^(natural|social)$/.test(p[2]) ? p[2] : '');
       case 'subject': return ESI.units[g + ':' + p[2]] ? subjectPage(g, p[2]) : learn();
       case 'unit': return (ESI.units[g + ':' + p[2]] || [])[+p[3]] ? unitPage(g, p[2], +p[3]) : learn();
+      case 'sheet': return (ESI.units[g + ':' + p[2]] || [])[+p[3]] ? sheetPage(g, p[2], +p[3]) : learn();
       case 'practice':
         var u = (ESI.units[g + ':' + p[2]] || [])[+p[3]];
         if (!u) return learn();
@@ -598,8 +624,10 @@
       if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
     document.getElementById('lang').textContent = lang === 'en' ? 'Afaan Oromoo' : 'English';
+    ESI.lang = lang;
     document.documentElement.lang = lang === 'om' ? 'om' : 'en';
     if (keepPlace !== true) window.scrollTo(0, 0);
+    if (ESI.onRender) ESI.onRender();
   }
 
   view.addEventListener('click', function (e) {
@@ -617,6 +645,8 @@
       render();
     } else if (b.dataset.act === 'again') {
       quiz = null; render();
+    } else if (b.dataset.act === 'print') {
+      window.print();
     } else if (b.dataset.act === 'run') {
       // The code runs in a separate sandboxed page, so it cannot touch the app.
       var frame = document.getElementById('out'), code = document.getElementById('src').value;
@@ -653,6 +683,9 @@
     lang = lang === 'en' ? 'om' : 'en'; store('lang', lang); render(true);
   });
   window.addEventListener('hashchange', function () { render(); });
+  // Used by the guided tour.
+  ESI.render = render;
+  ESI.setLang = function (l, keep) { lang = l === 'om' ? 'om' : 'en'; if (!keep) store('lang', lang); render(true); };
   window.addEventListener('online', refresh);
 
   render();

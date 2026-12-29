@@ -37,7 +37,7 @@ ESI.auth = (function () {
       var all = accounts(), first = !Object.keys(all).length;
       all[id] = { name: name, salt: toText(salt), hash: h };
       write('accounts', all);
-      if (first) adopt(id);
+      if (first && !ESI.touring) adopt(id);  // the tour's demonstration account takes nothing
       write('user', id);
       return '';
     });
