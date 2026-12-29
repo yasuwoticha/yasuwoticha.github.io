@@ -382,7 +382,7 @@
       (mine ? '<p><a class="btn" href="#/grade/' + mine + '">' + t('myGrade') + ' ' + mine + '</a></p>' : '') +
       examBanner() + mock.weakCard() +
       (notes.length ? '<h2>' + t('notices') + '</h2>' + newsList(notes, '→') : '') +
-      '<h2>' + t('study') + '</h2><ul class="links">' + link('#/mock', t('mock')) + link('#/check5' + (mine ? '/' + mine : ''), t('check5')) +
+      '<h2>' + t('study') + '</h2><ul class="links">' + link('#/weekly', t('weekly')) + link('#/mock', t('mock')) + link('#/check5' + (mine ? '/' + mine : ''), t('check5')) +
       link('#/progress', t('progress')) + link('#/programme', t('progTitle')) + link('#/papers', t('papers')) + link('#/library', t('byTeacher')) + '</ul>' +
       '<h2>' + t('school') + '</h2><ul class="links">' + link('#/about', t('story')) + link('#/tutors', t('tutors')) + link('#/register', t('register')) + link('#/attendance', t('attendance')) +
       (group ? '<li><a href="' + esc(group) + '" target="_blank" rel="noopener">' + t('studyGroup') + '</a></li>' : '') +
@@ -508,7 +508,7 @@
   /* ---------- exams, live classes, coding, people ---------- */
   function exams() {
     var g = store('grade'), links = news('exam', g, g >= 11 ? store('stream') : '');
-    return head(t('exams'), t('examRules')) + '<p><a class="btn sun" href="#/mock">' + t('mock') + '</a></p>' + mock.resumeCard() + examBanner() +
+    return head(t('exams'), t('examRules')) + '<p><a class="btn sun" href="#/mock">' + t('mock') + '</a> <a class="btn" href="#/weekly">' + t('weekly') + '</a></p>' + mock.resumeCard() + examBanner() +
       (stale ? '<p class="hint">' + t('offline') + '</p>' : '') +
       (links.length ? '<p class="hint">' + t('members') + '</p>' + newsList(links, t('openExam')) : '<p class="empty">' + t('noExam') + '</p>') + groups(studyLink()) +
       plans(g, g >= 11 ? store('stream') : '') + examShelf(g, g >= 11 ? store('stream') : '') + '<h2>' + t('dates') + '</h2><ul class="dates">' + examDates(6).map(function (x) {
@@ -573,6 +573,7 @@
       case 'grade': return ESI.grades.indexOf(g) < 0 ? learn() : gradePage(g, /^(natural|social)$/.test(p[2]) ? p[2] : '');
       case 'subject': return ESI.units[g + ':' + p[2]] ? subjectPage(g, p[2]) : learn();
       case 'unit': return (ESI.units[g + ':' + p[2]] || [])[+p[3]] ? unitPage(g, p[2], +p[3]) : learn();
+      case 'weekly': return ESI.weekly.page(p);
       case 'sheet': return (ESI.units[g + ':' + p[2]] || [])[+p[3]] ? sheetPage(g, p[2], +p[3]) : learn();
       case 'practice':
         var u = (ESI.units[g + ':' + p[2]] || [])[+p[3]];
@@ -614,11 +615,12 @@
     var signed = !!ESI.auth.current();
     document.body.classList.toggle('locked', !signed);
     view.innerHTML = signed ? route(p) : gate(p[0]);
+    ESI.weekly.sync();
     document.getElementById('foot').innerHTML = footer();
     var out = document.getElementById('signout');
     out.hidden = !signed;
     out.textContent = t('signOut');
-    var tab = { grade: 'learn', subject: 'learn', unit: 'learn', practice: 'learn', quick: 'learn', mock: 'exams', check5: 'home', codequiz: 'code', 'try': 'code' }[p[0]] || p[0] || 'home';
+    var tab = { grade: 'learn', subject: 'learn', unit: 'learn', practice: 'learn', quick: 'learn', mock: 'exams', check5: 'home', codequiz: 'code', 'try': 'code', weekly: 'exams' }[p[0]] || p[0] || 'home';
     document.querySelectorAll('nav a').forEach(function (a) {
       a.textContent = t(a.dataset.tab);
       if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');

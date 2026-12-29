@@ -5,7 +5,7 @@
 ESI.auth = (function () {
   'use strict';
   var ROUNDS = 150000;
-  var PERSONAL = ['scores', 'last', 'days', 'xp', 'xpDay', 'mocks', 'exam', 'marks', 'focus', 'grade', 'stream'];
+  var PERSONAL = ['scores', 'last', 'days', 'xp', 'xpDay', 'mocks', 'exam', 'marks', 'focus', 'grade', 'stream', 'weekly'];
 
   function read(k) { try { return JSON.parse(localStorage.getItem('esi.' + k)); } catch (e) { return null; } }
   function write(k, v) { localStorage.setItem('esi.' + k, JSON.stringify(v)); }

@@ -228,3 +228,12 @@ body.touring .guide-dock.pointed { display: flex; }
 .guide-form input { flex: 1; min-width: 0; font: inherit; padding: .4rem .6rem; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--ink); }
 .guide-card { padding-bottom: .8rem; }
 @media (prefers-reduced-motion: reduce) { .tour-arrow { transition: none; } }
+
+/* Weekly practice and exams */
+.card.now { border: 2px solid var(--sun); }
+.qbox { position: relative; }
+.stamp { position: absolute; inset: 0; overflow: hidden; pointer-events: none; display: grid; align-content: space-around; justify-items: center; opacity: .16; font-size: .9rem; font-weight: 700; }
+.stamp span { transform: rotate(-18deg); white-space: nowrap; }
+body.exam-lock { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+body.exam-lock .guide-dock, body.exam-lock nav { display: none; }
+@media print { body.exam-lock main { display: none; } }

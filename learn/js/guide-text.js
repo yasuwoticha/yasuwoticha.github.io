@@ -29,6 +29,8 @@ ESI.tour = [
   ] },
   { id: 'exams', name: ['Exams', 'Qormaata'], steps: [
     { id: 'ex1', go: '#/exams', at: '#view .exam-banner', say: ['The Exams page shows the date of the next Saturday exam. There is one every two weeks.', 'Fuulli qormaataa guyyaa qormaata Sanbataa itti aanu agarsiisa. Torban lama lamaan ni jira.'] },
+    { id: 'ex0', go: '#/weekly', at: '#view a.card', say: ['Weekly practice and exams: one unit a week. Practice gives hints and explanations; the exam is timed.', 'Shaakala fi qormaata torbanii: torbanitti boqonnaa tokko. Shaakalli gorsa fi ibsa kenna; qormaatni sa\'aatii qaba.'] },
+    { id: 'ex1b', go: '#/exams', at: '#view h1', say: ['Now back to the Exams page.', 'Amma gara fuula qormaataatti deebina.'] },
     { id: 'ex2', at: '#view a[href="#/mock"]', click: true, say: ['You can also practise a whole exam at any time. Press Mock exam.', 'Yeroo barbaaddetti qormaata guutuus shaakaluu dandeessa. "Qormaata shaakalaa" tuqi.'] },
     { id: 'ex3', go: '#/mock/12', at: 'a.card.subject[href="#/mock/12/maths"]', click: true, say: ['Choose a subject.', 'Gosa barnootaa filadhu.'] },
     { id: 'ex4', at: '[data-x="start"][data-v="study"]', click: true, say: ['Study mode shows the answer after each question. Timed exam has a clock, like the real one. I start study mode.', 'Haalli barachuu gaaffii hunda booda deebii agarsiisa. Qormaanni sa\'aatii akka isa dhugaa sa\'aatii qaba. Haala barachuu nan jalqaba.'] },

@@ -1,5 +1,6 @@
 /* Menu and button words: [English, Afaan Oromo]. */
 ESI.words = {
+  weekly: ['Weekly practice and exams', 'Shaakala fi qormaata torbanii'],
   watchHow: ['Watch how it works (with voice)', 'Akkaataa inni hojjetu ilaali (sagaleedhaan)'],
   download: ['Download', 'Buufadhu'],
   membersOnly: ['Group members only', 'Miseensota garee qofaaf'],
