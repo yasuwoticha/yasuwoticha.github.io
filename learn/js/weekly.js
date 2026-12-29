@@ -26,7 +26,7 @@ ESI.weekly = (function () {
     hidden: ['The exam is hidden because you left it.', 'Qormaata irraa waan baateef dhokfameera.'],
     left: ['Times you left:', 'Yeroo baate:'], back: ['Return to the exam', 'Qormaatatti deebi\'i'],
     score: ['Score', 'Qabxii'], review: ['Answers and explanations', 'Deebiiwwanii fi ibsa'], yours: ['Your answer', 'Deebii kee'],
-    again: ['Try again', 'Irra deebi\'ii yaali'], list: ['All weeks', 'Torban hunda'], sets: ['Choose a subject', 'Gosa barnootaa filadhu'],
+    again: ['Try again', 'Irra deebi\'ii yaali'], list: ['All weeks', 'Torban hunda'],
     none: ['not answered', 'hin deebifamne']
   };
   function t(k) { return W[k][ESI.lang === 'om' ? 1 : 0]; }
@@ -72,12 +72,16 @@ ESI.weekly = (function () {
 
   /* ---------- the lists ---------- */
   function sets() {
-    return '<a class="back" href="#/">‹</a><h1>' + t('title') + '</h1><p class="sub">' + t('intro') + '</p><h2>' + t('sets') + '</h2><div class="grid">' +
-      Object.keys(ESI.bank).map(function (key) {
+    var keys = Object.keys(ESI.bank);
+    var grades = keys.map(function (k) { return +k.split(':')[0]; }).filter(function (g, i, all) { return all.indexOf(g) === i; })
+      .sort(function (x, y) { return x - y; });
+    return '<a class="back" href="#/">\u2039</a><h1>' + t('title') + '</h1><p class="sub">' + t('intro') + '</p>' + grades.map(function (g) {
+      return '<h2>' + (ESI.lang === 'om' ? 'Kutaa ' : 'Grade ') + g + '</h2><div class="grid">' + keys.filter(function (k) { return +k.split(':')[0] === g; }).map(function (key) {
         var total = weekUnits(key).reduce(function (sum, u) { return sum + pool(key, ESI.units[key].indexOf(u)).length; }, 0);
-        return '<a class="card subject" href="#/weekly/' + key + '"><span><strong>' + esc(subjectName(key)) + '</strong><small>' +
+        return '<a class="card subject" href="#/weekly/' + key + '"><span><strong>' + esc(subjectName(key).split(' \u00b7 ')[0]) + '</strong><small>' +
           total + ' ' + t('questions') + '</small></span></a>';
-      }).join('') + '</div><p class="hint">' + t('checking') + '</p>';
+      }).join('') + '</div>';
+    }).join('') + '<p class="hint">' + t('checking') + '</p>';
   }
   function weeks(key) {
     var units = weekUnits(key), current = thisWeek(units.length), best = scores();
