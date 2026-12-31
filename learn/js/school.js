@@ -24,7 +24,11 @@
     history: ['History', 'Seenaa', '#8b5e34', 'H'],
     geography: ['Geography', 'Ji\'oogiraafii', '#0f7c86', 'G'],
     aptitude: ['Aptitude', 'Dandeettii', '#b7791f', '?!'],
-    economics: ['Economics', 'Ikonoomiksii', '#4c51a8', 'E']
+    economics: ['Economics', 'Ikonoomiksii', '#4c51a8', 'E'],
+    afaan: ['Afaan Oromoo', 'Afaan Oromoo', '#a23b3b', 'AO'],
+    env: ['Environmental Science', 'Saayinsii Naannoo', '#3f7d4e', 'SN'],
+    gadaa: ['Gadaa', 'Gadaa', '#7a5c2e', 'Gd'],
+    safuu: ['Moral Education', 'Safuu', '#5b6b8c', 'Sf']
   };
 
   var junior = ['science', 'maths', 'english'];
@@ -32,15 +36,17 @@
   var natural = ['maths', 'physics', 'chemistry', 'biology', 'english', 'aptitude'];
   var social = ['maths', 'english', 'aptitude', 'history', 'geography', 'economics'];
 
-  ESI.grades = [7, 8, 9, 10, 11, 12];
+  ESI.grades = [6, 7, 8, 9, 10, 11, 12];
   ESI.hasStreams = function (g) { return g >= 11; };
   ESI.subjectsFor = function (g, stream) {
+    if (g === 6) return ['afaan', 'english', 'env', 'gadaa', 'safuu'];
     if (g <= 8) return junior;
     if (g <= 10) return nine;
     return stream === 'social' ? social : natural;
   };
 
   var assign = {
+    6: {},
     7: { science: 'hasan', maths: 'fuad', english: 'musa' },
     8: { science: 'hasan', maths: 'yasin', english: 'musa' },
     9: { maths: 'tulu', physics: 'amin', english: 'amin', chemistry: 'rahmato', biology: 'fuad',
@@ -50,7 +56,7 @@
   };
   assign[10] = assign[9];
   assign[12] = assign[11];
-  ESI.teacherOf = function (g, subject) { return ESI.teachers[assign[g][subject]]; };
+  ESI.teacherOf = function (g, subject) { return ESI.teachers[assign[g][subject]] || { name: 'Volunteer teacher' }; };
 
   ESI.codeTeacher = { html: 'rahmato', css: 'rahmato', js: 'tulu', php: 'tulu', java: 'yasin', python: 'yasin' };
 
@@ -71,6 +77,21 @@
 
   // Exam plans: one exam every second Saturday from "start". Topics are [English, Afaan Oromo]; no questions here.
   ESI.plans = {
+    '6:afaan': { start: '2027-01-02', topics: [
+      ['Seera afaanii fi hiika jechootaa', 'Seera afaanii fi hiika jechootaa'],
+      ['Irra-deebii seera afaanii', 'Irra-deebii seera afaanii']
+    ] },
+    '6:english': { start: '2027-01-02', topics: [
+      ['Grammar and vocabulary', 'Grammar and vocabulary'],
+      ['Grammar, vocabulary and speaking', 'Grammar, vocabulary and speaking']
+    ] },
+    '6:env': { start: '2027-01-02', topics: [
+      ['Kaartaa, qilleensaa fi qaama namaa', 'Kaartaa, qilleensaa fi qaama namaa'],
+      ['Qabeenya uumamaa, makaa fi anniisaa', 'Qabeenya uumamaa, makaa fi anniisaa']
+    ] },
+    '6:safuu': { start: '2027-01-02', topics: [
+      ['Amala gaarii, seeraa fi qusannaa', 'Amala gaarii, seeraa fi qusannaa']
+    ] },
     '7:english': { start: '2027-01-02', topics: [
       ['Unit 1: Present simple', 'Unit 1: Present simple'],
       ['Unit 2: Present continuous', 'Unit 2: Present continuous'],
