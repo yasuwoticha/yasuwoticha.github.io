@@ -45,7 +45,7 @@ ESI.weekly = (function () {
   }
   function subjectName(key) {
     var p = key.split(':');
-    return ESI.subjects[p[1]][ESI.lang === 'om' ? 1 : 0] + ' · ' + (ESI.lang === 'om' ? 'Kutaa ' : 'Grade ') + p[0];
+    return ESI.subjects[p[1]][ESI.lang === 'om' ? 1 : 0] + ' · ' + gradeWord(+p[0]);
   }
   function shuffle(a) {
     a = a.slice();
@@ -92,7 +92,10 @@ ESI.weekly = (function () {
 
   /* ---------- the lists ---------- */
   function head1(title, sub) { return '<div class="wk-head"><h1>' + title + '</h1>' + (sub ? '<p>' + sub + '</p>' : '') + '</div>'; }
-  function gradeWord(g) { return (ESI.lang === 'om' ? 'Kutaa ' : 'Grade ') + g; }
+  function gradeWord(g) {
+    if (g === 100) return ESI.lang === 'om' ? 'Barnoota Islaamaa' : 'Islamic studies';
+    return (ESI.lang === 'om' ? 'Kutaa ' : 'Grade ') + g;
+  }
   function sets(wanted) {
     var keys = Object.keys(ESI.bank);
     var grades = keys.map(function (k) { return +k.split(':')[0]; }).filter(function (g, i, all) { return all.indexOf(g) === i; })
