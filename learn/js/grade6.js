@@ -174,5 +174,76 @@ ESI.unit(6, "gadaa", "Sirna Gadaa", "Deebiin barsiisaan hin mirkanoofne.", [
   ["Ulee ulfoo dubartiin heerumte qabattu kami?", "Siinqee", "Bokkuu", "Arooressa", "Waddeessa", ""],
   ["Ulee ulfoo abbaan gadaa qabatu maal jedhamee waamama?", "Bokkuu", "Qajjima", "Arooressa", "Siinqee", ""],
   ["Sirna Gadaa ilaalchisee himni sirrii hin ta’in kami?", "Gadaan sirna ummata gidduutti garaagarummaa uumuti", "Sirni gadaa bulchiinsa ummata oromooti", "Gadaan sirna bulchiinsa yeroo dheeraati", "Gadaan sirna bulchinsa dimookiraasawaati", ""],
-  ["Meeshaa ulfoo abbaan gadaa yeroo jilootaa, muuda qaalluu fi odaa bulu addarratti hidhatu maal jedhama?", "Kallacha", "Marata", "Liichoo", "Lootii", ""]
+  ["Meeshaa ulfoo abbaan gadaa yeroo jilootaa, muuda qaalluu fi odaa bulu addarratti hidhatu maal jedhama?", "Kallacha", "Marata", "Liichoo", "Lootii", ""],
+  ["Yaadota armaan gadii keessaa sirrii kan hin taane kami?", "Oromoon Waaqeffannaa ala amantii biraa hordofuu hin qabu", "Waaqeffannaan madda gaarummaa fi amala gaariiti", "Waaqni dhiibbaa kam irraayyuu bilisa", "Iddoo dhugaan hin jirre nageenyi hin jiru", ""],
+  ["Aangoon gogeessa Gadaa shananii waggaa meeqatti naanna’ee wal ga’a?", "Waggaa 40", "Waggaa 80", "Waggaa 50", "Waggaa 8", ""],
+  ["Waa’ee seera Sirna Gadaa kamtu soba?", "Qaamni seera tume seera sanaan hin adabamu", "Namni badii dalage hundi seeraan adabama", "Gogeessi tokko aangoo isaa seeraan ala itti fayyadamuu hin danda’u", "Aangoon gogeessa tokkoo daangaa yeroo qaba", ""],
+  ["Kanneen armaan gadii keessaa mummicha qaama seera raawwachiistuu Gadaa fi bulchaa biyyaa kan ta’e kami?", "Abbaa Gadaa", "Abbaa Caffee", "Jilba Jidduu", "Gumii", ""],
+  ["Akka Sirna Gadaatti gogeessa Gadaa meeqatu jira?", "5", "8", "40", "7", ""],
+  ["Hordoftoonni amantii Waaqeffannaa maal jedhamu?", "Waaqeffattoota", "Hordoftoota", "Kiristaanota", "Musliimota", ""],
+  ["Namni taateewwan nama dhuunfaa fi hawaasa irratti mul’achuu danda’an dursee himu maal jedhama?", "Raagduu", "Ayyaantuu", "Qaalluu", "Himtuu", ""],
+  ["Kanneen armaan gadii keessaa tokko adda kan ta’e kami?", "Dhibaayyuu", "Qaalluu", "Raagduu", "Ayyaantuu", ""],
+  ["Ayyaana Waaqa kadhachuu fi galateeffachuu kan ta’e kami?", "Dhibaayyuu", "Qaalluu", "Raaga", "Ayyaantuu", ""],
+  ["Irreechi Birraa eessatti kabajama?", "Malkaatti", "Gaaratti", "Tulluutti", "Abdaariitti", ""],
+  ["Dhibaayyuun Birraa ji’oota kam keessa dhibaafama?", "Fulbaana, Onkololeessa, Sadaasa", "Muddee, Amajjii, Guraandhala", "Bitootessa, Ebla, Caamsaa", "Waxabajjii, Adoolessa, Hagayya", ""],
+  ["Waa’ee Waaqeffannaa yaadni soba ta’e kami?", "Oromoon “Waaqni gara jabeessa” jedhee amana", "Waaqeffattoonni waan hunda Waaqatu harkaa qaba jedhanii amanu", "Waaqeffannaan amantii ganamaa ummata Oromooti", "Waaqeffannaan Waaqa tokkichatti amanuudha", ""]
 ]);
+ESI.unit(6, "maths", "Boqonnaa 1: Lakkoofsota hundaa fi hiramuu", "Deebiin barsiisaan hin mirkanoofne.", [
+  ["Konkolaataan lama bakka tokkoo yeroo tokko ka’an; inni tokko daqiiqaa 10tti, inni lammaffaan daqiiqaa 15tti bakka ka’umsaatti deebi’a. Daqiiqaa meeqa booda ammas walitti dhufu?", "30", "20", "15", "10", ""],
+  ["Bilbiloonni sadii walfaana bilbilaman. Sekondii 6, 9 fi 12 garaagarummaan yoo bilbilaman, sekondii meeqa booda ammas walfaana bilbilamu?", "36", "27", "12", "24", ""],
+  ["Kanneen armaan gadii keessaa sirrii kan ta’e kami?", "4 | (780−4)", "6 | (200+6)", "4 | (9×6)", "8 | (16÷8)", ""],
+  ["m’n lakkoofsa hundaa kamiyyuu yoo ta’e, kanneen armaan gadii keessaa sirrii kan ta’e kami?", "“2m” lakkoofsa guutuudha", "“m+2” lakkoofsa mangoodha", "“m+1” lakkoofsa haammatoodha", "“m−1” lakkoofsa kophxiidha", ""],
+  ["Yoo a, b fi m lakkoofsota hundaa ta’anii m|a akkasumas m|b ta’e, kamtu dhugaadha?", "m|(a+b) fi m|(a−b) (a>b) lamaanuu", "m|(a+b) qofa", "m|(a−b) (a>b) qofa", "m|(b÷a)", ""],
+  ["Kophxiis haammatoos kan hin taane kami?", "0 fi 1", "0 qofa", "1 qofa", "3", ""],
+  ["Lakkoofsi hundaa hirmaattota lama qofa qabu __________ jedhama.", "Lakkoofsa kophxii", "Lakkoofsa haammatoo", "Lakkoofsa guutuu", "Lakkoofsa mangoo", ""],
+  ["Lakkoofsota armaan gadii keessaa guutuus kophxiis kan ta’e kami?", "2", "8", "12", "0", ""],
+  ["Lakkoofsota armaan gadii keessaa haftee malee 6’f kan hiramu kami?", "3000", "237", "16,802", "923", ""],
+  ["Hirmaataan Walii Guddichaa (50 fi 100) meeqa ta’a?", "50", "25", "100", "30", ""],
+  ["Lakkoofsota armaan gadii keessaa haftee malee 4’f kan hiramu kami?", "46,716", "576,350", "875", "9,675", ""],
+  ["Hiramaan walii xiqqichaa (30 fi 60) meeqa ta’a?", "60", "30", "90", "120", ""],
+  ["Lakkoofsota armaan gadii keessaa haftee malee 5’f kan hiramu kami?", "78,340 fi 641,995 lamaanuu", "78,340 qofa", "641,995 qofa", "555,551", ""],
+  ["Lakkoofsota armaan gadii keessaa waliif kophxii kan ta’an kami?", "8 fi 9", "12 fi 4", "5 fi 10", "32 fi 44", ""],
+  ["Lakkoofsota armaan gadii keessaa haftee malee 8’f kan hiramu kami?", "5,640", "7,810", "450", "12,380", ""],
+  ["Hiramaa walii 10 fi 15 kan ta’e kami?", "Hunda (30, 60, 90)", "30 qofa", "60 qofa", "90 qofa", ""],
+  ["Lakkoofsota armaan gadii keessaa haftee malee 9’f kan hiramu kami?", "786,600", "45,314", "8,546", "754", ""],
+  ["Lakkoofsota armaan gadii keessaa mangoos haammatoos kan ta’e kami?", "15", "23", "41", "61", ""]
+]);
+ESI.unit(6, "maths", "Moodeelaa: deesimaalii fi lakkoofsota", "Deebiin barsiisaan hin mirkanoofne.", [
+  ["Deesimaalii dhaabbataa 2.01 + 0.15 + 0.42 yeroo shallagnu meeqa ta’a?", "2.58", "25.8", "0.258", "2.058", ""],
+  ["Caalmaan deesimaalii dhaabbataa 1.25 − 0.623 meeqa ta’a?", "0.627", "1.412", "0.623", "0.462", ""],
+  ["Firiin baay’isuu 4.2 × 0.7 = ______ ta’a.", "2.94", "1.94", "19.4", "29.4", ""],
+  ["Deesimaalii dhaabbataa 7.2 ÷ 1.8 yeroo qoodnu meeqa ta’a?", "4", "0.4", "2.4", "2.3", ""],
+  ["Kanneen armaan gadii keessaa dhugaa kan hin taane kami?", "Lakkoofsi dijjiitin mana tokkee isaa guutuu ta’e hundi 6’f hirama", "Dijjiitin mana tokkee 0 ykn 5 yoo ta’e 5’f hirama", "Idaa’amni dijjiitota isaa baay’ataa 9 yoo ta’e 9’f hirama", "Dijjiitin mana tokkee isaa guutuu yoo ta’e 2’f hirama", ""],
+  ["Lakkoofsota armaan gadii keessaa haftee malee 6’f kan hiramu kami?", "138", "74", "286", "1264", ""],
+  ["Lakkoofsi kophxii jalqabaa meeqa?", "2", "3", "1", "0", ""],
+  ["Idaa’amni lakkoofsota mangoo lamaa kamiyyuu lakkoofsa _________ ta’a.", "Guutuu", "Mangoo", "Kophxii", "Haammatoo", ""],
+  ["Lakkoofsota armaan gadii keessaa 2, 3, 4, 6 fi 8’f haftee malee kan hiramu kami?", "96", "78", "124", "64", ""],
+  ["Lakkoofsa kenname tokko haftee malee hiruu kan danda’u maal jedhama?", "Hirmaataa", "HWG", "HWX", "Hiramaa", ""],
+  ["Lakkoofsi hundaa guddaan kophxii ta’ee dijjiitii lama qabu meeqa?", "97", "99", "98", "96", ""],
+  ["Lakkoofsa guutuu ta’e tokko 2’f yeroo hirtu hafteen meeqa ta’a?", "0", "1", "3", "2", ""],
+  ["Lakkoofsi haammatoon 1 caalu hirmaattota meeqa qaba?", "2 ol qaba", "2 qofa qaba", "3 qofa qaba", "1 qofa qaba", ""],
+  ["Lakkoofsi tokko gidduu isaatti tuqaa deesimaalii yoo qabaate maal jedhama?", "Deesimaalii", "Firaakshinii", "Lakkoofsa lakkaawwii", "Lakkoofsa hundaa", ""],
+  ["Dijjiitonni tuqaa deesimaalii booda haala dhuma hin qabneen yoo itti fufan, deesimaalichi maal jedhama?", "Deesimaalii deddeebi’aa", "Deesimaalii dhaabbataa hin taane", "Deesimaalii dhaabbataa", "Dhibbantaa", ""],
+  ["Deesimaalii dhaabbataa tokko gara dhibbantaatti jijjiiruuf meeqaan baay’isna?", "100%", "10", "1", "0.01", ""],
+  ["Lakkoofsota xiqqaa irraa gara guddaatti tartiibaan barreessuuf mallattoo kamtu nu gargaara?", "<", ">", "=", "≠", ""]
+]);
+ESI.unit(6, "env", "Irra-deebii moodeelaa", "Deebiin barsiisaan hin mirkanoofne.", [
+  ["Bakka wanti tokko, naannoon tokko ykn biyyi tokko itti argamu maal jedhama?", "Argama", "Argama sirrii", "Argama bir-qabaa", "Argama faallaa", ""],
+  ["Biyyoota armaan gadii keessaa biyyi Afrikaa Bahaa keessatti hin argamne kami?", "Liibiyaa", "Somaaliyaa", "Buruundii", "Taanzaaniyaa", ""],
+  ["Kallattiiwwan armaan gadii keessaa kallattii hangafoota kan hin taane kami?", "Kibba dhihaa", "Kaaba", "Kibba", "Baha", ""],
+  ["Fageenyi lafarratti 25 km ta’u waraqaa irratti 5 cm ta’ee yoo kaafame, iskeeliin kaartaa meeqa?", "1:500,000", "1:50,000", "1:5,000,000", "1:125,000", ""],
+  ["Iskeeliin kaartaa 1:300,000 iskeelii himaan yeroo ibsamu kami?", "1 cm : 3 km", "1 cm : 4 km", "1 cm : 30 km", "1 cm : 300 km", ""],
+  ["Dhiibbaan dhiigaa nama fayyaa fi ga’eessaa meeqa ta’a?", "120/80 mmHg", "100/80 mmHg", "120/60 mmHg", "80/120 mmHg", ""],
+  ["Irra caalaan qabiyyee pilaazmaa dhiigaa maali?", "Bishaan", "Pirootinii", "Gilukoosii", "Albuuda", ""],
+  ["Caasaalee sirna hargansuu kan hin taane kami?", "Garaacha", "Ujummoo qilleensaa", "Saanduqa sagalee", "Afuuffee qilleensaa", ""],
+  ["Caasaalee sirna hargansuu keessaa bakka ujummoon afaanii fi funyaanii itti wal ga’u kami?", "Laagaa", "Funyaan", "Biroonkaasii", "Afuuffee qilleensaa", ""],
+  ["Gaarreen armaan gadii keessaa Afrikaa Bahaa keessatti kan hin argamne kami?", "Everestii", "Kilimanjaaroo", "Ruwenzorii", "Elgoon", ""],
+  ["Amaloota haala qilleensaa kan hin taane kami?", "Galaana", "Ho’a", "Qorra", "Rooba", ""],
+  ["Safarri hamma ho’aa ykn qorraa qaama ykn naannoo tokkoo maal jedhama?", "Teempireechara", "Rooba", "Bubbee", "Dhiibbaa qilleensaa", ""],
+  ["Elementoota haala qilleensaa fi qilleensa baramaa kan ta’e kami?", "Jiidhinsa qilleensaa", "Kaartaa", "Laggeen", "Biqiloota", ""],
+  ["_______ n qabeenya lubbu-qabeeyyii fi lubbu-dhabeeyyii hojiin namaa itti hin dabalamin uumamaan argamudha.", "Qabeenya uumamaa", "Qabeenya nam-tolchee", "Dinagdee", "Teessuma lafaa", ""],
+  ["Kanneen armaan gadii keessaa qabeenya uumamaa kan ta’e kami?", "Hunduu deebiidha", "Bishaan", "Albuudota", "Biqiloota", ""]
+]);
+// List Grade 6 on the weekly practice and exams page too.
+ESI.bank = ESI.bank || {};
+['maths', 'afaan', 'english', 'env', 'gadaa', 'safuu'].forEach(function (s) { ESI.bank['6:' + s] = ESI.bank['6:' + s] || {}; });

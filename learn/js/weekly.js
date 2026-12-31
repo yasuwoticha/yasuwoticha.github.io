@@ -105,6 +105,8 @@ ESI.weekly = (function () {
       return '<a href="#/weekly/g' + g + '"' + (g === grade ? ' aria-current="page"' : '') + '>' + gradeWord(g) + '</a>';
     }).join('') + '</div><div class="wk-subjects">' + keys.filter(function (k) { return +k.split(':')[0] === grade; }).map(function (key) {
       var units = weekUnits(key), total = units.reduce(function (sum, u) { return sum + pool(key, ESI.units[key].indexOf(u)).length; }, 0);
+      if (!total) return '<div class="card wk-sub"><strong>' + esc(subjectName(key).split(' · ')[0]) + '</strong><small>' +
+        (ESI.lang === 'om' ? 'Dhihootti dabalama' : 'Coming soon') + '</small></div>';
       return '<a class="card wk-sub" href="#/weekly/' + key + '"><strong>' + esc(subjectName(key).split(' · ')[0]) + '</strong><small>' +
         total + ' ' + t('questions') + '</small><span class="btn small">' + t('begin') + '</span></a>';
     }).join('') + '</div><p class="hint">' + t('checking') + '</p>';

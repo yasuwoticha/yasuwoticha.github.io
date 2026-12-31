@@ -31,4 +31,10 @@
  ['Nabiyyiin (SAW) yeroo wal-dhabdeen baayʼatu maal qabadhaa jedhan?', 'Sunnaa isaanii fi Sunnaa Khulafaaʼa Raashidiinaa', 'Yaada nama dhiyeenya jiruu', 'Aadaa haaraa', 'Fedhii lubbuu', 'Hadiisa Irbaad bin Saariyaa (R.A).']]);
 
   ESI.bank['100:aqiidaa'] = {};
+
+  // Markaza: the subject is listed now; its lessons and questions come later.
+  ESI.subjects.markaza = ['Markaza', 'Markaza', '#6b4f8a', 'Mk'];
+  ESI.bank = ESI.bank || {};
+  ESI.bank['100:markaza'] = ESI.bank['100:markaza'] || {};
+  ESI.units['100:markaza'] = ESI.units['100:markaza'] || [];
 })();

@@ -40,7 +40,7 @@
   ESI.grades = [6, 7, 8, 9, 10, 11, 12];
   ESI.hasStreams = function (g) { return g >= 11; };
   ESI.subjectsFor = function (g, stream) {
-    if (g === 6) return ['afaan', 'english', 'env', 'gadaa', 'safuu'];
+    if (g === 6) return ['maths', 'afaan', 'english', 'env', 'gadaa', 'safuu'];
     if (g <= 8) return junior;
     if (g <= 10) return nine;
     return stream === 'social' ? social : natural;
@@ -81,6 +81,10 @@
     '6:afaan': { start: '2027-01-02', topics: [
       ['Seera afaanii fi hiika jechootaa', 'Seera afaanii fi hiika jechootaa'],
       ['Irra-deebii seera afaanii', 'Irra-deebii seera afaanii']
+    ] },
+    '6:maths': { start: '2027-01-02', topics: [
+      ['Lakkoofsota hundaa fi hiramuu', 'Lakkoofsota hundaa fi hiramuu'],
+      ['Deesimaalii fi lakkoofsota', 'Deesimaalii fi lakkoofsota']
     ] },
     '6:english': { start: '2027-01-02', topics: [
       ['Grammar and vocabulary', 'Grammar and vocabulary'],
