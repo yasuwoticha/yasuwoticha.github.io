@@ -2,6 +2,7 @@
    Questions written for this site from the Akkaadaamii Afriikaa course books. A teacher should check them. */
 (function () {
   var ESI = window.ESI;
+  ESI.words.islamic = ['Islamic studies', 'Barnoota Islaamaa'];
   ESI.subjects.aqiidaa = ['Aqeedah', 'Aqiidaa', '#1f5c40', 'Aq'];
 
   ESI.unit(100, 'aqiidaa', 'Boqonnaa 1: Seensa waa\'ee Aqiidaa',

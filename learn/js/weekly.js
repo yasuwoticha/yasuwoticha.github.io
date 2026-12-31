@@ -57,7 +57,7 @@ ESI.weekly = (function () {
   /* The unit's own questions from the site, then those copied from the study files. */
   function pool(key, n) {
     var unit = ESI.units[key][n];
-    var own = unit.questions.map(function (q) { return { q: q[0], o: q.slice(1, 5), a: 0, h: '', e: q[5], s: '' }; });
+    var own = unit.questions.map(function (q) { return { q: q[0], o: q.slice(1, 5).filter(Boolean), a: 0, h: '', e: q[5], s: '' }; });
     return own.concat((ESI.bank[key] || {})[n + 1] || []);
   }
   /* A week needs a full exam's worth of questions; the small extra sets stay under Lessons. */
@@ -268,7 +268,7 @@ ESI.weekly = (function () {
     } else if (act === 'hint') {
       x.hint = true;
       if (!x.item.h) {
-        x.removed = shuffle(x.options.map(function (o, i) { return i; }).filter(function (i) { return i !== x.answer; })).slice(0, 2);
+        x.removed = shuffle(x.options.map(function (o, i) { return i; }).filter(function (i) { return i !== x.answer; })).slice(0, Math.min(2, x.options.length - 2));
       }
     } else if (act === 'submit') {
       // an exam, and a practice with questions left, ask for a second tap

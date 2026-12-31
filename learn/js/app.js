@@ -454,7 +454,7 @@
   function sheetPage(g, id, i) {
     var u = ESI.units[g + ':' + id][i], answers = [];
     var items = u.questions.map(function (q) {
-      var options = shuffled(q.slice(1, 5));
+      var options = shuffled(q.slice(1, 5).filter(Boolean));
       answers.push('<li>' + 'ABCD'[options.indexOf(q[1])] + '. ' + esc(q[1]) + (q[5] ? ' <small>' + esc(q[5]) + '</small>' : '') + '</li>');
       return '<li>' + esc(q[0]) + '<ol type="A">' + options.map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('') + '</ol></li>';
     });
@@ -476,7 +476,7 @@
   function startQuiz(key, title, back, questions) {
     quiz = { key: key, title: title, back: back, n: 0, right: 0, picked: null,
       list: questions.map(function (q) {
-        return { q: q[0], answer: q[1], why: q[5], options: shuffled(q.slice(1, 5)) };
+        return { q: q[0], answer: q[1], why: q[5], options: shuffled(q.slice(1, 5).filter(Boolean)) };
       }) };
   }
   function quizView() {
