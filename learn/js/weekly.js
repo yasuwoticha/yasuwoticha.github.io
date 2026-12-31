@@ -115,9 +115,11 @@ ESI.weekly = (function () {
     var units = weekUnits(key), current = thisWeek(units.length), best = scores(), g = +key.split(':')[0];
     var html = '<a class="back" href="#/weekly/g' + g + '">‹ ' + gradeWord(g) + '</a>' + head1(esc(subjectName(key))) + '<ul class="stack">' + units.map(function (u) {
       var i = ESI.units[key].indexOf(u), done = best[key + '/' + i + '/exam'], shut = isClosed(key, i);
+      var read = g === 100 && u.note.length > 200 ? '<a class="btn small ghost" href="#/unit/100/' + key.split(':')[1] + '/' + i + '">📖 ' +
+        (ESI.lang === 'om' ? 'Dubbisi' : 'Read the note') + '</a>' : '';
       return '<li><button class="card wk-unit' + (i === current ? ' now' : '') + '" data-w="choose" data-n="' + i + '"' + (shut ? ' disabled' : '') + '><span><strong>' +
         esc(unitName(key, i)) + '</strong><small>' + (shut ? t('closed') : pool(key, i).length + ' ' + t('questions') + ' · ' + t('week') + ' ' + (i + 1) +
-        (i === current ? ' · ' + t('now') : '') + (done !== undefined ? ' · ' + t('best') + ' ' + done + '%' : '')) + '</small></span><b>' + (shut ? '🔒' : '›') + '</b></button></li>';
+        (i === current ? ' · ' + t('now') : '') + (done !== undefined ? ' · ' + t('best') + ' ' + done + '%' : '')) + '</small></span><b>' + (shut ? '🔒' : '›') + '</b></button>' + read + '</li>';
     }).join('') + '</ul><p class="hint">' + t('checking') + '</p>';
     return html + (choose && choose.key === key ? sheet(key, choose.n) : '');
   }

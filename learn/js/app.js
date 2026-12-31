@@ -443,6 +443,8 @@
 
   function unitPage(g, id, i) {
     var u = ESI.units[g + ':' + id][i];
+    if (g === 100) return head(u.title, sname(id) + ' · ' + (ESI.lang === 'om' ? 'Barnoota Islaamaa' : 'Islamic studies'), '#/weekly/100:' + id) +
+      '<article class="note">' + rich(u.note) + '</article><p class="groups"><a class="btn" href="#/weekly/100:' + id + '/' + i + '/practice">' + t('practice') + '</a></p>';
     return head(u.title, sname(id) + ' · ' + t('grade') + ' ' + g, '#/subject/' + g + '/' + id) +
       '<article class="note">' + rich(u.note) + '</article><p class="groups"><a class="btn" href="#/practice/' + g + '/' + id + '/' + i + '">' +
       t('practice') + '</a> <a class="btn ghost" href="#/quick/' + g + '/' + id + '/' + i + '">' + t('quickCheck') + '</a> <button class="btn ghost" data-x="mark" data-v="' +
