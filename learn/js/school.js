@@ -10,7 +10,8 @@
     hasan: { name: 'Hasan Jatano' },
     fuad: { name: 'Fuad Aliyyi Abdurahman' },
     rahmato: { name: 'Rahmato Abdalla' },
-    musa: { name: 'Musa Bedhaso Nure' }
+    musa: { name: 'Musa Bedhaso Nure' },
+    samira: { name: 'Samira Shariif', role: ['In charge of Islamic studies', 'Itti gaafatamtuu barnoota Islaamaa'] }
   };
 
   // id: [English name, Afaan Oromo name, colour, short mark]

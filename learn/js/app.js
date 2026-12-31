@@ -314,7 +314,7 @@
     return head(t('tutors'), t('tutorsText')) + chips + '<div class="grid">' + ids.map(function (id) {
       var p = ESI.teachers[id], classes = ESI.classesOf(id);
       if (subject && !classes[subject]) return '';
-      return '<div class="card person"><span class="avatar">' + initials(p.name) + '</span><div><strong>' + esc(p.name) + '</strong><ul>' +
+      return '<div class="card person"><span class="avatar">' + initials(p.name) + '</span><div><strong>' + esc(p.name) + '</strong><ul>' + roleLine(p) +
         Object.keys(classes).map(function (s) { return '<li>' + esc(sname(s)) + ' <small>' + t('grade') + ' ' + classes[s].join(', ') + '</small></li>'; }).join('') +
         '</ul><p>' + (group ? ext(group, t('askSession'), 'small') : '') + '</p></div></div>';
     }).join('') + '</div><p class="hint">' + t('askNote') + '</p><p><a class="btn sun" href="#/register">' + t('register') + '</a></p>';
@@ -549,11 +549,12 @@
       '</button><iframe id="out" sandbox="allow-scripts allow-modals" title="Result"></iframe>';
   }
   function initials(name) { return name.split(' ').slice(0, 2).map(function (w) { return w[0]; }).join(''); }
+  function roleLine(p) { return p.role ? '<li>' + esc(p.role[lang === 'om' ? 1 : 0]) + '</li>' : ''; }
   function team() {
     return head(t('team')) + '<div class="grid">' + Object.keys(ESI.teachers).map(function (id) {
       var p = ESI.teachers[id], classes = ESI.classesOf(id);
       return '<div class="card person"><span class="avatar">' + initials(p.name) + '</span><div><strong>' + esc(p.name) + '</strong>' +
-        (p.founder ? '<span class="tag">' + t('founder') + '</span>' : '') + '<ul>' + Object.keys(classes).map(function (s) {
+        (p.founder ? '<span class="tag">' + t('founder') + '</span>' : '') + '<ul>' + roleLine(p) + Object.keys(classes).map(function (s) {
           var what = s !== 'programming' ? sname(s) : sname(s) + ': ' + ESI.code.filter(function (l) {
             return ESI.codeTeacher[l.id] === id;
           }).map(function (l) { return l.title.replace(' basics', ''); }).join(', ');
