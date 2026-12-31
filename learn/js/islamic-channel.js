@@ -1080,4 +1080,376 @@
 ]
 ]);
   ESI.bank['100:tafsiira'] = ESI.bank['100:tafsiira'] || {};
+  ESI.subjects.fiqhii = ["Fiqh", "Fiqhii", "#1d5c66", "Fq"];
+  ESI.unit(100, 'fiqhii', "Gaaffilee shaakalaa: Fiqhii (kutaa 1-6)",
+"- Gaaffileen muraasni chaanaalii Akkaadaamii Afriikaa irraa fudhataman; kaan kitaaba barnootaa irraa qophaa'an.\n- Barsiisaadhaan hin mirkanoofne.",
+[
+[
+"Booda Shahaadaa lachaniitii irra jabduun yookan guddoon ibaadaa maali?",
+"Salaata",
+"Sooma",
+"Hajjii",
+"Sadaqaa",
+"Barnoota Fiqhii, kutaa 1. Deebiin barsiisaadhaan hin mirkanoofne."
+],
+[
+"Xahaaraa (Qulqullina) keessoo jechuun onneen Namaa Shirkii fi yakkoota irraa bilisa (qulqulluu) ta’uu dha.",
+"Dhugaa",
+"Soba",
+"",
+"",
+"Barnoota Fiqhii, kutaa 1. Deebiin barsiisaadhaan hin mirkanoofne."
+],
+[
+"Wuduu'iin sirrii ta'uuf ulaagaan barbaachisu maal faadha?",
+"Hundi deebiidha",
+"Islaama ta'uu.",
+"Sammuu qabaatuu",
+"Niyyaa",
+"Barnoota Fiqhii, kutaa 2. Deebiin barsiisaadhaan hin mirkanoofne."
+],
+[
+"Kanneen armaan gadii keessaa waajibaalee wuduu'u keessaa kan hin ta'in kami?",
+"Niyyachuu",
+"Fuula guutuu dhiqachuu",
+"Mataa irra quyyisuu",
+"Tartiiba",
+"Barnoota Fiqhii, kutaa 2. Deebiin barsiisaadhaan hin mirkanoofne."
+],
+[
+"Namichi kophee lamaan yeroo godhatu xahaaraan godhatuun ulaagaa kophee irra quyyisuu irraayyi.",
+"Dhugaa",
+"Soba",
+"",
+"",
+"Barnoota Fiqhii, kutaa 3. Deebiin barsiisaadhaan hin mirkanoofne."
+],
+[
+"Kanneen armaan gadii keessaa wanni dhiqannaa dirqama taasisu maali?",
+"Hunda",
+"Dhiigua dahumsaa",
+"Du'a",
+"Dhiiga Laguu",
+"Barnoota Fiqhii, kutaa 3. Deebiin barsiisaadhaan hin mirkanoofne."
+],
+[
+"Tayyammumni maaliin ta'a (argama)?",
+"Biyyee Xaahiraan",
+"Bishaan qabbana'aan",
+"Daaraan",
+"Dhagaan",
+"Barnoota Fiqhii, kutaa 4. Deebiin barsiisaadhaan hin mirkanoofne."
+],
+[
+"Balfi (Najaasaan) qooda meeqa qaba?",
+"Qooda lama",
+"Qooda afur",
+"Qooda jaha",
+"Qooda shan",
+"Barnoota Fiqhii, kutaa 4. Deebiin barsiisaadhaan hin mirkanoofne."
+],
+[
+"Dhiigni laguu waggaa sagalii gadiitti argamuu danda'a.",
+"Soba",
+"Dhugaa",
+"",
+"",
+"Barnoota Fiqhii, kutaa 5. Deebiin barsiisaadhaan hin mirkanoofne."
+],
+[
+"Ibaadaan sababa laguutin dubartoota irratti haaraama hin ta'in kami?",
+"Zikrii godhuu",
+"Salaata",
+"Sooma",
+"",
+"Barnoota Fiqhii, kutaa 5. Deebiin barsiisaadhaan hin mirkanoofne."
+],
+[
+"Salaanni bu'uuraalee Islaamaa keessaa isa sadaffaa dha.",
+"Soba",
+"Dhugaa",
+"",
+"",
+"Barnoota Fiqhii, kutaa 6. Deebiin barsiisaadhaan hin mirkanoofne."
+],
+[
+"Kanneen armaan gadii keessaa kan Salaanni irratti dirqama hin taane eenyu?",
+"Ijoollee daa'imaa",
+"Dhukkubsataa",
+"Nama biyya hin jirre",
+"Nama hojii irra jiru",
+"Barnoota Fiqhii, kutaa 6. Deebiin barsiisaadhaan hin mirkanoofne."
+],
+[
+"Xahaaraan (qulqullinni) qooda meeqa qaba?",
+"Lama",
+"Sadii",
+"Afur",
+"Shan",
+"Barnoota Fiqhii, kutaa 1 irraa qophaa'e. Barsiisaan hin mirkaneessine."
+],
+[
+"Wanti wuduu'a balleessu qooda meeqa qaba?",
+"Lama: xiqqaa fi guddaa",
+"Tokko qofa",
+"Sadii",
+"Shan",
+"Barnoota Fiqhii, kutaa 1 irraa qophaa'e. Barsiisaan hin mirkaneessine."
+],
+[
+"Waajibaaleen wuduu'aa meeqa?",
+"Jaha",
+"Sadii",
+"Afur",
+"Kudhan",
+"Barnoota Fiqhii, kutaa 2 irraa qophaa'e. Barsiisaan hin mirkaneessine."
+],
+[
+"Wuduu'a keessatti walitti aansuu jechuun maali?",
+"Qaama tokko dhiqanii osoo hin gogin isa itti aanu dhiquu",
+"Qaama hunda si'a sadii dhiquu",
+"Bishaan baay'ee fayyadamuu",
+"Mataa qofa dura dhiquu",
+"Barnoota Fiqhii, kutaa 2 irraa qophaa'e. Barsiisaan hin mirkaneessine."
+],
+[
+"Namni biyya jiru kophee isaa irra hanga yoomii haqa?",
+"Guyyaa tokkoo fi halkan tokko",
+"Guyyaa sadii fi halkan sadii",
+"Torbee tokko",
+"Ji'a tokko",
+"Barnoota Fiqhii, kutaa 3 irraa qophaa'e. Barsiisaan hin mirkaneessine."
+],
+[
+"Namni imala irra jiru kophee isaa irra hanga yoomii haqa?",
+"Guyyaa sadii fi halkan sadii",
+"Guyyaa tokkoo fi halkan tokko",
+"Guyyaa kudhan",
+"Daangaa hin qabu",
+"Barnoota Fiqhii, kutaa 3 irraa qophaa'e. Barsiisaan hin mirkaneessine."
+],
+[
+"Namni tayyammuma godhe yoo bishaan argate maaltu ta'a?",
+"Tayyammumni isaa ni bada",
+"Tayyammumni isaa ni itti fufa",
+"Salaanni irraa hafa",
+"Homtuu hin jijjiiramu",
+"Barnoota Fiqhii, kutaa 4 irraa qophaa'e. Barsiisaan hin mirkaneessine."
+],
+[
+"Laguun inni dheeraan guyyaa meeqa?",
+"Kudha shan",
+"Sadii",
+"Torba",
+"Afurtama",
+"Barnoota Fiqhii, kutaa 5 irraa qophaa'e. Barsiisaan hin mirkaneessine."
+],
+[
+"Irra caalaa laguun guyyaa meeqa tura?",
+"Jaha ykn torba",
+"Tokko ykn lama",
+"Kudha shan ol",
+"Soddoma",
+"Barnoota Fiqhii, kutaa 5 irraa qophaa'e. Barsiisaan hin mirkaneessine."
+],
+[
+"Salaanni yoom dirqama taate?",
+"Halkan Israa'aa fi Mi'iraajaa, Hijraa dura",
+"Guyyaa lola Badrii",
+"Erga Makkaan banamtee booda",
+"Hajjii dhaamannaa irratti",
+"Barnoota Fiqhii, kutaa 6 irraa qophaa'e. Barsiisaan hin mirkaneessine."
+],
+[
+"Salaanni jalqaba yeroo dirqama godhamtu lakkoofsi ishee meeqa ture?",
+"Shantama",
+"Shan",
+"Kudhan",
+"Soddoma",
+"Barnoota Fiqhii, kutaa 6 irraa qophaa'e. Barsiisaan hin mirkaneessine."
+],
+[
+"Bakka armaan gadii keessaa haajaa bahuun dhoorgaa kan ta'e kami?",
+"Karaa namni irra deemu irratti",
+"Mana fincaanii keessatti",
+"Bakka namni hin jirre lafa duwwaa",
+"Boolla qophaa'e keessatti",
+"Barnoota Fiqhii, kutaa 2 irraa qophaa'e. Barsiisaan hin mirkaneessine."
+]
+]);
+  ESI.bank['100:fiqhii'] = {};
+  ESI.subjects.qalbii = ["Hojii Qalbii", "Lenjii Hojii Qalbii", "#6b3f5b", "Qb"];
+  ESI.unit(100, 'qalbii', "Gaaffilee shaakalaa: Lenjii Hojii Qalbii (kutaa 1-8)",
+"- Gaaffileen muraasni chaanaalii Akkaadaamii Afriikaa irraa fudhataman; kaan kitaaba barnootaa irraa qophaa'an.\n- Barsiisaadhaan hin mirkanoofne.",
+[
+[
+"Towbaa godhuun dirqama.",
+"Dhugaa",
+"Soba",
+"",
+"",
+"Barnoota Lenjii Hojii Qalbii, kutaa 2. Deebiin barsiisaadhaan hin mirkanoofne."
+],
+[
+"Allaah (Rabbiin) wanti sirraa barbaadu.",
+"Hojii fi Niyyaa keeti",
+"Horii keeti",
+"Haasawa keeti",
+"",
+"Barnoota Lenjii Hojii Qalbii, kutaa 2. Deebiin barsiisaadhaan hin mirkanoofne."
+],
+[
+"Gadi of qabuun (Kushuu'ni) Salaata keessatti mul'atu.",
+"Yoo keessaaf duubaan tokko ta'e ni fayyada.",
+"Sodaa Rabbii mul'isa",
+"Adda isaatti gahaadha.",
+"",
+"Barnoota Lenjii Hojii Qalbii, kutaa 3. Deebiin barsiisaadhaan hin mirkanoofne."
+],
+[
+"Dhugaan arraba irraa maddee (jalqabee) Qalbii balleessa.",
+"Soba",
+"Dhugaa",
+"",
+"",
+"Barnoota Lenjii Hojii Qalbii, kutaa 3. Deebiin barsiisaadhaan hin mirkanoofne."
+],
+[
+"Rabbiif jecha Mu'umintoota warra Rabbitti amanan Jaallachuun",
+"Hunduu deebii dha",
+"Dirqama",
+"Akkaataa Rabbitti dhiyeenya qabaniini",
+"Akkaataa isaan Rabbii ajajamaniini",
+"Barnoota Lenjii Hojii Qalbii, kutaa 3. Deebiin barsiisaadhaan hin mirkanoofne."
+],
+[
+"___ jechuun fedhiin namaa waan tokkorraa gara waan isa caaluutti madaaluudha.",
+"Zuhdii",
+"Sodaa",
+"Tawakkula",
+"Rajaa'a",
+"Barnoota Lenjii Hojii Qalbii, kutaa 7. Deebiin barsiisaadhaan hin mirkanoofne."
+],
+[
+"Mu'uminni tokko kajeellaa, sodaa fi jaalala bakka tokkotti walitti qabuu hin danda'u.",
+"Soba",
+"Dhugaa",
+"",
+"",
+"Barnoota Lenjii Hojii Qalbii, kutaa 7. Deebiin barsiisaadhaan hin mirkanoofne."
+],
+[
+"Hojii qalbii keessaa inni guddaan kami?",
+"Rabbitti amanuu",
+"Daldaluu",
+"Rafuu",
+"Nyaachuu",
+"Barnoota Lenjii Hojii Qalbii, kutaa 1 irraa qophaa'e. Barsiisaan hin mirkaneessine."
+],
+[
+"Hojii Rabbiif qulqulleessuu (ikhlaasa) faallaan isaa maali?",
+"Agarsiifannaa (riyaa'a)",
+"Obsa",
+"Shukrii",
+"Tawbaa",
+"Barnoota Lenjii Hojii Qalbii, kutaa 1 irraa qophaa'e. Barsiisaan hin mirkaneessine."
+],
+[
+"Yaqiinni faallaan isaa maali?",
+"Shakkii",
+"Jaalala",
+"Sodaa",
+"Kajeellaa",
+"Barnoota Lenjii Hojii Qalbii, kutaa 1 irraa qophaa'e. Barsiisaan hin mirkaneessine."
+],
+[
+"Akkaataa barnoota kanaatti, kamtu ulaagaa tawbaa miti?",
+"Cubbuu sana namoota duratti dubbachuu",
+"Cubbuu sanarraa of qabuu",
+"Cubbuu hojjetame irratti gaabbuu",
+"Itti deebi'uu dhabuuf kutachuu",
+"Barnoota Lenjii Hojii Qalbii, kutaa 3 irraa qophaa'e. Barsiisaan hin mirkaneessine."
+],
+[
+"Cubbuun bakka meeqatti qoodama?",
+"Lama",
+"Afur",
+"Shan",
+"Torba",
+"Barnoota Lenjii Hojii Qalbii, kutaa 3 irraa qophaa'e. Barsiisaan hin mirkaneessine."
+],
+[
+"Dhugaan hiika meeqa qaba?",
+"Jaha",
+"Lama",
+"Sadii",
+"Kudhan",
+"Barnoota Lenjii Hojii Qalbii, kutaa 4 irraa qophaa'e. Barsiisaan hin mirkaneessine."
+],
+[
+"Jaalalli bifa meeqa qaba?",
+"Afur",
+"Lama",
+"Sadii",
+"Shan",
+"Barnoota Lenjii Hojii Qalbii, kutaa 5 irraa qophaa'e. Barsiisaan hin mirkaneessine."
+],
+[
+"Rabbitti irkachuun (tawakkulli) bifa meeqa qaba?",
+"Sadii",
+"Lama",
+"Afur",
+"Jaha",
+"Barnoota Lenjii Hojii Qalbii, kutaa 5 irraa qophaa'e. Barsiisaan hin mirkaneessine."
+],
+[
+"Obsi (sabriin) maali?",
+"Balaa irratti Rabbiin dhiisanii kan biraatti himachuu dhabuu",
+"Balaa irraa baqachuu",
+"Waa hunda dhiisuu",
+"Namatti dheekkamuu",
+"Barnoota Lenjii Hojii Qalbii, kutaa 6 irraa qophaa'e. Barsiisaan hin mirkaneessine."
+],
+[
+"Sadarkaan obsaa inni hundaa olii kami?",
+"Waan namatti dhufe irratti Rabbiin faarsuu",
+"Jibbaa garuu himachuu dhabuu",
+"Namatti himachuu",
+"Aaruu",
+"Barnoota Lenjii Hojii Qalbii, kutaa 6 irraa qophaa'e. Barsiisaan hin mirkaneessine."
+],
+[
+"Rahmata Rabbii kajeeluun maal jedhama?",
+"Rajaa'a",
+"Zuhdii",
+"Riyaa'a",
+"Khashiyaa",
+"Barnoota Lenjii Hojii Qalbii, kutaa 7 irraa qophaa'e. Barsiisaan hin mirkaneessine."
+],
+[
+"Sodaan bifa meeqa qaba?",
+"Afur",
+"Lama",
+"Sadii",
+"Jaha",
+"Barnoota Lenjii Hojii Qalbii, kutaa 8 irraa qophaa'e. Barsiisaan hin mirkaneessine."
+],
+[
+"Duniyaatti zaahida ta'uun maal jechuudha?",
+"Jaalala ishee qalbii keessaa baasuu",
+"Horii hunda gatuu",
+"Hojii dhiisuu",
+"Namarraa adda bahuu",
+"Barnoota Lenjii Hojii Qalbii, kutaa 8 irraa qophaa'e. Barsiisaan hin mirkaneessine."
+],
+[
+"Tawbaan hanga yoomiitti fudhatama qaba?",
+"Hanga aduun dhiha ishiitiin baatutti ykn lubbuun kokkee geessutti",
+"Hanga Ramadaana dhufutti qofa",
+"Hanga umurii waggaa 40tti",
+"Hanga Jum'aa dhufutti qofa",
+"Barnoota Lenjii Hojii Qalbii, kutaa 3 irraa qophaa'e. Barsiisaan hin mirkaneessine."
+]
+]);
+  ESI.bank['100:qalbii'] = {};
 })();
