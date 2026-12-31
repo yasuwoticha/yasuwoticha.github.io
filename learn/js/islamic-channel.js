@@ -1452,4 +1452,184 @@
 ]
 ]);
   ESI.bank['100:qalbii'] = {};
+  ESI.unit(100, 'fiqhii', 'Gaaffilee chaanaalii: Fiqhii (kutaa 7-18)',
+'- Gaaffileen chaanaalii Akkaadaamii Afriikaa irraa fudhataman.\n- Deebiin barsiisaadhaan hin mirkanoofne.',
+[
+[
+"Yeroon Salaataa Asraa wayta gaaddisni waan hundaatuu qixa isaa ta'e irra ka'ee dha.",
+"Dhugaa",
+"Soba",
+"",
+"",
+"Barnoota Fiqhii, kutaa 7. Deebiin barsiisaadhaan hin mirkanoofne."
+],
+[
+"Kanneen armaan gadii keessaa dirqamoota Salaataa irraa kan hin ta'in kami?",
+"Jilba qabachuu",
+"Allaahu Akbarii ce'umsaa",
+"Jilbaa keessatti Tasbiiha godhuu",
+"Tashahhuda duraa fi isaaf taa'u",
+"Barnoota Fiqhii, kutaa 8. Deebiin barsiisaadhaan hin mirkanoofne."
+],
+[
+"Sujuudni humna meeqa irratti godhuu ajajamne?",
+"Torba irratti",
+"Shan irratti",
+"Sadii irratti",
+"Jaha irratti",
+"Barnoota Fiqhii, kutaa 8. Deebiin barsiisaadhaan hin mirkanoofne."
+],
+[
+"Sunnaalee salaataa keessaa tokko kan ta'e kami?",
+"Harka lamaan ol fuudhuu",
+"Takbiirtaa Ihraamaa",
+"Niyyachuu",
+"Rukuu'a keessatti tasbiiha jechuu",
+"Barnoota Fiqhii, kutaa 9. Deebiin barsiisaadhaan hin mirkanoofne."
+],
+[
+"Salaata keessatti yeroo jilba irraa ol jedhan ijaan gara samii ol ilaaluun jaallatamaadha.",
+"Soba",
+"Dhugaa",
+"",
+"",
+"Barnoota Fiqhii, kutaa 9. Deebiin barsiisaadhaan hin mirkanoofne."
+],
+[
+"Wantoota Salaata keessatti jibbaman irraa kan ta'e kami?",
+"Afaan haguuggatanii salaatu",
+"Harka mirgaa harka bitaa irra kaa'u",
+"Imaama hordofuu",
+"Rukuu'a keessatti Tasbiiha heddummeessu",
+"Barnoota Fiqhii, kutaa 10. Deebiin barsiisaadhaan hin mirkanoofne."
+],
+[
+"Salaanni sunnaa gosa meeqa qabdi?",
+"Gosa lama",
+"Gosa sadi",
+"Gosa afur",
+"Gosa tokko",
+"Barnoota Fiqhii, kutaa 11. Deebiin barsiisaadhaan hin mirkanoofne."
+],
+[
+"Salaata Sunnaa Jama'aan salaatuun karaa godhamte keessaa kan hin ta'in sunnaa kami?",
+"Salaata Duhaa",
+"Taraawiiha",
+"Salaata Kusuufaa",
+"Salaata Rooba barbaaduu",
+"Barnoota Fiqhii, kutaa 11. Deebiin barsiisaadhaan hin mirkanoofne."
+],
+[
+"Yeroowwan salaatuun keessatti dhorgamu irraa",
+"Salaata Fajrii booda hanga aduun baatu",
+"Walakkaa halkanii irraa hanga fajrii",
+"Yeroo aduun tiruu samii irraa gara lixaatti dabdu",
+"",
+"Barnoota Fiqhii, kutaa 12. Deebiin barsiisaadhaan hin mirkanoofne."
+],
+[
+"Sunnaa Tahiyyaa Masjiidaa (Yeroo Masjiida seenan) salaatamu yeroo dhorgamaa keessattillee ta'u salaatun rakkoo hin qabu",
+"Dhugaa",
+"Soba",
+"",
+"",
+"Barnoota Fiqhii, kutaa 12. Deebiin barsiisaadhaan hin mirkanoofne."
+],
+[
+"Sujuudni Qaraatii sujuuda meeqa?",
+"Tokko",
+"Lama",
+"Sadii",
+"Afur",
+"Barnoota Fiqhii, kutaa 13. Deebiin barsiisaadhaan hin mirkanoofne."
+],
+[
+"Sujuuda irraanfiitif sababa meeqaatu jira?",
+"Sadii",
+"Tokko",
+"Lama",
+"Afur",
+"Barnoota Fiqhii, kutaa 13. Deebiin barsiisaadhaan hin mirkanoofne."
+],
+[
+"Jamaa'aan maaliin dhaqqabamti?",
+"Raka'aa tokko imaamaa waliin dhaqqabuun",
+"Salaata guutuu dhaqqabuun",
+"Tashahhuda jalqabaa dhaqabuun",
+"Raka'aa lama dhaqqabuun",
+"Barnoota Fiqhii, kutaa 14. Deebiin barsiisaadhaan hin mirkanoofne."
+],
+[
+"Salaata Waajibaatif Iqaamaan taasifamnaan salaata sunnaa salaatun hin barbaachisu.",
+"Dhugaa",
+"Soba",
+"",
+"",
+"Barnoota Fiqhii, kutaa 14. Deebiin barsiisaadhaan hin mirkanoofne."
+],
+[
+"Guyyaa Jum'aa Suuraa kam qara'uun jaallatama?",
+"Suuraa Al Kahfii",
+"Suuraa Baqaraa",
+"Suuraa Nisaa'i",
+"Suuraa Yaasiin",
+"Barnoota Fiqhii, kutaa 15. Deebiin barsiisaadhaan hin mirkanoofne."
+],
+[
+"Namni Imaamummaa salaataa keessatti dursa argatu eenyu?",
+"Nama Qur'aana caalatti qara'uu fi beekumsa salaataa qabu",
+"Nama umriin manguddoo ta'e",
+"Nama sagaleen bareedaa qabu",
+"Nama aangoo qabu",
+"Barnoota Fiqhii, kutaa 15. Deebiin barsiisaadhaan hin mirkanoofne."
+],
+[
+"Dubartiin walii galtee beektotaatin dhiiraaf imaama ta'uu hin dandeessu.",
+"Dhugaa",
+"Soba",
+"",
+"",
+"Barnoota Fiqhii, kutaa 16. Deebiin barsiisaadhaan hin mirkanoofne."
+],
+[
+"Yeroo imaamaa waliin salaata salaannu maaltu nurraa eegama?",
+"Isa hordofuu",
+"Isa dursuu",
+"Isaa waliin wal qixa deemu",
+"",
+"Barnoota Fiqhii, kutaa 16. Deebiin barsiisaadhaan hin mirkanoofne."
+],
+[
+"Iidni Islaamaa lamaan maali fi maali?",
+"Iida Fixrii fi Iida Al-Adihaa",
+"Iida dhalootaa fi Iida Jum'aa",
+"Iida Jum'aa fi Iida Mawlidaa",
+"Iida Juma'aa fi Iida waggaa haaraa",
+"Barnoota Fiqhii, kutaa 17. Deebiin barsiisaadhaan hin mirkanoofne."
+],
+[
+"Salaata Iidaa keessatti Azaanaa fi Iqaamaa godhuun sunnaadha.",
+"Soba",
+"Dhugaa",
+"",
+"",
+"Barnoota Fiqhii, kutaa 17. Deebiin barsiisaadhaan hin mirkanoofne."
+],
+[
+"Yeroo nama du'e dhiqan dhiqaansa xumuraa irratti maal fayyadamuun sunnaadh?",
+"Kaafura",
+"Bishaan",
+"Saamuna",
+"Shittoo",
+"Barnoota Fiqhii, kutaa 18. Deebiin barsiisaadhaan hin mirkanoofne."
+],
+[
+"Nama du'e irratti kan salaatu qabu namoota nama du'e san beeku qofa.",
+"Soba",
+"Dhugaa",
+"",
+"",
+"Barnoota Fiqhii, kutaa 18. Deebiin barsiisaadhaan hin mirkanoofne."
+]
+]);
 })();
